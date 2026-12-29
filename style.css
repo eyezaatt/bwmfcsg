@@ -31,7 +31,8 @@
   --font: "Space Grotesk", Arial, sans-serif;
   --purple: #4f2b84;
   --gold: #e2b444;
-  --light: #ba9aff;
+  --away: #5c29a0;
+  --cream: #e4cba2;
 }
 body {
   margin: 0;
@@ -63,7 +64,7 @@ a {
 }
 header,
 footer {
-  background: #0d0b12;
+  background: black;
   color: white;
 }
 header {
@@ -88,7 +89,7 @@ header {
 .brand small {
   font: bold 10px var(--font);
   letter-spacing: 4px;
-  color: var(--light);
+  color: var(--away);
   align-self: start;
 }
 header .row,
@@ -123,7 +124,7 @@ nav [aria-current]:after {
 }
 .hero {
   background:
-    linear-gradient(90deg, #100720ed, transparent 80%),
+    linear-gradient(90deg, #4f2b84f5, transparent 80%),
     url(pitch.webp) center 62% / cover;
   color: white;
   padding: 54px 0;
@@ -163,7 +164,7 @@ h1 img {
   object-position: left;
 }
 span {
-  color: var(--light);
+  color: var(--away);
 }
 .icon {
   width: 20px;
@@ -346,7 +347,7 @@ footer {
     display: grid;
     position: absolute;
     inset: 100% 0 auto;
-    background: #100b18;
+    background: black;
     height: auto;
     gap: 0;
     padding: 12px 6%;
@@ -426,7 +427,7 @@ footer {
 }
 body {
   background: #fff;
-  color: #211534;
+  color: black;
 }
 .wrap,
 .hero {
@@ -434,8 +435,35 @@ body {
   margin-inline: auto;
 }
 header {
-  background: var(--light);
-  color: #190e2b;
+  background: linear-gradient(95deg, var(--purple), var(--away));
+  color: white;
+  box-shadow: inset 0 -3px var(--gold);
+}
+header::before,
+.lead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(away-pattern.svg) center / auto 100% repeat-x;
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 36%,
+    transparent 66%,
+    black
+  );
+}
+header .wrap {
+  position: relative;
+}
+nav summary img,
+#find img {
+  filter: invert(1);
+}
+.lead::before {
+  background-size: auto 78%;
+  mask-image: linear-gradient(90deg, transparent, black 40%, transparent 63%);
 }
 header .row {
   gap: clamp(25px, 3vw, 54px);
@@ -456,10 +484,10 @@ nav {
 nav a:hover,
 nav [aria-current],
 nav summary:hover {
-  color: #381461;
+  color: var(--cream);
 }
 nav [aria-current]:after {
-  background: var(--purple);
+  background: var(--gold);
 }
 nav details {
   position: relative;
@@ -479,7 +507,7 @@ nav details[open] summary img {
 }
 nav details div {
   position: absolute;
-  background: white;
+  background: var(--purple);
   top: calc(100% + 15px);
   width: 235px;
   box-shadow: 0 10px 25px #13072225;
@@ -519,7 +547,7 @@ input {
   min-width: 0;
   flex: 1;
   padding: 12px;
-  border: 1px solid var(--light);
+  border: 1px solid var(--away);
   border-radius: 6px;
 }
 #hits a,
@@ -615,6 +643,7 @@ aside p {
   margin: 10px 0 22px;
 }
 .schedule {
+  color: black;
   display: flex;
   justify-content: center;
   gap: 10px;
@@ -674,7 +703,7 @@ li .portrait {
   nav a:hover,
   nav [aria-current],
   nav summary:hover {
-    color: var(--gold);
+    color: var(--cream);
   }
   nav details div {
     position: static;
@@ -735,10 +764,10 @@ nav details:has([aria-current]) summary {
   background:
     linear-gradient(
       110deg,
-      #30124d 0%,
+      var(--purple) 0%,
       #4f2b84bb 38%,
       transparent 65%,
-      #180a28bc
+      #000000bc
     ),
     url(pitch.webp) center 58% / cover;
 }
@@ -762,17 +791,20 @@ nav details:has([aria-current]) summary {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #ffffff38;
-  border: 1px solid #ffffff56;
+  background: var(--cream);
+  color: black;
+  border: 1px solid transparent;
   border-radius: 30px;
   font-size: 17px;
   font-weight: bold;
   padding: 12px;
 }
 .quick:hover,
-.calendar:hover,
+.calendar:hover {
+  background: var(--gold);
+}
 #find:hover {
-  background: #ffffff66;
+  background: #ffffff20;
 }
 #find {
   padding: 8px;
@@ -787,10 +819,10 @@ nav details:has([aria-current]) summary {
   border-radius: 20px;
   background: linear-gradient(
     115deg,
-    #200b3d,
-    #41205c 36%,
-    #7036b4 55%,
-    #270d54
+    var(--purple),
+    var(--purple) 36%,
+    var(--away) 55%,
+    var(--purple)
   );
   box-shadow: 0 24px 48px #4f2b8440;
   container-type: inline-size;
@@ -811,8 +843,8 @@ nav details:has([aria-current]) summary {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(115deg, #612097a6, transparent 46%),
-    linear-gradient(0deg, #31095f7a, transparent 30%);
+    linear-gradient(115deg, #5c29a0a6, transparent 46%),
+    linear-gradient(0deg, #4f2b847a, transparent 30%);
 }
 .lead-photo small {
   z-index: 2;
@@ -823,7 +855,7 @@ nav details:has([aria-current]) summary {
   inset: 0 auto 0 0;
   width: 40%;
   padding: 2.1cqw;
-  color: #dbc4ff;
+  color: white;
   font-size: 1.65cqw;
   font-weight: 600;
 }
@@ -842,7 +874,7 @@ nav details:has([aria-current]) summary {
   text-wrap: balance;
 }
 .lead-copy:hover h1 {
-  color: #ffe2a0;
+  color: var(--cream);
 }
 .year-art {
   position: absolute;
@@ -996,7 +1028,7 @@ nav details:has([aria-current]) summary {
   width: clamp(58px, 4.6vw, 76px);
 }
 .match-nav {
-  background: #211033;
+  background: black;
   color: white;
 }
 .match-nav .wrap {
@@ -1011,7 +1043,7 @@ nav details:has([aria-current]) summary {
 }
 .match-nav a:is(:hover, [aria-current]) {
   border-color: var(--gold);
-  color: #ffda7c;
+  color: var(--gold);
 }
 .match-heading {
   box-shadow: 0 5px 15px #24103912;
@@ -1026,8 +1058,6 @@ nav details:has([aria-current]) summary {
 }
 .match-heading h1 img {
   height: clamp(42px, 4vw, 61px);
-  filter: brightness(0) saturate(100%) invert(14%) sepia(38%) saturate(3662%)
-    hue-rotate(241deg) brightness(95%);
 }
 .match-heading label {
   display: flex;
@@ -1147,7 +1177,7 @@ nav details:has([aria-current]) summary {
   font:
     700 32px/1 "Barlow Condensed",
     sans-serif;
-  background: var(--purple);
+  background: linear-gradient(110deg, var(--purple) 50%, var(--away) 50%);
   color: white;
   min-height: 50px;
   position: relative;
@@ -1300,4 +1330,13 @@ nav details:has([aria-current]) summary {
     gap: 12px;
     padding: 15px;
   }
+}
+
+.content h2,
+.story {
+  color: var(--purple);
+}
+.story:hover,
+.more:hover {
+  color: var(--away);
 }
