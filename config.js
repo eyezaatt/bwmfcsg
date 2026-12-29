@@ -1,1 +1,1 @@
-const feeds = { matches: "", players: "", squad: "", media: "" };
+const feeds = { database: "", matches: "", players: "", squad: "", media: "" };

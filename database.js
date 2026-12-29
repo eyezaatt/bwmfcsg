@@ -1,0 +1,60 @@
+// Website Feed is a curated public CSV, never a link to the source workbook.
+function readDatabase(csv) {
+  const matches = [],
+    players = [];
+  for (const r of parse("database", csv)) {
+    const { season, date, venue, format, opponent, score, result } = r;
+    if (!["11-A-Side", "5-A-Side"].includes(format))
+      throw Error("Unknown match format");
+    const parts = score.match(
+      /^(\d+)\s*[-–]\s*(\d+)(?:\s*\((\d+)-(\d+)\s*P\))?$/i,
+    );
+    if (score && !parts) throw Error("Invalid score");
+    const [, gf = "", ga = "", pf, pa] = parts || [];
+    const outcome = score
+      ? +(pf ?? gf) > +(pa ?? ga)
+        ? "Win"
+        : +(pf ?? gf) < +(pa ?? ga)
+          ? "Loss"
+          : "Draw"
+      : "";
+    if (score && result && result !== outcome)
+      throw Error("Score and result disagree");
+    matches.push({
+      date,
+      season,
+      venue,
+      format,
+      opponent,
+      for: gf,
+      against: ga,
+      outcome,
+      penalties: pf ? pf + "–" + pa + " pens" : "",
+    });
+    if (!score) continue;
+    for (const [field, list] of [
+      ["goals", r.scorers],
+      ["assists", r.assists],
+    ]) {
+      // Accept a missing comma after an explicit multiplier.
+      for (const token of list
+        .replace(/(\s[x×]\d+)\s+(?=[A-Za-z])/gi, "$1,")
+        .split(/[,;\n]/)) {
+        const entry = token.trim().replace(/\s+/g, " ");
+        if (!entry || /\bO\.?G\.?($|\))|own goal|^(N\/A|NIL|-)$/i.test(entry))
+          continue;
+        const [, player, count] = entry.match(/^(.+?)(?:\s+[x×](\d+))?$/i);
+        players.push({
+          season,
+          date,
+          format,
+          player,
+          goals: 0,
+          assists: 0,
+          [field]: Number(count || 1),
+        });
+      }
+    }
+  }
+  return { matches, players };
+}

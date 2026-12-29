@@ -450,3 +450,6 @@ footer {
     padding: 15px 20px;
   }
 }
+.formats .tabs {
+  margin-top: 0;
+}
