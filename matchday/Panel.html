@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      [hidden] { display: none !important; }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 520px;
+        font: 16px Arial;
+        background: #f6f3fa;
+        color: #231530;
+        padding: 16px;
+      }
+      header {
+        font-weight: bold;
+        color: #4f2b84;
+        letter-spacing: 1px;
+        padding: 10px 0 18px;
+      }
+      section,
+      form {
+        background: white;
+        padding: 18px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        margin: 6px 0 12px;
+      }
+      input,
+      button,
+      select {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font: inherit;
+        font-size: 16px;
+        padding: 9px;
+        margin: 5px 0;
+        background: white;
+        color: #25143c;
+      }
+      button {
+        font-weight: bold;
+        background: #4f2b84;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      .gold {
+        background: #e2b444;
+        color: black;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      #board {
+        text-align: center;
+        background: linear-gradient(125deg, #341759, #5c29a0);
+        color: white;
+        overflow-wrap: anywhere;
+      }
+      #score {
+        font-size: 48px;
+        font-weight: bold;
+        margin: 7px;
+      }
+      #clock {
+        color: #ffda7d;
+        font: bold 24px monospace;
+      }
+      summary {
+        cursor: pointer;
+        padding: 14px 0;
+        font-weight: bold;
+      }
+      #log {
+        white-space: pre-line;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+      #notice {
+        color: #89183a;
+        font-weight: bold;
+      }
+      small {
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>BWM FC　 /　 MATCHDAY ADMIN</header>
+    <div id="notice" role="status">Connecting…</div>
+    <form id="setup" hidden>
+      <b>Set up match</b>
+      <p>
+        <small
+          >All match details and events you save will be public. Use display
+          names only.</small
+        >
+      </p>
+      <label>Opponent<input name="opponent" required maxlength="70" /></label>
+      <label>Venue<input name="venue" /></label>
+      <label
+        >Kick-off · Singapore time<input
+          name="kick"
+          type="datetime-local"
+          required
+      /></label>
+      <div class="pair">
+        <label
+          >Season<input name="season" required placeholder="YYYY/YY" /></label
+        ><label
+          >Format<select name="format">
+            <option>11-A-Side</option>
+            <option>5-A-Side</option>
+          </select></label
+        >
+      </div>
+      <div class="pair">
+        <label
+          >First half · min<input
+            type="number"
+            name="first"
+            min="1"
+            max="120"
+            required /></label
+        ><label
+          >Second half · min<input
+            type="number"
+            name="second"
+            min="1"
+            max="120"
+            required
+        /></label>
+      </div>
+      <button>Show upcoming match</button>
+    </form>
+    <main hidden id="controls">
+      <section id="board">
+        <div id="teams"></div>
+        <div id="score"></div>
+        <div id="clock"></div>
+        <p id="info"></p>
+        <button id="advance" class="gold"></button>
+      </section>
+      <section id="actions">
+        <div class="pair">
+          <button data-goal="home">+ BWM goal</button
+          ><button data-goal="away">+ Opp. goal</button>
+        </div>
+        <details id="events">
+          <summary>Cards, substitutions &amp; goal details</summary>
+          <select id="side" aria-label="Team">
+            <option value="home">BWM</option>
+            <option value="away">Opponent</option>
+          </select>
+          <select id="kind" aria-label="Event">
+            <option>Goal</option>
+            <option>Yellow card</option>
+            <option>Red card</option>
+            <option>Substitution</option>
+          </select>
+          <label
+            >Player / player off<input
+              id="player"
+              placeholder="Optional for goals"
+          /></label>
+          <label>Assist / player on<input id="other" /></label>
+          <button id="record">Save event</button>
+        </details>
+        <details>
+          <summary>Adjust clock</summary>
+          <input
+            id="adjust"
+            aria-label="Total time"
+            placeholder="Total minutes:seconds"
+          /><button id="set">Set match time</button>
+        </details>
+      </section>
+      <section id="manage">
+        <details id="duration">
+          <summary>Change second half</summary>
+          <input
+            id="minutes"
+            type="number"
+            aria-label="Second half minutes"
+          /><button id="save">Save minutes</button>
+        </details>
+        <button id="undo">Undo last action</button
+        ><button id="publish" class="gold">Publish final result</button
+        ><button id="closeMatch">Close match</button>
+      </section>
+      <section>
+        <b>Timeline</b>
+        <div id="log"></div>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let state,
+        offset = 0,
+        busy = false;
+      function send(op, fields = {}) {
+        if (busy) return;
+        busy = true;
+        $("notice").textContent = "Saving…";
+        document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        function done(message) {
+          busy = false;
+          $("notice").textContent = message;
+          document
+            .querySelectorAll("button")
+            .forEach((b) => (b.disabled = false));
+        }
+        google.script.run
+          .withFailureHandler((e) =>
+            done(e.message + " Reload to verify before retrying."),
+          )
+          .withSuccessHandler((s) => {
+            state = s;
+            offset = s.now - Date.now();
+            done("");
+            draw();
+            if (op === "Goal" || op === "Substitution" || op.includes("card")) {
+              $("player").value = $("other").value = "";
+              $("events").open = false;
+            }
+          })
+          .command({ op, rev: state?.rev ?? 0, ...fields });
+      }
+      function tick() {
+        const m = state?.m;
+        if (!m) return;
+        const t = Math.max(
+          0,
+          Math.floor((Date.now() + offset - m.start) / 1000),
+        );
+        const sec = m.base + t;
+        $("clock").textContent =
+          m.phase +
+          (["First half", "Second half"].includes(m.phase)
+            ? " · " +
+              Math.floor(sec / 60) +
+              ":" +
+              String(sec % 60).padStart(2, "0")
+            : "");
+      }
+      function draw() {
+        const m = state.m;
+        $("setup").hidden = !!m;
+        $("controls").hidden = !m;
+        if (!m) return;
+        $("teams").textContent = "BWM  vs  " + m.opponent;
+        $("score").textContent = m.home + " – " + m.away;
+        $("info").textContent =
+          m.date +
+          " · " +
+          m.first +
+          " + " +
+          m.second +
+          " min" +
+          (m.published ? " · Published" : "");
+        $("advance").hidden = m.phase === "FT";
+        $("advance").textContent =
+          {
+            Upcoming: "Kick off",
+            "First half": "Half time",
+            HT: "Start second half",
+            "Second half": "Full time",
+          }[m.phase] || "";
+        $("actions").hidden = !["First half", "Second half"].includes(m.phase);
+        $("minutes").value = m.second;
+        $("duration").hidden = m.phase === "FT";
+        $("undo").hidden = m.published || m.phase === "Upcoming";
+        $("publish").hidden = m.phase !== "FT" || m.published;
+        $("closeMatch").hidden = !m.published && m.phase !== "Upcoming";
+        $("log").textContent =
+          m.events
+            .slice()
+            .reverse()
+            .map((e) =>
+              [
+                e.minute + "′",
+                e.team === "home" ? "BWM" : m.opponent,
+                e.kind,
+                e.player,
+                e.other,
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            )
+            .join("\n") || "No events yet";
+        tick();
+      }
+      $("setup").onsubmit = (e) => {
+        e.preventDefault();
+        send("setup", Object.fromEntries(new FormData(e.target)));
+      };
+      $("advance").onclick = () => send("advance");
+      $("set").onclick = () => send("adjust", { clock: $("adjust").value });
+      $("save").onclick = () =>
+        send("duration", { second: $("minutes").value });
+      $("undo").onclick = () => send("undo");
+      $("publish").onclick = () => {
+        if (
+          confirm(
+            "Save this score and recorded names to Overall Matches? Check the timeline first. Publishing locks this result.",
+          )
+        )
+          send("publish");
+      };
+      $("closeMatch").onclick = () => {
+        if (confirm("Remove the match from the live feed?")) send("close");
+      };
+      document.querySelectorAll("[data-goal]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            $("side").value = b.dataset.goal;
+            $("kind").value = "Goal";
+            $("events").open = true;
+            $("player").focus();
+          }),
+      );
+      $("record").onclick = () =>
+        send($("kind").value, {
+          team: $("side").value,
+          player: $("player").value,
+          other: $("other").value,
+        });
+      setInterval(tick, 1000);
+      send("read");
+    </script>
+  </body>
+</html>

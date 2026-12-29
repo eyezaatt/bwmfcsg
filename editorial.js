@@ -105,7 +105,7 @@ function navigation(key) {
     `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${label}</a>`;
   return (
     link("home") +
-    `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${link("upcoming")}${link("results")}</div></details>` +
+    `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${liveURL ? link("live") : ""}${link("upcoming")}${link("results")}</div></details>` +
     link("squad") +
     `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
     `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
