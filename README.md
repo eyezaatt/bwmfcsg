@@ -38,7 +38,7 @@ The BWM FC crest is a vector tracing of the club logo. The illustration does not
 
 Merge approved updates into the Pages source branch club-website, served from / (root). Check the homepage, reload #players, verify the mobile menu and compare rankings against the published tabs.
 
-Space Grotesk is licensed under space-grotesk-OFL.txt. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
+Body text uses locally installed Helvetica Neue, Helvetica, Arial or the system sans-serif fallback. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
 
 Integral CF Medium uses a Latin web subset of the club-supplied font. Main titles use fixed Integral CF ExtraBold and ExtraBold Oblique artwork with accessible text alternatives. TeX Gyre Termes Italic and Bold Italic are distributed under the GUST Font License (termes-license.txt).
 

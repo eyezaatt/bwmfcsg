@@ -18,18 +18,12 @@
   font-weight: 500;
   font-display: swap;
 }
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("space-grotesk.ttf") format("truetype");
-  font-weight: 300 700;
-  font-display: swap;
-}
 * {
   box-sizing: border-box;
 }
 :root {
-  --medium: "Integral CF Medium", "Space Grotesk", sans-serif;
-  --font: "Space Grotesk", Arial, sans-serif;
+  --medium: "Integral CF Medium", var(--font);
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --purple: #4f2b84;
   --gold: #e2b444;
   --away: #5c29a0;
@@ -1584,17 +1578,18 @@ nav details:has([aria-current]) summary {
 }
 
 /* Medium for short labels, mixed case for longer reading. */
-nav, .players article strong, .hub h2, .season-band b, .spot h3, li strong, dd {
+nav, .hub h2, .season-band b, li strong, dd {
   font-family: var(--medium);
   font-weight: 500;
   letter-spacing: 0;
 }
 nav { font-size: clamp(12px, .93vw, 16px); }
 nav a, nav summary, .score b { font-weight: 500; }
-.players article strong { font-size: 18px; }
+.players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 700; }
+.players article strong { font-size: 20px; }
 .hub h2 { font-size: clamp(16px, 1.5vw, 24px); line-height: 1.25; }
 .season-band b { font-size: clamp(30px, 4vw, 56px); }
-.spot h3 { font-size: clamp(16px, 6cqw, 40px); }
+.spot h3 { text-transform: none; font-size: clamp(22px, 8cqw, 48px); }
 @media (max-width: 1260px) {
   nav.open { font-size: 14px; }
 }
