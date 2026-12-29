@@ -668,7 +668,7 @@ aside p {
   display: block;
   font-size: 22px;
 }
-.players img {
+.players .portrait {
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
@@ -682,6 +682,7 @@ aside p {
   background: #efe9fb;
 }
 li .portrait {
+  flex-shrink: 0;
   width: 46px;
   height: 46px;
   object-fit: cover;
@@ -1339,4 +1340,21 @@ nav details:has([aria-current]) summary {
 .story:hover,
 .more:hover {
   color: var(--away);
+}
+
+/* Keep the original Flickr images intact and frame each portrait at display size. */
+.frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #4f2b84;
+}
+.frame img {
+  position: absolute;
+  width: var(--zoom);
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 44%;
+  transform: translate(var(--x), var(--y));
 }

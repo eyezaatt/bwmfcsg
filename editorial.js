@@ -1,5 +1,14 @@
 // Only add approved portraits. Keys must match public display names.
-const portraits = {};
+// Flickr source, face centre (%) and frame width relative to the photo (%).
+const portraits = {
+  Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
+  Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
+  Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
+  Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
+  Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
+  Aniq: ["https://live.staticflickr.com/65535/55334920853_6a544a73a7_b.jpg", 44.17, 37.50, 29.17],
+  Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
+};
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
   ["BWM vs Cobra Kai FC", "13 Dec 2026", "72177720337522004"],
@@ -47,9 +56,13 @@ function photo(index, fallback, cls = "") {
     : `<div class="photo ${cls}"><img src="${fallback}" alt=""></div>`;
 }
 function portrait(name) {
-  const src =
-    data.squad.find((r) => r.player === name)?.photo ||
-    (Object.hasOwn(portraits, name) ? portraits[name] : "");
+  const custom = data.squad.find((r) => r.player === name)?.photo;
+  const entry = Object.hasOwn(portraits, name) && portraits[name];
+  if (!custom && entry) {
+    const [url, x, y, width] = entry;
+    return `<span class="portrait frame" style="--zoom:${10000 / width}%;--x:-${x}%;--y:-${y}%"><img data-fallback="crest.svg" loading="lazy" src="${url}" alt=""></span>`;
+  }
+  const src = custom;
   if (!src || !/^(https:\/\/|players\/)/.test(src)) return "";
   return `<img class="portrait" data-fallback="crest.svg" loading="lazy" src="${esc(src)}" alt="${esc(name)}">`;
 }
@@ -145,6 +158,10 @@ page.addEventListener(
     const fallback = img.dataset.fallback;
     delete img.dataset.fallback;
     img.alt = "";
+    if (img.parentElement.matches(".frame")) {
+      img.className = "portrait placeholder";
+      img.parentElement.replaceWith(img);
+    }
     img.src = fallback;
     if (img.closest("a.photo")) {
       const box = document.createElement("div");
