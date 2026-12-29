@@ -1,6 +1,8 @@
 const routes = {
   home: "Home",
   fixtures: "Fixtures & Results",
+  upcoming: "Fixtures",
+  results: "Results",
   seasons: "Season Statistics",
   players: "Player Statistics",
   records: "Club Records",
@@ -23,7 +25,7 @@ const selected = (r) => !r.format || r.format === format;
 let metric = "Goals",
   season = "",
   year = "",
-  tab = "All";
+  matchSeason = "";
 const esc = (s) =>
   String(s ?? "")
     .replaceAll("&", "&amp;")
@@ -230,15 +232,9 @@ function render() {
         leaderboard();
       break;
     case "fixtures":
-      body =
-        buttons(["All", "Fixtures", "Results"], tab, "tab") +
-        [
-          ...(tab === "Results" ? [] : upcoming),
-          ...(tab === "Fixtures" ? [] : results),
-        ]
-          .map(match)
-          .join("");
-      if (!body.includes("<article")) body += empty("No matches in this view.");
+    case "results":
+    case "upcoming":
+      body = matchList(key, results, upcoming);
       break;
     case "players":
       body = leaderboard();
@@ -284,19 +280,20 @@ function render() {
       body = `<img class="badge" src="crest.svg?v=2023" alt=""><h2>Benchwarmers FC Singapore</h2><p>Established in 2023, Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
   }
   const home = key === "home";
-  if (
-    feeds.database &&
-    ["fixtures", "players", "records", "seasons"].includes(key)
-  ) {
+  if (feeds.database && ["players", "records", "seasons"].includes(key)) {
     body =
       '<div class="formats">' +
       buttons(["11-A-Side", "5-A-Side"], format, "format") +
       "</div>" +
       body;
   }
-  const banner = home
-    ? leadStory()
-    : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg" alt="${routes[key]}"></h1></div></div>`;
+  const centre = ["fixtures", "results", "upcoming"].includes(key);
+  document.body.classList.toggle("match-page", centre);
+  const banner = centre
+    ? matchHeader(key, matches)
+    : home
+      ? leadStory()
+      : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg" alt="${routes[key]}"></h1></div></div>`;
   page.innerHTML = `${banner}<div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
 }
 page.onclick = (e) => {
@@ -306,7 +303,8 @@ page.onclick = (e) => {
   else if (b.dataset.control === "format") {
     format = b.textContent;
     season = year = "";
-  } else tab = b.textContent;
+    matchSeason = "";
+  } else return;
   render();
   page
     .querySelector(`[data-control="${b.dataset.control}"][aria-pressed=true]`)
@@ -314,7 +312,8 @@ page.onclick = (e) => {
 };
 page.onchange = (e) => {
   const label = e.target.getAttribute("aria-label");
-  if (label === "season") season = e.target.value;
+  if (label === "match season") matchSeason = e.target.value;
+  else if (label === "season") season = e.target.value;
   else year = e.target.value;
   render();
   page.querySelector(`[aria-label="${label}"]`).focus({ preventScroll: true });
@@ -333,7 +332,7 @@ document.querySelector("#hits").onclick = (e) => {
   if (!a) return;
   if (a.dataset.format) {
     format = a.dataset.format;
-    tab = "All";
+    matchSeason = "";
   }
   if (a.hash === "#players") {
     season = year = "";
@@ -364,10 +363,6 @@ document.addEventListener("click", (e) => {
   });
 });
 links.onclick = (e) => {
-  if (e?.target.closest('a[href="#fixtures"]')) {
-    tab = e.target.closest("a").dataset.view || "All";
-    if (location.hash === "#fixtures") render();
-  }
   if (e && !e.target.closest("a")) return;
   links.querySelectorAll("details").forEach((d) => (d.open = false));
   links.classList.remove("open");
