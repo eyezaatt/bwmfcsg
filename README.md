@@ -53,3 +53,7 @@ Add approved player photos under players/ or use direct HTTPS image URLs. In edi
 Keep the nine Website Feed columns in their original order. For a countdown, optionally append a tenth column named `time`. Use 24-hour Singapore time such as `19:30` and leave score and result blank until full time. Fixtures without a time still show their date. No private sheet access is needed.
 
 The season strip, Golden Boot (including ties) and daily portrait spotlight use the most recent completed match's season and selected format. Form runs oldest to newest. The unbeaten streak and milestones span seasons within that format. Milestones show up to three players within three goals of their next multiple of ten. Anniversaries use Singapore dates. The kit graphics illustrate the colour schemes.
+
+## Live match centre
+
+See [matchday setup](matchday/README.md). The website remains in ordinary mode until a public reader URL is configured.

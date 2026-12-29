@@ -1628,3 +1628,35 @@ nav a, nav summary, .score b { font-weight: 500; }
   .photo img { transition:none; }
   a.photo:hover img { transform:none; }
 }
+
+.broadcast {
+  background: linear-gradient(110deg,#25113f,#4f2b84 65%,#5c29a0);
+  color:white;
+  margin-top:24px;
+  padding:24px 16px;
+  border-radius:16px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+.broadcast h2 {
+  display:flex;
+  justify-content:center;
+  color:white;
+  margin:15px 0;
+  font-size:clamp(19px,2vw,32px);
+}
+.broadcast h2:before {display:none}
+.broadcast strong {color:#e2b444;white-space:nowrap;font:500 30px var(--medium)}
+.broadcast a {display:block;color:#e4cba2;margin-top:12px;font-weight:bold}
+.onair:before {content:"";display:inline-block;width:10px;height:10px;background:#ff6767;border-radius:50%;margin-right:8px}
+@media(prefers-reduced-motion:no-preference){
+  .onair:before {animation:pulse 1.2s alternate infinite}
+}
+@keyframes pulse {to {opacity:.45}}
+[data-clock] {font-variant-numeric:tabular-nums;color:#ffe2a6}
+.goalflash {font:500 24px var(--medium);color:#ffda7d}
+.live-events {max-width:740px;margin:auto;line-height:1.8;text-align:center}
+.live-events h2 {margin:28px 0 12px}
+.live-events p {padding:12px 0;margin:0;text-align:left;border-bottom:1px solid #ddd}
+@media(max-width:640px){.broadcast h2{flex-direction:column;gap:8px}}

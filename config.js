@@ -6,3 +6,4 @@ const feeds = {
   squad: "",
   media: "",
 };
+const liveURL = ""; // Public reader /exec only
