@@ -9,6 +9,7 @@ const routes = {
   about: "About Us",
 };
 const fields = {
+  database: "season date format opponent",
   matches: "date season opponent for against",
   players: "date season player goals assists",
   squad: "player",
@@ -17,6 +18,8 @@ const fields = {
 const data = {},
   failed = new Set();
 for (const key in fields) data[key] = [];
+let format = "11-A-Side";
+const selected = (r) => !r.format || r.format === format;
 let metric = "Goals",
   season = "",
   year = "",
@@ -46,6 +49,12 @@ function parse(key, csv) {
     delimiter: ",",
     transform: (v) => v.trim(),
   });
+  if (
+    key === "database" &&
+    result.meta.fields.join(",") !==
+      "season,date,venue,format,opponent,score,result,scorers,assists"
+  )
+    throw Error("Invalid Website Feed");
   const required = fields[key].split(" ");
   if (
     result.errors.length ||
@@ -81,14 +90,17 @@ function parse(key, csv) {
 async function refresh() {
   await Promise.all(
     Object.entries(feeds).map(async ([key, url]) => {
-      if (!url) return;
+      if (!url || (feeds.database && ["matches", "players"].includes(key)))
+        return;
       try {
         const res = await fetch(url, {
           cache: "no-store",
           signal: AbortSignal.timeout(15000),
         });
         if (!res.ok) throw Error(res.status);
-        data[key] = parse(key, await res.text());
+        if (key === "database")
+          Object.assign(data, readDatabase(await res.text()));
+        else data[key] = parse(key, await res.text());
         failed.delete(key);
       } catch (e) {
         failed.add(key);
@@ -100,7 +112,7 @@ async function refresh() {
   setTimeout(refresh, 300000);
 }
 function match(m) {
-  return `<article class="match"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
+  return `<article class="match"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)} ${esc(m.penalties)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
 }
 function card(title, symbol, m, msg) {
   return `<section class="card"><h3>${icon(symbol)}${title}</h3>${m ? match(m) : empty(msg)}</section>`;
@@ -129,7 +141,7 @@ function select(label, values, current) {
 }
 function leaderboard() {
   const totals = new Map();
-  for (const r of data.players) {
+  for (const r of data.players.filter(selected)) {
     if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
       continue;
     const value =
@@ -140,9 +152,9 @@ function leaderboard() {
           : +r.goals + +r.assists;
     totals.set(r.player, (totals.get(r.player) || 0) + value);
   }
-  const sorted = [...totals].sort(
-    ([a, x], [b, y]) => y - x || a.localeCompare(b),
-  );
+  const sorted = [...totals]
+    .filter(([, n]) => n > 0)
+    .sort(([a, x], [b, y]) => y - x || a.localeCompare(b));
   let rank;
   return (
     row(
@@ -150,12 +162,12 @@ function leaderboard() {
       '<div class="filters">' +
         select(
           "season",
-          data.players.map((r) => r.season),
+          data.players.filter(selected).map((r) => r.season),
           season,
         ) +
         select(
           "calendar year",
-          data.players.map((r) => r.date.slice(0, 4)),
+          data.players.filter(selected).map((r) => r.date.slice(0, 4)),
           year,
         ) +
         "</div>",
@@ -178,8 +190,12 @@ function summary(results) {
   return [...new Set(results.map((m) => m.season))]
     .map((s) => {
       const games = results.filter((m) => m.season === s),
-        w = games.filter((m) => +m.for > +m.against).length,
-        d = games.filter((m) => +m.for === +m.against).length;
+        w = games.filter((m) =>
+          m.outcome ? m.outcome === "Win" : +m.for > +m.against,
+        ).length,
+        d = games.filter((m) =>
+          m.outcome ? m.outcome === "Draw" : +m.for === +m.against,
+        ).length;
       return `<h2>${esc(s)}</h2><dl>${Object.entries({
         Played: games.length,
         Won: w,
@@ -204,9 +220,9 @@ function render() {
         `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${v}</a>`,
     )
     .join("");
-  const matches = [...data.matches].sort((a, b) =>
-      a.date.localeCompare(b.date),
-    ),
+  const matches = data.matches
+      .filter(selected)
+      .sort((a, b) => a.date.localeCompare(b.date)),
     results = matches.filter(played).reverse(),
     upcoming = matches.filter((m) => !played(m));
   let body = "";
@@ -251,7 +267,9 @@ function render() {
       body = summary(results);
       break;
     case "records": {
-      const wins = results.filter((m) => +m.for > +m.against);
+      const wins = results.filter((m) =>
+        m.outcome ? m.outcome === "Win" : +m.for > +m.against,
+      );
       const best = (list, score) => {
         const max = Math.max(...list.map(score));
         return (
@@ -290,15 +308,30 @@ function render() {
       body = `<img class="badge" src="crest.svg" alt=""><h2>Benchwarmers FC Singapore</h2><p>Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
   }
   const home = key === "home";
+  if (
+    feeds.database &&
+    ["home", "fixtures", "players", "records", "seasons"].includes(key)
+  ) {
+    body =
+      '<div class="formats">' +
+      buttons(["11-A-Side", "5-A-Side"], format, "format") +
+      "</div>" +
+      body;
+  }
   page.innerHTML = `<div class="hero ${home ? "home" : ""}"><div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1>${home ? "Benchwarmers FC<br><span>Singapore</span>" : routes[key]}</h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
 }
 page.onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.control === "metric") metric = b.textContent;
-  else tab = b.textContent;
+  else if (b.dataset.control === "format") {
+    format = b.textContent;
+    season = year = "";
+  } else tab = b.textContent;
   render();
-  page.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+  page
+    .querySelector(`[data-control="${b.dataset.control}"][aria-pressed=true]`)
+    .focus({ preventScroll: true });
 };
 page.onchange = (e) => {
   const label = e.target.getAttribute("aria-label");

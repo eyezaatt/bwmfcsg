@@ -2,7 +2,20 @@
 
 Static website for https://eyezaatt.github.io/bwmfcsg/. No build, backend or API key required. Serve the parent folder with `python3 -m http.server 8000` and open http://localhost:8000/bwmfcsg/. Hash links such as #players work on direct visits.
 
-## Connect Google Sheets
+## Connect the club database
+
+Keep the source workbook private. Review the Website Feed tab, including display names and venues. Once approved, use File → Share → Publish to web, choose **Website Feed only**, select CSV and enable automatic republishing. Never publish the entire workbook. Paste the single-tab published CSV URL into the database field in config.js. Check that it works signed out. Leave it blank until approved.
+
+The feed uses these columns in order.
+
+`season,date,venue,format,opponent,score,result,scorers,assists`
+
+Enter dated matches below a Season YYYY/YY heading in Overall Matches. Use 11-A-Side or 5-A-Side. Internal games are excluded. Leave fixture scores empty. Enter final scores club-first with an optional penalty score in parentheses followed by P inside the parentheses. Separate player names with commas and use x2 for two credits. Own goals are excluded from individual totals. Keep names consistent as the site groups exact display names. The leaderboards count recorded events only. The dated match log supplies season totals. Shootouts determine the winner but do not increase goals scored.
+
+## Alternative separate Google Sheets feeds
+
+With database configured, the site ignores separate matches and players URLs. Squad and media remain optional.
+
 
 Use a dedicated spreadsheet containing only information approved for public release. Create any of these tabs with the exact first row shown. Use one column per field. Keep dates as plain text in YYYY-MM-DD format and season labels consistent across tabs.
 
@@ -23,6 +36,6 @@ The filters intersect. Contributions equal goals plus assists. Ties share rank. 
 
 Review the provisional BW crest and generated Singapore pitch illustration before release. The illustration does not identify a club venue. No match or roster data is bundled.
 
-After merging, go to Settings → Pages → Deploy from a branch → main → / (root) → Save. Check the homepage, reload #players, verify the mobile menu and compare rankings against the published tabs.
+Merge approved updates into the Pages source branch club-website, served from / (root). Check the homepage, reload #players, verify the mobile menu and compare rankings against the published tabs.
 
 Barlow Condensed is licensed under OFL.txt. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
