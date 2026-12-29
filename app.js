@@ -112,7 +112,7 @@ async function refresh() {
   setTimeout(refresh, 300000);
 }
 function match(m) {
-  return `<article class="match"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)} ${esc(m.penalties)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
+  return `<article class="match" data-entry="${esc(m.opponent + "|" + m.date)}"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)} ${esc(m.penalties)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
 }
 function card(title, symbol, m, msg) {
   return `<section class="card"><h3>${icon(symbol)}${title}</h3>${m ? match(m) : empty(msg)}</section>`;
@@ -178,7 +178,7 @@ function leaderboard() {
         sorted
           .map(([name, n], i) => {
             if (i === 0 || sorted[i - 1][1] !== n) rank = i + 1;
-            return `<li><b>${rank}</b> ${esc(name)} <strong>${n}</strong></li>`;
+            return `<li data-entry="${esc(name)}"><b>${rank}</b>${portrait(name)} ${esc(name)} <strong>${n}</strong></li>`;
           })
           .join("") +
         "</ol>"
@@ -214,12 +214,7 @@ function render() {
     ? location.hash.slice(1)
     : "home";
   document.title = routes[key] + " | Benchwarmers FC Singapore";
-  links.innerHTML = Object.entries(routes)
-    .map(
-      ([k, v]) =>
-        `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${v}</a>`,
-    )
-    .join("");
+  links.innerHTML = navigation(key);
   const matches = data.matches
       .filter(selected)
       .sort((a, b) => a.date.localeCompare(b.date)),
@@ -229,24 +224,9 @@ function render() {
   switch (key) {
     case "home":
       body =
-        row(
-          "<h2>Match Centre</h2>",
-          `<a class="more" href="#fixtures">All fixtures & results ${arrow}</a>`,
-        ) +
-        '<div class="grid">' +
-        card(
-          "Next Match",
-          "calendar-clock",
-          upcoming[0],
-          "No upcoming fixture announced.",
-        ) +
-        card(
-          "Latest Result",
-          "trophy",
-          results[0],
-          "No results published yet.",
-        ) +
-        "</div><hr>" +
+        features(results, upcoming) +
+        "<hr>" +
+        buttons(["11-A-Side", "5-A-Side"], format, "format") +
         leaderboard();
       break;
     case "fixtures":
@@ -287,22 +267,17 @@ function render() {
       break;
     }
     case "squad":
-      body =
-        data.squad
-          .map(
-            (r) =>
-              `<article><strong>${esc(r.player)}</strong> ${esc(r.position)}</article>`,
-          )
-          .join("") || empty("Squad list pending publication.");
+      body = squadView();
       break;
     case "media":
       body =
+        albumView() +
         data.media
           .map(
             (r) =>
               `<article><a href="${esc(r.url)}">${esc(r.title)} ↗</a></article>`,
           )
-          .join("") || empty("No match highlights published yet.");
+          .join("");
       break;
     case "about":
       body = `<img class="badge" src="crest.svg?v=2023" alt=""><h2>Benchwarmers FC Singapore</h2><p>Established in 2023, Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
@@ -310,7 +285,7 @@ function render() {
   const home = key === "home";
   if (
     feeds.database &&
-    ["home", "fixtures", "players", "records", "seasons"].includes(key)
+    ["fixtures", "players", "records", "seasons"].includes(key)
   ) {
     body =
       '<div class="formats">' +
@@ -318,7 +293,7 @@ function render() {
       "</div>" +
       body;
   }
-  page.innerHTML = `<div class="hero ${home ? "home" : ""}"><div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1><img src="titles/${key}.svg" alt="${home ? "Benchwarmers FC Singapore" : routes[key]}"></h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
+  page.innerHTML = `<div class="hero ${home ? "home" : ""}">${home ? photo(0, "kit.webp", "cover") : ""}<div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1><img src="titles/${key}.svg" alt="${home ? "Benchwarmers FC Singapore" : routes[key]}"></h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
 }
 page.onclick = (e) => {
   const b = e.target.closest("button");
@@ -342,7 +317,49 @@ page.onchange = (e) => {
 };
 menu.onclick = () =>
   menu.setAttribute("aria-expanded", links.classList.toggle("open"));
-links.onclick = () => {
+document.querySelector("#find").onclick = () => {
+  links.onclick();
+  query.value = "";
+  searchSite();
+  finder.showModal();
+};
+query.oninput = searchSite;
+document.querySelector("#hits").onclick = (e) => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  if (a.dataset.format) {
+    format = a.dataset.format;
+    tab = "All";
+  }
+  if (a.hash === "#players") {
+    season = year = "";
+    metric = "Goal Contributions";
+  }
+  e.preventDefault();
+  finder.close();
+  const focusResult = () => {
+    const target = [...page.querySelectorAll("[data-entry]")].find(
+      (el) => el.dataset.entry === a.dataset.target,
+    );
+    if (target) {
+      target.scrollIntoView({ block: "center" });
+      target.classList.add("found");
+    }
+  };
+  if (a.hash === location.hash) {
+    render();
+    focusResult();
+  } else {
+    window.addEventListener("hashchange", focusResult, { once: true });
+    location.hash = a.hash;
+  }
+};
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("details")) links.querySelector("details").open = false;
+});
+links.onclick = (e) => {
+  if (e && !e.target.closest("a")) return;
+  links.querySelector("details").open = false;
   links.classList.remove("open");
   menu.setAttribute("aria-expanded", "false");
 };

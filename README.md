@@ -41,3 +41,9 @@ Merge approved updates into the Pages source branch club-website, served from / 
 Barlow Condensed and Space Grotesk are licensed under OFL.txt and space-grotesk-OFL.txt respectively. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
 
 Main titles use fixed Integral CF ExtraBold and ExtraBold Oblique artwork with accessible text alternatives. TeX Gyre Termes Italic and Bold Italic are distributed under the GUST Font License (termes-license.txt).
+
+## Photography
+
+The six match photographs in editorial.js link directly to Izzat Razali on Flickr. Order sets the homepage banner, result image and gallery teaser. All six appear on Squad. If an image becomes unavailable, the site switches to local illustrative artwork. The shirt and football illustrations are decorative.
+
+Add approved player photos under players/ or use direct HTTPS image URLs. In editorial.js, add entries to portraits using the exact public display name as the key and the relative image path as the value. Alternatively, include a photo column in the optional squad CSV alongside player and position. A supplied squad list controls which players appear on Squad. Matched pictures also appear beside leaderboard names. Use approved images only and keep the private database unpublished.
