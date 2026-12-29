@@ -318,7 +318,7 @@ function render() {
       "</div>" +
       body;
   }
-  page.innerHTML = `<div class="hero ${home ? "home" : ""}"><div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1>${home ? "Benchwarmers FC<br><span>Singapore</span>" : routes[key]}</h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
+  page.innerHTML = `<div class="hero ${home ? "home" : ""}"><div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1><img src="titles/${key}.svg" alt="${home ? "Benchwarmers FC Singapore" : routes[key]}"></h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
 }
 page.onclick = (e) => {
   const b = e.target.closest("button");
