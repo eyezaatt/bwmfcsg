@@ -13,7 +13,7 @@ function matchHeader(key, matches) {
     .join("");
   return `<div class="match-nav"><div class="wrap">${links}</div></div>
  <section class="match-heading"><div class="wrap">
- <div class="row"><h1><img src="titles/${key}.svg" alt="${routes[key]}"></h1>
+ <div class="row"><h1><img src="titles/${key}.svg?v=edges1" alt="${routes[key]}"></h1>
  <label>Season ${select(
    "match season",
    matches.map((m) => m.season),
