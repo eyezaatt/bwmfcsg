@@ -1,8 +1,20 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("display.ttf?v=700") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("space-grotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
 :root {
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Space Grotesk", Arial, sans-serif;
   --purple: #4f2b84;
   --gold: #e2b444;
   --light: #ba9aff;
@@ -51,7 +63,7 @@ header {
   grid-template-columns: auto auto;
   column-gap: 11px;
   align-items: center;
-  font: 800 17px/1.1 var(--font);
+  font: 700 22px/1 "Barlow Condensed", sans-serif;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -126,20 +138,22 @@ nav [aria-current]:after {
 h1,
 h2,
 h3 {
-  font: 800 40px/1.05 var(--font);
+  font: 700 40px/1.05 var(--font);
   letter-spacing: -0.04em;
   text-transform: uppercase;
   margin: 0;
 }
 h1 {
-  font-size: clamp(30px, 4.4vw, 74px);
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: normal;
+  font-size: clamp(38px, 5vw, 84px);
   transform: skew(-7deg);
   transform-origin: left bottom;
   margin-top: 20px;
   line-height: 0.94;
 }
 .home h1 {
-  font-size: clamp(50px, 5.1vw, 84px);
+  font-size: clamp(62px, 6.5vw, 110px);
   margin-left: -0.13em;
 }
 span {
@@ -284,7 +298,7 @@ dl {
 }
 dd {
   margin: 6px 0;
-  font: 800 38px var(--font);
+  font: 700 38px var(--font);
   color: var(--purple);
 }
 button,
@@ -383,7 +397,7 @@ footer {
       linear-gradient(90deg, #100720cc, #10072035), url(pitch.webp);
   }
   .home h1 {
-    font-size: 8.4vw;
+    font-size: 10.6vw;
     margin-top: 22px;
   }
   .label {
