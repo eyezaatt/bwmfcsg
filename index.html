@@ -5,20 +5,24 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=integral-termes" />
+    <link rel="stylesheet" href="style.css?v=editorial" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js"></script>
     <script defer src="database.js"></script>
-    <script defer src="app.js?v=integral-termes"></script>
+    <script defer src="editorial.js"></script>
+    <script defer src="app.js?v=editorial"></script>
   </head>
   <body>
     <header>
       <div class="wrap row">
         <a href="#home" class="brand"
-          ><img src="crest.svg?v=2023" alt="" />Benchwarmers FC<small
-            >Singapore</small
-          ></a
-        ><button
+          ><img src="crest.svg?v=2023" alt="Benchwarmers FC Singapore"
+        /></a>
+        <nav id="links"></nav>
+        <button id="find" aria-label="Search website">
+          <img src="search.svg" alt="" />
+        </button>
+        <button
           id="menu"
           aria-expanded="false"
           aria-controls="links"
@@ -26,9 +30,20 @@
         >
           ☰
         </button>
-        <nav id="links"></nav>
       </div>
     </header>
+    <dialog id="finder" aria-label="Site search">
+      <form method="dialog" class="row">
+        <input
+          id="query"
+          type="search"
+          placeholder="Search pages, players or opponents"
+          aria-label="Search"
+          autofocus
+        /><button aria-label="Close search">×</button>
+      </form>
+      <div id="hits"></div>
+    </dialog>
     <main id="page"></main>
     <footer>
       <div class="wrap row">
