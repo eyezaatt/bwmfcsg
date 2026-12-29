@@ -211,7 +211,8 @@ function summary(results) {
     })
     .join("");
 }
-function render() {
+function render(animateRanks = false) {
+  const oldRanks = animateRanks === true ? rankPositions() : null;
   const key = Object.hasOwn(routes, location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
@@ -292,6 +293,7 @@ function render() {
       : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg?v=edges1" alt="${routes[key]}"></h1></div></div>`;
   page.innerHTML = `${banner}<div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
   clearInterval(countdownTimer);
+  animatePage(key, oldRanks);
   if (home) activateHome(results);
 }
 page.onclick = (e) => {
@@ -303,7 +305,7 @@ page.onclick = (e) => {
     season = year = "";
     matchSeason = "";
   } else return;
-  render();
+  render(true);
   page
     .querySelector(`[data-control="${b.dataset.control}"][aria-pressed=true]`)
     .focus({ preventScroll: true });
@@ -313,7 +315,7 @@ page.onchange = (e) => {
   if (label === "match season") matchSeason = e.target.value;
   else if (label === "season") season = e.target.value;
   else year = e.target.value;
-  render();
+  render(true);
   page.querySelector(`[aria-label="${label}"]`).focus({ preventScroll: true });
 };
 menu.onclick = () =>

@@ -1593,3 +1593,38 @@ nav a, nav summary, .score b { font-weight: 500; }
 @media (max-width: 1260px) {
   nav.open { font-size: 14px; }
 }
+
+/* Motion is opt-in through the device motion preference. */
+.targets progress { transform-origin: left; }
+.score b, [data-count] { font-variant-numeric: tabular-nums; }
+@media (max-width:760px) {
+  .lead-copy h1 { min-height: 3.57em; }
+}
+@keyframes drift { to { background-position: calc(50% + 32px) center; } }
+@keyframes push-in { to { scale: 1.075; } }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lead::before { animation: drift 8s ease-in-out alternate infinite; }
+  .lead .lead-photo img { animation: push-in 8s ease-out forwards; }
+  .lead:is(.paused,:hover,:focus-within) .lead-photo img,
+  .lead:is(.paused,:hover,:focus-within)::before { animation-play-state: paused; }
+  nav details[open] div, nav.open { animation: menu-in .21s ease-out; }
+  nav summary img { transition: transform .2s ease; }
+  nav a, nav summary {
+    background-image: linear-gradient(var(--gold),var(--gold));
+    background-repeat: no-repeat;
+    background-size: 0 2px;
+    background-position: left bottom;
+    transition: background-size .24s ease,color .2s;
+  }
+  nav :is(a,summary):is(:hover,:focus-visible) { background-size: 100% 2px; }
+  .frame img {transition: scale .4s ease;transform-origin: 0 0;}
+  .frame:hover img {scale:1.055;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-nav [data-pause] { display:none; }
+  .photo img { transition:none; }
+  a.photo:hover img { transform:none; }
+}
