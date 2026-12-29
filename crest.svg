@@ -1,5 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90">
-<path d="M4 10L40 3l36 7v33Q76 70 40 87Q4 70 4 43Z" fill="#24113e" stroke="#e2b444" stroke-width="4"/>
-<path d="M10 15L40 9l30 6v28Q70 66 40 80Q10 66 10 43Z" fill="#4f2b84" stroke="#ba9aff"/>
-<path fill="#e2b444" d="m40 12 2 6h7l-5 4 2 6-6-4-6 4 2-6-5-4h7Z"/>
-<g fill="white" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="40" y="54" font-size="30" letter-spacing="-2">BW</text><text x="41" y="69" font-size="13" letter-spacing="2">FC</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" role="img" aria-label="BWM FC, established 2023">
+  <circle cx="800" cy="800" r="800"/>
+  <g fill="#e2b444">
+    <!-- B -->
+    <path d="M217 408 Q390 197 449 210 C517 224 512 557 220 640Z
+      M220 804 C356 682 505 829 463 961 Q425 1083 219 1128Z
+      M535 116 Q557 108 578 101 L585 1089 Q523 1095 478 1103 C596 934 506 640 354 651 Q574 491 535 116Z"/>
+    <!-- W -->
+    <path d="M697 573 L697 74 L743 69Z M904 573 L859 69 L905 74Z
+      M693 1080 L801 652 L907 1079 Q800 1073 693 1080Z"/>
+    <!-- M -->
+    <path d="M1024 101 Q1070 115 1112 136 L1114 1100 L1017 1087Z
+      M1184 173 Q1268 223 1339 302 L1341 621 Q1297 336 1184 173Z
+      M1178 702 Q1282 910 1257 1129 L1177 1111Z
+      M1332 1150 L1439 807 Q1430 1040 1381 1167Z"/>
+    <path d="M315 1345 Q800 1202 1286 1346 A730 730 0 0 1 315 1345Z"/>
+  </g>
+  <path d="M635 1281 H748 V1336 H697 V1383 H749 V1441 H702 V1533 L635 1520Z
+    M965 1277 V1341 C862 1340 863 1439 961 1454 V1524 C805 1502 789 1297 965 1277Z"/>
+  <path fill="white" stroke="black" stroke-width="4" d="M180 1188 Q800 969 1422 1186 Q1365 1278 1286 1348 Q800 1201 314 1347 Q242 1282 180 1188Z"/>
+  <!-- Banner lettering outlined for consistent favicon rendering -->
+  <g fill="none" stroke="black" stroke-width="15">
+    <path transform="rotate(-7 588 1186)" d="M617 1153 H565 V1212 H619 M565 1182 H614"/>
+    <path transform="rotate(-5 654 1180)" d="M677 1167 C677 1142 632 1145 631 1163 C628 1188 679 1169 678 1192 C678 1213 632 1214 630 1193"/>
+    <path transform="rotate(-3 718 1175)" d="M684 1148 H752 M718 1148 V1209"/>
+    <path id="two" d="M796 1161 C796 1140 836 1142 836 1158 C836 1180 796 1172 796 1201 L842 1201"/>
+    <rect x="854" y="1148" width="50" height="55" rx="24" transform="rotate(3 879 1176)"/>
+    <use href="#two" transform="translate(132 5) rotate(6 816 1175)"/>
+    <path transform="rotate(7 1006 1186)" d="M986 1173 C985 1153 1026 1153 1026 1171 Q1026 1186 1000 1186 Q1029 1186 1028 1201 C1026 1220 983 1217 984 1197"/>
+  </g>
+  <circle cx="755" cy="1199" r="8"/>
+</svg>

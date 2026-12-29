@@ -453,3 +453,4 @@ footer {
 .formats .tabs {
   margin-top: 0;
 }
+.brand img {border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
