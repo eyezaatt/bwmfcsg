@@ -38,4 +38,4 @@ The BWM FC crest is a vector tracing of the club logo. The illustration does not
 
 Merge approved updates into the Pages source branch club-website, served from / (root). Check the homepage, reload #players, verify the mobile menu and compare rankings against the published tabs.
 
-Barlow Condensed is licensed under OFL.txt. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
+Barlow Condensed and Space Grotesk are licensed under OFL.txt and space-grotesk-OFL.txt respectively. See lucide-license.txt for Lucide icons and papa-license.txt for Papa Parse.
