@@ -47,3 +47,9 @@ Main titles use fixed Integral CF ExtraBold and ExtraBold Oblique artwork with a
 The six match photographs in editorial.js link directly to Izzat Razali on Flickr. Order sets the homepage banner, result image and gallery teaser. All six appear on Squad. If an image becomes unavailable, the site switches to local illustrative artwork. The shirt and football illustrations are decorative.
 
 Add approved player photos under players/ or use direct HTTPS image URLs. In editorial.js, add entries to portraits using the exact public display name as the key and the relative image path as the value. Alternatively, include a photo column in the optional squad CSV alongside player and position. A supplied squad list controls which players appear on Squad. Matched pictures also appear beside leaderboard names. Use approved images only and keep the private database unpublished.
+
+### Matchday homepage
+
+Keep the nine Website Feed columns in their original order. For a countdown, optionally append a tenth column named `time`. Use 24-hour Singapore time such as `19:30` and leave score and result blank until full time. Fixtures without a time still show their date. No private sheet access is needed.
+
+The season strip, Golden Boot (including ties) and daily portrait spotlight use the most recent completed match's season and selected format. Form runs oldest to newest. The unbeaten streak and milestones span seasons within that format. Milestones show up to three players within three goals of their next multiple of ten. Anniversaries use Singapore dates. The kit graphics illustrate the colour schemes.

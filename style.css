@@ -1358,3 +1358,236 @@ nav details:has([aria-current]) summary {
   top: 44%;
   transform: translate(var(--x), var(--y));
 }
+
+/* Matchday home */
+.slide-nav,
+.recent,
+.shirts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.slide-nav {
+  position: absolute;
+  bottom: 5%;
+  left: 2.1%;
+  color: white;
+}
+.slide-nav button {
+  background: #ffffff20;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: white;
+  font-size: 22px;
+}
+.slide-nav button:hover {
+  background: var(--gold);
+  color: black;
+}
+.hub {
+  display: grid;
+  gap: 34px;
+  margin: 24px 0 50px;
+}
+.pair,
+.targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 22px;
+}
+.panel,
+.spot,
+.season-band,
+.targets div {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.panel,
+.targets div {
+  border: 1px solid #e5dfef;
+  padding: clamp(16px, 2vw, 30px);
+  box-shadow: 0 8px 25px #4f2b840b;
+  line-height: 1.6;
+}
+.panel > a {
+  float: right;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 700;
+}
+.hub h2 {
+  margin-bottom: 16px;
+  font-size: clamp(25px, 2.3vw, 34px);
+}
+.hub .match {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  text-align: left;
+  margin: 16px 0;
+}
+.hub .match strong {
+  text-wrap: balance;
+  font: 700 clamp(23px, 2.2vw, 34px)/1.15 var(--font);
+}
+.hub .match b {
+  background: var(--purple);
+  color: white;
+  padding: 1px 9px;
+  border-radius: 6px;
+  margin: 0 4px;
+}
+.recent {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+.recent b {
+  width: 29px;
+  border-radius: 50%;
+  line-height: 19px;
+}
+.season-band,
+.spot {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(105deg, #4f2b84, #5c29a0);
+  color: white;
+}
+.season-band {
+  background:
+    url(away-pattern.svg) left center/auto 100% no-repeat,
+    var(--purple);
+  padding: 32px 12px;
+  text-align: center;
+  gap: 14px;
+}
+.season-band h2 {
+  margin: 0;
+  text-align: left;
+  color: white;
+}
+.season-band h2:before {
+  background: var(--gold);
+  height: 2em;
+}
+.season-band b,
+.spot h3 {
+  display: block;
+  color: var(--gold);
+  font: 700 clamp(40px, 5vw, 68px)/1 var(--font);
+  margin-bottom: 6px;
+}
+.spot {
+  container-type: inline-size;
+  justify-content: flex-start;
+  gap: 6%;
+  line-height: 1.6;
+}
+.spot .portrait {
+  width: 44%;
+  aspect-ratio: 4/5;
+  flex: none;
+}
+.spot h3 {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(24px, 8cqw, 50px);
+}
+.spot > div {
+  padding: 14px 12px 14px 0;
+}
+.panel ol {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.targets div {
+  background: #f7f4fc;
+}
+.targets progress {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  accent-color: var(--purple);
+}
+.shirts {
+  justify-content: space-evenly;
+  text-align: center;
+  font-weight: bold;
+}
+.shirts div:before {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 90px;
+  margin: 8px;
+  background: linear-gradient(#000 7%, #e4cba2 7% 88%, #e2b444 88%);
+  clip-path: polygon(
+    34% 0,
+    50% 10%,
+    66% 0,
+    89% 10%,
+    100% 38%,
+    81% 46%,
+    78% 36%,
+    78% 100%,
+    22% 100%,
+    22% 36%,
+    19% 46%,
+    0 38%,
+    11% 10%
+  );
+}
+.shirts div + div:before {
+  background:
+    url(away-pattern.svg) center/cover,
+    linear-gradient(white 7%, #4f2b84 7%, #5c29a0 60%, #4f2b84);
+}
+.trivia {
+  background: var(--cream);
+}
+.trivia p {
+  font:
+    italic bold 28px/1.2 "TeX Gyre Termes",
+    serif;
+}
+@media (max-width: 760px) {
+  .season-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .season-band h2 {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  .season-band br {
+    display: none;
+  }
+  .season-band h2:before {
+    height: 1em;
+  }
+  .hub {
+    gap: 22px;
+  }
+  .panel > a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .slide-nav {
+    position: static;
+    padding: 0 20px 18px;
+  }
+  .spot {
+    font-size: 14px;
+  }
+}
