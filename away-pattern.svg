@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 128" width="48" height="128">
+ <g fill="white">
+  <path opacity=".055" d="M0 14 12 57 0 100-12 57ZM48 14 60 57 48 100 36 57Z"/>
+  <path opacity=".04" d="M24 0 36 43 24 86 12 43Z"/>
+  <path opacity=".07" d="M24 40 36 83 24 126 12 83Z"/>
+ </g>
+</svg>
