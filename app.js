@@ -53,7 +53,7 @@ function parse(key, csv) {
   });
   if (
     key === "database" &&
-    result.meta.fields.join(",") !==
+    result.meta.fields.join(",").replace(/,time$/, "") !==
       "season,date,venue,format,opponent,score,result,scorers,assists"
   )
     throw Error("Invalid Website Feed");
@@ -225,11 +225,7 @@ function render() {
   let body = "";
   switch (key) {
     case "home":
-      body =
-        features(results, upcoming) +
-        "<hr>" +
-        buttons(["11-A-Side", "5-A-Side"], format, "format") +
-        leaderboard();
+      body = homePage(results, upcoming);
       break;
     case "fixtures":
     case "results":
@@ -292,9 +288,11 @@ function render() {
   const banner = centre
     ? matchHeader(key, matches)
     : home
-      ? leadStory()
+      ? leadStory(results)
       : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg?v=edges1" alt="${routes[key]}"></h1></div></div>`;
   page.innerHTML = `${banner}<div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
+  clearInterval(countdownTimer);
+  if (home) activateHome(results);
 }
 page.onclick = (e) => {
   const b = e.target.closest("button");

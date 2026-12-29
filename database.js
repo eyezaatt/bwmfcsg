@@ -26,6 +26,7 @@ function readDatabase(csv) {
       date,
       season,
       venue,
+      time: r.time || "",
       format,
       opponent,
       for: gf,
