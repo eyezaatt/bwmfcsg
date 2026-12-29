@@ -21,6 +21,8 @@ function readDatabase(csv) {
     if (score && result && result !== outcome)
       throw Error("Score and result disagree");
     matches.push({
+      scorers: r.scorers,
+      assists: r.assists,
       date,
       season,
       venue,

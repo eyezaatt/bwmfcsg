@@ -90,16 +90,16 @@ function albumView() {
 function features(results, upcoming) {
   const m = results[0],
     next = upcoming[0];
-  return `<div class="features"><section>${photo(1, "ball.webp")}<a class="story" href="#fixtures"><small>Latest result</small>${m ? `Benchwarmers FC ${m.for}–${m.against} ${esc(m.opponent)}` : "Fixtures & Results"}</a></section>
+  return `<div class="features"><section>${photo(1, "ball.webp")}<a class="story" href="#results"><small>Latest result</small>${m ? `Benchwarmers FC ${m.for}–${m.against} ${esc(m.opponent)}` : "Fixtures & Results"}</a></section>
  <section>${photo(2, "pitch.webp")}<a class="story" href="#squad"><small>In pictures</small>Inside the squad: Matchday photos</a></section>
- <aside>${row("<strong>Next fixture</strong>", `<a class="more" href="#fixtures">All fixtures ${arrow}</a>`)}${next ? match(next) : `<img src="crest.svg" alt=""><p>Next fixture to be announced</p>`}<a class="schedule" href="#fixtures">Fixtures & Results ${arrow}</a></aside></div>`;
+ <aside>${row("<strong>Next fixture</strong>", `<a class="more" href="#upcoming">All fixtures ${arrow}</a>`)}${next ? match(next) : `<img src="crest.svg" alt=""><p>Next fixture to be announced</p>`}<a class="schedule" href="#fixtures">Fixtures & Results ${arrow}</a></aside></div>`;
 }
 function navigation(key) {
   const link = (k, label = routes[k]) =>
     `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${label}</a>`;
   return (
     link("home") +
-    `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures")}<a href="#fixtures" data-view="Results">Results only</a></div></details>` +
+    `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${link("upcoming")}${link("results")}</div></details>` +
     link("squad") +
     `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
     `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
