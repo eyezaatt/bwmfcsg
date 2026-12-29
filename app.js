@@ -271,6 +271,7 @@ function render() {
       break;
     case "media":
       body =
+        `<h2>2026 in pictures</h2><div class="gallery">${photos.map((_, i) => photo(i)).join("")}</div>` +
         albumView() +
         data.media
           .map(
@@ -293,7 +294,10 @@ function render() {
       "</div>" +
       body;
   }
-  page.innerHTML = `<div class="hero ${home ? "home" : ""}">${home ? photo(0, "kit.webp", "cover") : ""}<div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1><img src="titles/${key}.svg" alt="${home ? "Benchwarmers FC Singapore" : routes[key]}"></h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
+  const banner = home
+    ? leadStory()
+    : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg" alt="${routes[key]}"></h1></div></div>`;
+  page.innerHTML = `${banner}<div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
 }
 page.onclick = (e) => {
   const b = e.target.closest("button");
@@ -355,11 +359,17 @@ document.querySelector("#hits").onclick = (e) => {
   }
 };
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("details")) links.querySelector("details").open = false;
+  links.querySelectorAll("details").forEach((d) => {
+    if (!d.contains(e.target)) d.open = false;
+  });
 });
 links.onclick = (e) => {
+  if (e?.target.closest('a[href="#fixtures"]')) {
+    tab = e.target.closest("a").dataset.view || "All";
+    if (location.hash === "#fixtures") render();
+  }
   if (e && !e.target.closest("a")) return;
-  links.querySelector("details").open = false;
+  links.querySelectorAll("details").forEach((d) => (d.open = false));
   links.classList.remove("open");
   menu.setAttribute("aria-expanded", "false");
 };

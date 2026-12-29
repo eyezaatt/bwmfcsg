@@ -91,7 +91,7 @@ function features(results, upcoming) {
   const m = results[0],
     next = upcoming[0];
   return `<div class="features"><section>${photo(1, "ball.webp")}<a class="story" href="#fixtures"><small>Latest result</small>${m ? `Benchwarmers FC ${m.for}–${m.against} ${esc(m.opponent)}` : "Fixtures & Results"}</a></section>
- <section>${photo(2, "pitch.webp")}<a class="story" href="#media"><small>In pictures</small>Matchday with Benchwarmers FC</a></section>
+ <section>${photo(2, "pitch.webp")}<a class="story" href="#squad"><small>In pictures</small>Inside the squad: Matchday photos</a></section>
  <aside>${row("<strong>Next fixture</strong>", `<a class="more" href="#fixtures">All fixtures ${arrow}</a>`)}${next ? match(next) : `<img src="crest.svg" alt=""><p>Next fixture to be announced</p>`}<a class="schedule" href="#fixtures">Fixtures & Results ${arrow}</a></aside></div>`;
 }
 function navigation(key) {
@@ -99,10 +99,10 @@ function navigation(key) {
     `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${label}</a>`;
   return (
     link("home") +
-    link("fixtures", "Fixtures & Results") +
+    `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures")}<a href="#fixtures" data-view="Results">Results only</a></div></details>` +
     link("squad") +
     `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
-    link("media") +
+    `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
     link("about")
   );
 }
@@ -155,3 +155,13 @@ page.addEventListener(
   },
   true,
 );
+
+function leadStory() {
+  return `<section class="wrap lead">
+ ${photo(0, "kit.webp", "lead-photo")}
+ <a class="lead-copy" href="#media">
+ <div>Club photography</div>
+ <h1>Benchwarmers in 2026: Behind the scenes at December’s matches</h1>
+ <div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>2026</b><em>In pictures</em></div>
+ </a></section>`;
+}
