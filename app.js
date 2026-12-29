@@ -1,0 +1,322 @@
+const routes = {
+  home: "Home",
+  fixtures: "Fixtures & Results",
+  seasons: "Season Statistics",
+  players: "Player Statistics",
+  records: "Club Records",
+  squad: "Squad",
+  media: "Media & Highlights",
+  about: "About Us",
+};
+const fields = {
+  matches: "date season opponent for against",
+  players: "date season player goals assists",
+  squad: "player",
+  media: "title url",
+};
+const data = {},
+  failed = new Set();
+for (const key in fields) data[key] = [];
+let metric = "Goals",
+  season = "",
+  year = "",
+  tab = "All";
+const esc = (s) =>
+  String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const icon = (name) => `<img class="icon" alt="" src="${name}.svg">`;
+const arrow = icon("arrow-right");
+const row = (a, b) => `<div class="row">${a}${b}</div>`;
+const empty = (t) => `<p class="empty">${t}</p>`;
+const date = (d) =>
+  new Date(d + "T00:00Z").toLocaleDateString("en-SG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const played = (m) => m.for !== "";
+function parse(key, csv) {
+  const result = Papa.parse(csv, {
+    header: true,
+    skipEmptyLines: "greedy",
+    delimiter: ",",
+    transform: (v) => v.trim(),
+  });
+  const required = fields[key].split(" ");
+  if (
+    result.errors.length ||
+    required.some((f) => !result.meta.fields.includes(f))
+  )
+    throw Error("Invalid headers or CSV");
+  for (const r of result.data) {
+    for (const f of required) {
+      if (
+        key === "matches" &&
+        !r.for &&
+        !r.against &&
+        ["for", "against"].includes(f)
+      )
+        continue;
+      if (
+        !r[f] ||
+        (["for", "against", "goals", "assists"].includes(f) &&
+          !/^\d+$/.test(r[f]))
+      )
+        throw Error("Missing or invalid field");
+    }
+    if (
+      required.includes("date") &&
+      new Date(r.date + "T00:00Z").toISOString().slice(0, 10) !== r.date
+    )
+      throw Error("Date");
+    if (key === "media" && new URL(r.url).protocol !== "https:")
+      throw Error("Media URL");
+  }
+  return result.data;
+}
+async function refresh() {
+  await Promise.all(
+    Object.entries(feeds).map(async ([key, url]) => {
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!res.ok) throw Error(res.status);
+        data[key] = parse(key, await res.text());
+        failed.delete(key);
+      } catch (e) {
+        failed.add(key);
+        console.warn(key, e);
+      }
+    }),
+  );
+  render();
+  setTimeout(refresh, 300000);
+}
+function match(m) {
+  return `<article class="match"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
+}
+function card(title, symbol, m, msg) {
+  return `<section class="card"><h3>${icon(symbol)}${title}</h3>${m ? match(m) : empty(msg)}</section>`;
+}
+const metrics = ["Goals", "Assists", "Goal Contributions"];
+function buttons(items, active, id) {
+  return (
+    '<div class="tabs">' +
+    items
+      .map(
+        (v) =>
+          `<button data-control="${id}" aria-pressed="${active === v}">${v}</button>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function select(label, values, current) {
+  return `<select aria-label="${label}"><option value="">All ${label}s</option>${[
+    ...new Set(values),
+  ]
+    .sort()
+    .reverse()
+    .map((v) => `<option ${current === v ? "selected" : ""}>${esc(v)}</option>`)
+    .join("")}</select>`;
+}
+function leaderboard() {
+  const totals = new Map();
+  for (const r of data.players) {
+    if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
+      continue;
+    const value =
+      metric === "Goals"
+        ? +r.goals
+        : metric === "Assists"
+          ? +r.assists
+          : +r.goals + +r.assists;
+    totals.set(r.player, (totals.get(r.player) || 0) + value);
+  }
+  const sorted = [...totals].sort(
+    ([a, x], [b, y]) => y - x || a.localeCompare(b),
+  );
+  let rank;
+  return (
+    row(
+      "<h2>Leaderboard</h2>",
+      '<div class="filters">' +
+        select(
+          "season",
+          data.players.map((r) => r.season),
+          season,
+        ) +
+        select(
+          "calendar year",
+          data.players.map((r) => r.date.slice(0, 4)),
+          year,
+        ) +
+        "</div>",
+    ) +
+    buttons(metrics, metric, "metric") +
+    (sorted.length
+      ? "<ol>" +
+        sorted
+          .map(([name, n], i) => {
+            if (i === 0 || sorted[i - 1][1] !== n) rank = i + 1;
+            return `<li><b>${rank}</b> ${esc(name)} <strong>${n}</strong></li>`;
+          })
+          .join("") +
+        "</ol>"
+      : empty("No player statistics available for this period."))
+  );
+}
+function summary(results) {
+  if (!results.length) return empty("No season results published yet.");
+  return [...new Set(results.map((m) => m.season))]
+    .map((s) => {
+      const games = results.filter((m) => m.season === s),
+        w = games.filter((m) => +m.for > +m.against).length,
+        d = games.filter((m) => +m.for === +m.against).length;
+      return `<h2>${esc(s)}</h2><dl>${Object.entries({
+        Played: games.length,
+        Won: w,
+        Drawn: d,
+        Lost: games.length - w - d,
+        "Goals for": games.reduce((n, m) => n + +m.for, 0),
+        "Goals against": games.reduce((n, m) => n + +m.against, 0),
+      })
+        .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+        .join("")}</dl>`;
+    })
+    .join("");
+}
+function render() {
+  const key = Object.hasOwn(routes, location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "home";
+  document.title = routes[key] + " | Benchwarmers FC Singapore";
+  links.innerHTML = Object.entries(routes)
+    .map(
+      ([k, v]) =>
+        `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${v}</a>`,
+    )
+    .join("");
+  const matches = [...data.matches].sort((a, b) =>
+      a.date.localeCompare(b.date),
+    ),
+    results = matches.filter(played).reverse(),
+    upcoming = matches.filter((m) => !played(m));
+  let body = "";
+  switch (key) {
+    case "home":
+      body =
+        row(
+          "<h2>Match Centre</h2>",
+          `<a class="more" href="#fixtures">All fixtures & results ${arrow}</a>`,
+        ) +
+        '<div class="grid">' +
+        card(
+          "Next Match",
+          "calendar-clock",
+          upcoming[0],
+          "No upcoming fixture announced.",
+        ) +
+        card(
+          "Latest Result",
+          "trophy",
+          results[0],
+          "No results published yet.",
+        ) +
+        "</div><hr>" +
+        leaderboard();
+      break;
+    case "fixtures":
+      body =
+        buttons(["All", "Fixtures", "Results"], tab, "tab") +
+        [
+          ...(tab === "Results" ? [] : upcoming),
+          ...(tab === "Fixtures" ? [] : results),
+        ]
+          .map(match)
+          .join("");
+      if (!body.includes("<article")) body += empty("No matches in this view.");
+      break;
+    case "players":
+      body = leaderboard();
+      break;
+    case "seasons":
+      body = summary(results);
+      break;
+    case "records": {
+      const wins = results.filter((m) => +m.for > +m.against);
+      const best = (list, score) => {
+        const max = Math.max(...list.map(score));
+        return (
+          list
+            .filter((m) => score(m) === max)
+            .map(match)
+            .join("") || empty("No qualifying results yet.")
+        );
+      };
+      body =
+        "<h2>Biggest wins</h2>" +
+        best(wins, (m) => m.for - m.against) +
+        "<h2>Most goals in a match</h2>" +
+        best(results, (m) => +m.for);
+      break;
+    }
+    case "squad":
+      body =
+        data.squad
+          .map(
+            (r) =>
+              `<article><strong>${esc(r.player)}</strong> ${esc(r.position)}</article>`,
+          )
+          .join("") || empty("Squad list pending publication.");
+      break;
+    case "media":
+      body =
+        data.media
+          .map(
+            (r) =>
+              `<article><a href="${esc(r.url)}">${esc(r.title)} ↗</a></article>`,
+          )
+          .join("") || empty("No match highlights published yet.");
+      break;
+    case "about":
+      body = `<img class="badge" src="crest.svg" alt=""><h2>Benchwarmers FC Singapore</h2><p>Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
+  }
+  const home = key === "home";
+  page.innerHTML = `<div class="hero ${home ? "home" : ""}"><div class="wrap"><div class="label">${home ? "Official Club Website" : "Benchwarmers FC Singapore"}</div><h1>${home ? "Benchwarmers FC<br><span>Singapore</span>" : routes[key]}</h1>${home ? `<div class="actions"><a href="#fixtures">${icon("calendar-days")}Fixtures & Results</a><a href="#squad">${icon("users")}Meet the Squad</a></div>` : ""}</div></div><div class="wrap content">${failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
+}
+page.onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.control === "metric") metric = b.textContent;
+  else tab = b.textContent;
+  render();
+  page.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+};
+page.onchange = (e) => {
+  const label = e.target.getAttribute("aria-label");
+  if (label === "season") season = e.target.value;
+  else year = e.target.value;
+  render();
+  page.querySelector(`[aria-label="${label}"]`).focus({ preventScroll: true });
+};
+menu.onclick = () =>
+  menu.setAttribute("aria-expanded", links.classList.toggle("open"));
+links.onclick = () => {
+  links.classList.remove("open");
+  menu.setAttribute("aria-expanded", "false");
+};
+window.onhashchange = () => {
+  links.onclick();
+  render();
+  scrollTo(0, 0);
+};
+render();
+refresh();

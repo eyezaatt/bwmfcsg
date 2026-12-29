@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90">
+<path d="M4 10L40 3l36 7v33Q76 70 40 87Q4 70 4 43Z" fill="#24113e" stroke="#e2b444" stroke-width="4"/>
+<path d="M10 15L40 9l30 6v28Q70 66 40 80Q10 66 10 43Z" fill="#4f2b84" stroke="#ba9aff"/>
+<path fill="#e2b444" d="m40 12 2 6h7l-5 4 2 6-6-4-6 4 2-6-5-4h7Z"/>
+<g fill="white" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="40" y="54" font-size="30" letter-spacing="-2">BW</text><text x="41" y="69" font-size="13" letter-spacing="2">FC</text></g></svg>
