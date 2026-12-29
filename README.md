@@ -34,7 +34,7 @@ The filters intersect. Contributions equal goals plus assists. Ties share rank. 
 
 ## Release
 
-Review the provisional BW crest and generated Singapore pitch illustration before release. The illustration does not identify a club venue. No match or roster data is bundled.
+The BWM FC crest is a vector tracing of the club logo. The illustration does not identify a club venue. No match or roster data is bundled.
 
 Merge approved updates into the Pages source branch club-website, served from / (root). Check the homepage, reload #players, verify the mobile menu and compare rankings against the published tabs.
 

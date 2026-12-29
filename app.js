@@ -305,7 +305,7 @@ function render() {
           .join("") || empty("No match highlights published yet.");
       break;
     case "about":
-      body = `<img class="badge" src="crest.svg" alt=""><h2>Benchwarmers FC Singapore</h2><p>Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
+      body = `<img class="badge" src="crest.svg?v=2023" alt=""><h2>Benchwarmers FC Singapore</h2><p>Established in 2023, Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
   }
   const home = key === "home";
   if (
