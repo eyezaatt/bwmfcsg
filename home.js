@@ -46,7 +46,7 @@ function stories(results) {
   const [i, label, title, href, art, caption] = list[slide];
   return `${photo(i, "kit.webp", "lead-photo")}<a class="lead-copy" href="#${href}"><div>${label}</div><h1>${esc(title)}</h1>
  <div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${art}</b><em>${caption}</em></div></a>
- <div class="slide-nav"><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="polite">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`;
+ <div class="slide-nav"><button data-pause aria-label="Pause slideshow">Ⅱ</button><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="off">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`;
 }
 function leadStory(results) {
   return `<section class="wrap lead" aria-label="Featured stories">${stories(results)}</section>`;
@@ -151,15 +151,7 @@ function homePage(results, upcoming) {
 }
 function activateHome(results) {
   const lead = page.querySelector(".lead");
-  lead.onclick = (e) => {
-    const btn = e.target.closest("[data-turn]");
-    if (!btn) return;
-    slide += Number(btn.dataset.turn);
-    lead.innerHTML = stories(results);
-    lead
-      .querySelector(`[data-turn="${btn.dataset.turn}"]`)
-      .focus({ preventScroll: true });
-  };
+  carousel(lead, results);
   const clock = page.querySelector("[data-kick]");
   if (clock) {
     const tick = () => {
@@ -172,19 +164,5 @@ function activateHome(results) {
     };
     countdownTimer = setInterval(tick, 1000);
     tick();
-  }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const start = performance.now();
-    function count(t) {
-      if (!lead.isConnected) return;
-      const fraction = Math.min(1, Math.max(0, (t - start) / 650));
-      page
-        .querySelectorAll("[data-count]")
-        .forEach(
-          (el) => (el.textContent = Math.round(+el.dataset.count * fraction)),
-        );
-      if (fraction < 1) requestAnimationFrame(count);
-    }
-    requestAnimationFrame(count);
   }
 }
