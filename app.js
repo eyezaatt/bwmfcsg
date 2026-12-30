@@ -132,6 +132,7 @@ async function refresh() {
     }),
   );
   render();
+  updateTicker();
   setTimeout(refresh, 300000);
 }
 function match(m) {
@@ -400,3 +401,30 @@ window.onhashchange = () => {
 };
 render();
 refresh();
+
+// Keep the mast independent of page navigation and slideshow controls.
+const ticker = document.querySelector(".ticker");
+const track = ticker.querySelector(".ticker-track");
+const tickerButton = ticker.querySelector("button");
+const tickerMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function pauseTicker(stopped) {
+  ticker.classList.toggle("stopped", stopped);
+  tickerButton.setAttribute("aria-label", stopped ? "Play club updates" : "Pause club updates");
+}
+pauseTicker(tickerMotion.matches);
+tickerButton.onclick = () => pauseTicker(!ticker.classList.contains("stopped"));
+tickerMotion.addEventListener("change", e => pauseTicker(e.matches));
+
+function updateTicker() {
+  const items = latestStories();
+  const markup = items.map(item =>
+    `<span><b>${esc(item.label)}</b> ${esc(item.title)}</span>`
+  ).join("");
+  ticker.hidden = !markup;
+  if (!markup || ticker.dataset.items === markup) return;
+  ticker.dataset.items = markup;
+  track.innerHTML = `<div>${markup}</div><div aria-hidden="true">${markup}</div>`;
+}
+new ResizeObserver(() => {
+  if (track.offsetWidth) track.style.animationDuration = track.offsetWidth / 2 / 54 + "s";
+}).observe(track);

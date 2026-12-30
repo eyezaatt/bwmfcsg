@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=latest1" />
+    <link rel="stylesheet" href="style.css?v=ticker1" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -15,15 +15,17 @@
     <script defer src="motion.js?v=latest1"></script>
     <script defer src="live.js?v=1"></script>
     <script defer src="media.js?v=latest1"></script>
-    <script defer src="app.js?v=latest1"></script>
+    <script defer src="app.js?v=ticker1"></script>
   </head>
   <body>
-    <a class="mast" href="#about"
-      ><img src="crest.svg" alt="" /><img
-        src="titles/home.svg?v=kit2627"
-        alt="Benchwarmers FC Singapore"
-      /><strong>Our club <span>→</span></strong></a
-    >
+    <div class="mast">
+      <a class="mast-brand" href="#about"><img src="crest.svg" alt=""><img src="titles/home.svg?v=kit2627" alt="Benchwarmers FC Singapore"></a>
+      <div class="ticker" hidden>
+        <div class="ticker-window"><div class="ticker-track"></div></div>
+        <button type="button" aria-label="Pause club updates"></button>
+      </div>
+      <a class="mast-about" href="#about"><strong>Our club <span>→</span></strong></a>
+    </div>
     <header>
       <div class="wrap row">
         <a href="#home" class="brand"
