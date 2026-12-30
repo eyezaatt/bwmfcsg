@@ -107,6 +107,7 @@ function squadView(){
  return `<section class="team-tools"><h2>11-A-Side <small>${data.squad.length} players</small></h2>
  <input type="search" id="squad-query" placeholder="Search name or number" aria-label="Search squad by name or number" value="${esc(squadQuery)}">
  <select id="squad-sort" aria-label="Sort squad">${[["photos","Photos first"],["name","Name A–Z"],["number","Shirt number"]].map(([v,l])=>`<option value="${v}" ${squadOrder===v?"selected":""}>${l}</option>`).join("")}</select></section>
+ ${comparisonBox()}
  <div class="units">${playerCards()}</div>
  <h2>Matchday photos</h2><div class="gallery">${photos.map((_,i)=>photo(i)).join("")}</div>`;
 }
@@ -192,6 +193,11 @@ page.addEventListener(
   true,
 );
 
+function contributionTotals(list) {
+  const goals = list.reduce((s,p)=>s+Number(p.goals),0);
+  const assists = list.reduce((s,p)=>s+Number(p.assists),0);
+  return [goals,assists,goals+assists];
+}
 function playerProfile(slug) {
   const back = '<a class="back-team" href="#squad">Back to squad</a>';
   const r = data.squad.find(p => encodeURIComponent(p.player) === slug);
@@ -203,14 +209,9 @@ function playerProfile(slug) {
   const info = Number.isInteger(days) && days >= 0 ?
     `Joined ${date(r.joined)} &nbsp; · &nbsp; ${days.toLocaleString("en-SG")} ${days===1?"day":"days"} at BWM` : "";
   const number = r.number ? "#" + esc(r.number) : "";
-  function totals(list) {
-    const goals = list.reduce((s,p)=>s+Number(p.goals),0);
-    const assists = list.reduce((s,p)=>s+Number(p.assists),0);
-    return [goals,assists,goals+assists];
-  }
-  const stats = rows.length ? `<div class="career">${totals(rows).map((v,i)=>`<div><b>${v}</b>${metrics[i]}</div>`).join("")}</div>
+  const stats = rows.length ? `<div class="career">${contributionTotals(rows).map((v,i)=>`<div><b>${v}</b>${metrics[i]}</div>`).join("")}</div>
     <h2>By season</h2>${[...new Set(rows.map(p=>p.season))].sort().reverse().map(s=>{
-      const [g,a]=totals(rows.filter(p=>p.season===s));
+      const [g,a]=contributionTotals(rows.filter(p=>p.season===s));
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
@@ -218,7 +219,7 @@ function playerProfile(slug) {
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
-    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${stats}
+    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
     ${photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
     ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
@@ -227,3 +228,67 @@ document.addEventListener("click", event => {
   const toggle = event.target.closest(".poses button");
   if (toggle) toggle.setAttribute("aria-pressed", String(toggle.parentElement.classList.toggle("alternate")));
 });
+
+// Keep separate games on the same day distinct, including repeat opponents.
+function contributionGames(rows) {
+  const games = new Map();
+  for (const row of rows) {
+    const match = data.matches[row.matchIndex];
+    if (!match || !(+row.goals || +row.assists)) continue;
+    if (!games.has(match)) games.set(match, []);
+    games.get(match).push(row);
+  }
+  return [...games].sort(([a],[b]) => b.date.localeCompare(a.date));
+}
+
+function matchHistory(rows) {
+  const games = contributionGames(rows);
+  if (!games.length) return "";
+  return `<h2>Matches with contributions</h2>
+    <p>Latest first · BWM score shown first</p>
+    ${games.map(([m, entries]) => {
+      const [g,a] = contributionTotals(entries);
+      return `<div class="contribution-game">
+        <div><small>${date(m.date)} · ${esc(m.format)}</small>
+        <div>vs ${esc(m.opponent || "Unknown opponent")}</div></div>
+        <b>${m.for}–${m.against}${m.penalties ? " (" + esc(m.penalties) + ")" : ""}</b>
+        <span>${g} goal${g===1?"":"s"} · ${a} assist${a===1?"":"s"}</span>
+      </div>`;
+    }).join("")}`;
+}
+
+function comparisonBox(first = "") {
+  const names = [...new Set(data.squad.map(p => p.player))].sort((a,b)=>a.localeCompare(b));
+  if (names.length < 2) return "";
+  return `<details class="compare-box"><summary>Compare players</summary>
+    <p>All seasons · All formats</p>
+    <div class="compare-pair">${[0,1].map(i => `<select aria-label="Player ${i+1}">
+      <option value="">Player ${i+1}</option>
+      ${names.map(n => `<option ${n===first ? (i ? "disabled" : "selected") : ""}>${esc(n)}</option>`).join("")}
+    </select>`).join("")}</div>
+    <div class="compare-output" aria-live="polite"></div></details>`;
+}
+
+function updateComparison(input) {
+  const box = input.closest(".compare-box");
+  const picks = [...box.querySelectorAll("select")];
+  const names = picks.map(p=>p.value);
+  picks.forEach((pick,i)=>{
+    for (const option of pick.options)
+      option.disabled = !!option.value && option.value === names[1-i];
+  });
+  const output = box.querySelector(".compare-output");
+  if (!names.every(Boolean)) {
+    output.innerHTML = "";
+    return;
+  }
+  const stats = names.map(name=>{
+    const rows = data.players.filter(p=>p.player===name);
+    return [...contributionTotals(rows), contributionGames(rows).length];
+  });
+  output.innerHTML = `<div class="compare-pair">${names.map(n=>
+    `<a href="#squad/${encodeURIComponent(n)}">${portrait(n)}${esc(n)}</a>`).join("")}</div>
+    ${[...metrics,"Matches with contributions"].map((label,i)=>
+      `<div class="compare-stat"><b>${stats[0][i]}</b>${label}<b>${stats[1][i]}</b></div>`).join("")}
+    <p>A match counts once even if a player scores and assists.</p>`;
+}
