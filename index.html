@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=intro1" />
+    <link rel="stylesheet" href="style.css?v=intro2" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -27,15 +27,20 @@
           </svg>
           <mask id="intro-cut">
             <rect width="100%" height="100%" fill="white"/>
-            <use href="#intro-mark" fill="black"/>
+            <g class="intro-zoom"><use href="#intro-mark" fill="black"/></g>
           </mask>
-          <radialGradient id="intro-purple" r="75%">
-            <stop stop-color="#5c29a0"/>
-            <stop offset="1" stop-color="#260e45"/>
+          <radialGradient id="intro-purple">
+            <stop stop-color="#8344d6"/>
+            <stop offset=".38" stop-color="#5c29a0"/>
+            <stop offset=".72" stop-color="#33185b"/>
+            <stop offset="1" stop-color="#000"/>
           </radialGradient>
         </defs>
-        <rect width="100%" height="100%" fill="url(#intro-purple)" mask="url(#intro-cut)"/>
-        <use href="#intro-mark" fill="#e2b444"/>
+        <g mask="url(#intro-cut)">
+          <rect width="100%" height="100%" fill="black"/>
+          <ellipse class="intro-flow" cx="50%" cy="50%" rx="115%" ry="130%" fill="url(#intro-purple)"/>
+        </g>
+        <g class="intro-zoom intro-gold"><use href="#intro-mark" fill="#e2b444"/></g>
       </svg>
     </div>
     <script>
@@ -56,7 +61,7 @@
           window.addEventListener(event, finish, {signal:events.signal});
         motion.addEventListener("change", finish, {signal:events.signal});
         intro.onanimationend = e => { if (e.target === intro) finish(); };
-        setTimeout(finish, 2200);
+        setTimeout(finish, 3200);
         intro.hidden = false;
       })();
     </script>
