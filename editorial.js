@@ -3,10 +3,12 @@
 const matchPhotos = {
   Adib: "players/adib",
   Afsal: "players/afsal",
+  Aiman: "players/aiman",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
   Afsal: ["players/afsal/portrait.jpg", 42, 31, 40],
+  Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
   Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
@@ -222,7 +224,7 @@ function playerProfile(slug) {
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
+    ${r.player==="Aiman"?aimanGallery():photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
     ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
@@ -293,4 +295,17 @@ function updateComparison(input) {
     ${[...metrics,"Matches with contributions"].map((label,i)=>
       `<div class="compare-stat"><b>${stats[0][i]}</b>${label}<b>${stats[1][i]}</b></div>`).join("")}
     <p>A match counts once even if a player scores and assists.</p>`;
+}
+
+function aimanGallery() {
+  const shots = [
+    ["55565196342","Smiling in the purple kit"],
+    ["55434279722","On the pitch in white"],
+    ["55418862687","In red alongside a teammate"],
+    ["55023555764","Following through on a kick"],
+    ["54637012825","In blue and black stripes"],
+  ];
+  return `<h2>In action</h2><div class="player-gallery">${shots.map(([id,caption]) =>
+    `<a href="${flickr}${id}/"><img loading="lazy" src="players/aiman/${id}.jpg" alt="Aiman — ${caption}"></a>`
+  ).join("")}</div>`;
 }

@@ -1958,3 +1958,13 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .compare-box summary,.compare-stat b,.compare-pair a,.contribution-game b{font-family:var(--medium);font-weight:500}
 .player-tile[data-entry="Afsal"]{--alt-width:360%;--alt-x:-54%;--alt-y:-29%}
 .player-art .match-hero[src*="/afsal/"]{object-position:54% center}
+.player-tile[data-entry="Aiman"]{--alt-width:310%;--alt-x:-48%;--alt-y:-23%}
+.player-art .match-hero[src*="/aiman/"]{object-position:43% center}
+.player-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.player-gallery a{aspect-ratio:3/2;position:relative}
+.player-gallery img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.player-gallery a:nth-child(4){grid-area:1/3/3/4;aspect-ratio:auto}
+@media(max-width:680px){
+ .player-gallery{grid-template-columns:repeat(2,1fr);gap:6px}
+ .player-gallery a:nth-child(4){grid-area:2/2/4/3}
+}
