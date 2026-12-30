@@ -1825,20 +1825,37 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .store-banner h1{font-size:9vw}
 }
 
-/* The gold mark fades first, leaving a transparent window through the purple. */
+/* Keep the screen fixed. The mark and its cutout follow the same zoom. */
 #club-intro{display:none}
 @media (prefers-reduced-motion:no-preference){
   #club-intro:not([hidden]){
+    --duration:2.6s;
     display:block;position:fixed;inset:0;overflow:hidden;z-index:10000;
-    animation:intro-out 1.65s both;
+    animation:intro-out var(--duration) both;
   }
-  #club-intro > svg{display:block;animation:intro-zoom 1.65s both}
-  #club-intro > svg > use{animation:intro-gold 1.65s both}
+  #club-intro > svg{display:block}
+  .intro-flow{animation:intro-flow var(--duration) both}
+  .intro-zoom{
+    transform-box:view-box;transform-origin:center;
+    animation:intro-zoom var(--duration) both;
+  }
+  #intro-cut .intro-zoom{animation-name:intro-zoom,intro-open}
+  .intro-gold{animation-name:intro-zoom,intro-gold}
 }
-@keyframes intro-gold{0%,24%{opacity:1}48%,100%{opacity:0}}
+@keyframes intro-flow{
+  0%,7%{transform:translate(-167%,35%);opacity:0}
+  43%{transform:translate(-28%,10%);opacity:1}
+  100%{transform:translate(48%,-20%)}
+}
+@keyframes intro-gold{
+  0%,19%{opacity:0}
+  36%,60%{opacity:1}
+  73%,100%{opacity:0}
+}
+@keyframes intro-open{0%,60%{opacity:0}73%,100%{opacity:1}}
 @keyframes intro-zoom{
-  0%{transform:scale(.88);animation-timing-function:ease-out}
-  27%{transform:scale(1);animation-timing-function:cubic-bezier(.7,0,.9,.4)}
-  100%{transform:scale(12)}
+  0%{transform:scale(.075);animation-timing-function:cubic-bezier(.55,0,.85,.24)}
+  60%{transform:scale(.94);animation-timing-function:cubic-bezier(.3,.15,.23,1)}
+  100%{transform:scale(6)}
 }
-@keyframes intro-out{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes intro-out{0%,73%{opacity:1}96%,100%{opacity:0;visibility:hidden}}
