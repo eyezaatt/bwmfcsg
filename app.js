@@ -317,7 +317,7 @@ page.onchange = (e) => {
   if(e.target.id==="squad-query")return;
   if(e.target.id==="squad-sort"){
     squadOrder=e.target.value;
-    page.querySelector(".team-grid").innerHTML=playerCards();
+    page.querySelector(".units").innerHTML=playerCards();
     return;
   }
   const label = e.target.getAttribute("aria-label");

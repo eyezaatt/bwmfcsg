@@ -23,7 +23,7 @@ Use a dedicated spreadsheet containing only information approved for public rele
 | --- | --- | --- |
 | matches | date,season,opponent,for,against,time,venue | One match per row. Leave both score cells empty for a fixture. Enter both whole numbers for a result, club first. Optional time in Singapore local time and venue. |
 | players | date,season,player,goals,assists | One player per match per row. Enter explicit whole numbers including zeros. Use unique and consistent display names. |
-| squad | player,number,joined | One current member per row. Use YYYY-MM-DD for joined. Leave missing numbers blank. |
+| squad | player,number,joined,position | One current member per row. Use YYYY-MM-DD for joined. Leave missing numbers blank. |
 | media | title,url | One public HTTPS link per row. |
 
 1. In Google Sheets choose File → Share → Publish to web. Select an individual tab and Comma-separated values (.csv). Enable automatic republishing. Repeat for each public tab.
@@ -59,3 +59,4 @@ The season strip, Golden Boot (including ties) and daily portrait spotlight use 
 See [matchday setup](matchday/README.md). The website remains in ordinary mode until a public reader URL is configured.
 
 The bundled squad.csv is a snapshot. For automatic updates set feeds.squad in config.js to the published CSV URL of Squad Feed alone. Keep the original Website Feed published. The private admin reads names directly from column A of Squad Feed. Matchday selections are private suggestions only. Update only the owner-only admin deployment for this feature.
+Use Squad Positions column B to confirm each role by display name. Squad Feed looks up positions automatically. Blank positions are provisional and distributed across the four groups for preview only.
