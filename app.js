@@ -163,7 +163,7 @@ function select(label, values, current) {
     .map((v) => `<option ${current === v ? "selected" : ""}>${esc(v)}</option>`)
     .join("")}</select>`;
 }
-function leaderboard() {
+function leaderboard(limit) {
   const totals = new Map();
   for (const r of data.players.filter(selected)) {
     if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
@@ -200,6 +200,7 @@ function leaderboard() {
     (sorted.length
       ? "<ol>" +
         sorted
+          .slice(0, limit)
           .map(([name, n], i) => {
             if (i === 0 || sorted[i - 1][1] !== n) rank = i + 1;
             return `<li data-entry="${esc(name)}"><b>${rank}</b>${portrait(name)} ${esc(name)} <strong>${n}</strong></li>`;
