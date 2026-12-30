@@ -222,7 +222,8 @@ function summary(results) {
 }
 function render(animateRanks = false) {
   const oldRanks = animateRanks === true ? rankPositions() : null;
-  const key = Object.hasOwn(routes, location.hash.slice(1))
+  const profile = location.hash.startsWith("#squad/");
+  const key = profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
   document.title = routes[key] + " | Benchwarmers FC Singapore";
@@ -270,7 +271,7 @@ function render(animateRanks = false) {
       break;
     }
     case "squad":
-      body = squadView();
+      body = profile ? playerProfile(location.hash.slice(7)) : squadView();
       break;
     case "media":
       body =
@@ -296,7 +297,7 @@ function render(animateRanks = false) {
   }
   const centre = ["fixtures", "results", "upcoming"].includes(key);
   document.body.classList.toggle("match-page", centre);
-  const banner = key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
+  const banner = profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
       ? leadStory(results)
