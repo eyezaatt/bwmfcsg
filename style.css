@@ -1925,13 +1925,3 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .kit-frame:has(img[src^="kits/studio-"]){aspect-ratio:1}
 .kit-frame img[src^="kits/studio-"]{object-position:var(--panel) center}
 .kit-art:has(img[src^="kits/studio-"]){background:#e2d9d5}
-
-.turn-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding-bottom:6px}
-.turn-controls output{width:110px;text-align:center;font:600 14px var(--font)}
-.turn-controls button{width:44px;height:44px;border:0;border-radius:50%;background:var(--purple);color:white;font:22px Arial;cursor:pointer}
-.kit-art[data-view="Shorts"] .turn-controls{visibility:hidden}
-.kit-art:has(.turn-controls):not([data-view="Shorts"]) .kit-frame{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
-.kit-art .kit-frame img{pointer-events:none}
-.kit-art[data-view="Side"]{background:#e2d9d5}
-.kit-art[data-view="Side"] .kit-frame{aspect-ratio:1}
-.kit-art[data-view="Side"] img{width:100%;height:100%;object-fit:cover;transform:scale(2);transform-origin:var(--origin,center)}
