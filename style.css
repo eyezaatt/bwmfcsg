@@ -1994,3 +1994,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/artem/"]{object-position:50% 25%}
 @media(min-width:960px){.player-art .match-hero[src*="/artem/"]{object-position:50% 39%}}
 .player-art .match-hero[src*="/asim/"]{object-position:54% 23%}
+.player-tile[data-entry="Azhar"]{--alt-width:390%;--alt-x:-53%;--alt-y:-30%}
+.player-art .match-hero[src*="/azhar/"]{object-position:64% center}

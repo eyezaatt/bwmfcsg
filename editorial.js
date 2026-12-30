@@ -8,6 +8,7 @@ const matchPhotos = {
   Aniq: "players/aniq",
   Aqil: "players/aqil",
   Artem: "players/artem",
+  Azhar: "players/azhar",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -23,6 +24,7 @@ const portraits = {
   Aqil: ["players/aqil/portrait.jpg", 51, 32, 39],
   Artem: ["players/artem/portrait.jpg", 48, 20, 23],
   Asim: ["players/asim/portrait.jpg", 54, 25, 29],
+  Azhar: ["players/azhar/portrait.jpg", 38, 36, 49],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
 };
 const albums = [
@@ -306,6 +308,13 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Azhar: [
+    ["54637012180","In a white and red jersey"],
+    ["54095723107","Watching the ball overhead"],
+    ["54097049720","Laughing with a teammate"],
+    ["54097048360","Contesting the ball"],
+    ["54495566203","With teammates by the goal"],
+  ],
   Artem: [
     ["55511213419","Walking with a teammate"],
     ["55511165258","Facing a teammate in purple"],
@@ -338,7 +347,7 @@ const playerGalleries = {
 };
 function playerGallery(name) {
   const shots = playerGalleries[name];
-  return `<h2>In action</h2><div class="player-gallery${["Aniq","Artem"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
+  return `<h2>In action</h2><div class="player-gallery${["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
     `<a href="${flickr}${id}/"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
   ).join("")}</div>`;
 }
