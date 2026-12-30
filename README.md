@@ -84,6 +84,6 @@ Append new public posts at the bottom of Media Feed. The last distinct link lead
 
 Open #shop. The site reads Store Feed (gid 823601274) from the same published workbook as Website Feed. Publish only that additional tab as CSV when ready. Keep Jersey Orders private. All published cells are public, including unfinished entries. Leave unknowns blank.
 
-Keep the headers and Home / Away labels unchanged. Use plain positive SGD amounts with up to two decimals. Enter sizes, personalisation (or None), public payment methods and delivery details. Photo URL optionally replaces the concept with a direct HTTPS image. Order URL should point to a trusted external HTTPS order form. Choose Pre-order or In stock to show its link once all required details are present. Coming soon and Sold out hide it. Close the form itself to stop orders immediately. Google publication may lag. Refresh the page to reload.
+Keep the headers and Home / Away / GK labels unchanged. Use plain positive SGD amounts with up to two decimals. Enter sizes, personalisation (or None), public payment methods and delivery details. Photo URL optionally replaces the front view with a direct HTTPS image. Order URL should point to a trusted external HTTPS order form. Choose Pre-order or In stock to show its link once all required details are present. Coming soon and Sold out hide it. Close the form itself to stop orders immediately. Google publication may lag. Refresh the page to reload.
 
 There is no cart, payment processing, stock tracking or order storage on GitHub Pages.
