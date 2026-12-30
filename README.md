@@ -58,5 +58,5 @@ The season strip, Golden Boot (including ties) and daily portrait spotlight use 
 
 See [matchday setup](matchday/README.md). The website remains in ordinary mode until a public reader URL is configured.
 
-The bundled squad.csv is a snapshot. For automatic updates set feeds.squad in config.js to the published CSV URL of Squad Feed alone. Keep the original Website Feed published. The private admin reads names directly from column A of Squad Feed. Matchday selections are private suggestions only. Update only the owner-only admin deployment for this feature.
+The bundled squad.csv is a snapshot. The website checks the published Squad Feed at load and every five minutes. If unavailable it retains the last good roster or loads the snapshot. Keep the original Website Feed published. The private admin reads names directly from column A of Squad Feed. Matchday selections are private suggestions only. Update only the owner-only admin deployment for this feature.
 Use Squad Positions column B to confirm each role by display name. Squad Feed looks up positions automatically. Blank positions are provisional and distributed across the four groups for preview only.

@@ -108,6 +108,14 @@ async function refresh() {
       } catch (e) {
         failed.add(key);
         console.warn(key, e);
+        if (key === "squad" && !data.squad.length) {
+          try {
+            const backup = await fetch("squad.csv");
+            if (backup.ok) data.squad = parse(key, await backup.text());
+          } catch (error) {
+            console.warn("Squad snapshot unavailable", error);
+          }
+        }
       }
     }),
   );
