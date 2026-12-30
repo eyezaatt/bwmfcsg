@@ -410,18 +410,18 @@ const tickerButton = ticker.querySelector("button");
 const tickerMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function pauseTicker(stopped) {
   ticker.classList.toggle("stopped", stopped);
-  tickerButton.setAttribute("aria-label", stopped ? "Play club motto" : "Pause club motto");
+  tickerButton.setAttribute("aria-label", stopped ? "Play BWM animation" : "Pause BWM animation");
 }
 pauseTicker(tickerMotion.matches);
 tickerButton.onclick = () => pauseTicker(!ticker.classList.contains("stopped"));
 tickerMotion.addEventListener("change", e => pauseTicker(e.matches));
 
-const mottoGroup = track.firstElementChild;
+const markGroup = track.firstElementChild;
 for (let i = 0; i < 3; i++) {
-  const copy = mottoGroup.firstElementChild.cloneNode(true);
+  const copy = markGroup.firstElementChild.cloneNode(true);
   copy.setAttribute("aria-hidden", "true");
-  mottoGroup.append(copy);
+  markGroup.append(copy);
 }
-const repeatGroup = mottoGroup.cloneNode(true);
+const repeatGroup = markGroup.cloneNode(true);
 repeatGroup.setAttribute("aria-hidden", "true");
 track.append(repeatGroup);
