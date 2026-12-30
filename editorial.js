@@ -85,11 +85,11 @@ function playerCards() {
  const days=today-Date.parse(r.joined)/86400000;
  const bio=Number.isInteger(days)&&days>=0?`<small>Joined ${date(r.joined)}</small><small>${days.toLocaleString("en-SG")} ${days===1?"day":"days"} at BWM</small>`:"";
  const name=esc(r.player),number=hasNumber(r)?esc(r.number):"";
- return `<article class="player-tile" data-entry="${name}">
+ return `<a href="#squad/${encodeURIComponent(r.player)}" class="player-tile" data-entry="${name}">
  ${portrait(r.player)||`<div class="squad-kit" aria-hidden="true"><div>${number||'<img src="crest.svg" alt="">'}</div></div>`}
  <img class="tile-crest" src="crest.svg" alt="">
  ${number?`<b class="shirt-id" aria-label="Squad number ${number}">${number}</b>`:""}
- <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></article>`;
+ <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></a>`;
  }
  const sections=groups.map((list,i)=>list.length?`<section class="unit"><h2>${roles[i]}s <small>${list.length}</small></h2>
  <div class="team-grid">${list.map(card).join("")}</div></section>`:"").join("");
@@ -184,3 +184,32 @@ page.addEventListener(
   },
   true,
 );
+
+function playerProfile(slug) {
+  const back = '<a class="back-team" href="#squad">Back to squad</a>';
+  const r = data.squad.find(p => encodeURIComponent(p.player) === slug);
+  if (!r) return back + empty(data.squad.length ? "Player unavailable." : "Loading squad…");
+  document.title = r.player + " | Benchwarmers FC Singapore";
+  const rows = data.players.filter(p => p.player === r.player);
+  const days = dayIndex() - Date.parse(r.joined)/86400000;
+  const info = Number.isInteger(days) && days >= 0 ?
+    `Joined ${date(r.joined)} &nbsp; · &nbsp; ${days.toLocaleString("en-SG")} ${days===1?"day":"days"} at BWM` : "";
+  const number = r.number ? "#" + esc(r.number) : "";
+  function totals(list) {
+    const goals = list.reduce((s,p)=>s+Number(p.goals),0);
+    const assists = list.reduce((s,p)=>s+Number(p.assists),0);
+    return [goals,assists,goals+assists];
+  }
+  const stats = rows.length ? `<div class="career">${totals(rows).map((v,i)=>`<div><b>${v}</b>${metrics[i]}</div>`).join("")}</div>
+    <h2>By season</h2>${[...new Set(rows.map(p=>p.season))].sort().reverse().map(s=>{
+      const [g,a]=totals(rows.filter(p=>p.season===s));
+      return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
+    }).join("")}` : empty("No goal or assist records available.");
+  return `<div class="profile">${back}
+    <div class="player-art">${portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
+    <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
+    <div>${info}</div></div></div>
+    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${stats}
+    ${Object.hasOwn(portraits,r.player)?'<p>Photography by Izzat Razali</p>':""}</div>`;
+}
