@@ -12,6 +12,7 @@ const matchPhotos = {
   Azimi: "players/azimi",
   Cayden: "players/cayden",
   Cleophas: "players/cleophas",
+  Ernest: "players/ernest",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -32,6 +33,7 @@ const portraits = {
   Cayden: ["players/cayden/portrait.jpg", 53, 31, 31],
   Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
   Declan: ["players/declan/portrait.jpg", 56, 21, 24],
+  Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
 };
 const albums = [

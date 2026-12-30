@@ -2004,3 +2004,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/cleophas/"]{object-position:23% center}
 .player-art .match-hero[src*="/declan/"]{object-position:65% 21%;transform:scale(1.65);transform-origin:52% 18%;mask-image:linear-gradient(to right,transparent 41%,black 50%)}
 @media(max-width:960px){.player-art .match-hero[src*="/declan/"]{object-position:58% 20%;transform:scale(1.32);mask-image:linear-gradient(to right,transparent 24%,black 39%)}}
+.player-tile[data-entry="Ernest"]{--alt-width:265%;--alt-x:-44%;--alt-y:-37%}
+.player-art .match-hero[src*="/ernest/"]{object-position:33% center}
