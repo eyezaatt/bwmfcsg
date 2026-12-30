@@ -348,7 +348,6 @@ footer {
   nav a {
     justify-content: start;
     padding: 13px 0;
-    font-size: 16px;
   }
   nav [aria-current]:after {
     display: none;
@@ -1571,6 +1570,8 @@ nav, .hub h2, .season-band b, li strong, dd {
   letter-spacing: 0;
 }
 nav { font-size: clamp(12px, .93vw, 16px); }
+#links.open { font-size: 16px; }
+#links > a, #links > details > summary { font: inherit; font-weight: 500; line-height: 1.25; letter-spacing: inherit; }
 nav a, nav summary, .score b { font-weight: 500; }
 .players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 700; }
 .players article strong { font-size: 20px; }
