@@ -1840,8 +1840,11 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   #club-intro > svg{display:block}
   .intro-flow{animation:intro-flow var(--duration) cubic-bezier(.25,.55,.38,1) both}
   .intro-shine{animation:intro-shine var(--duration) linear both}
-  .intro-ink,.intro-window{
+  .intro-ink,.intro-window,.intro-glint{
     transform-origin:-66px -135px;
+  }
+  .intro-glint{animation:intro-flight var(--duration) both}
+  .intro-ink,.intro-window{
     animation:intro-flight var(--duration) both, intro-open var(--duration) both;
   }
   .intro-ink{mix-blend-mode:overlay;animation-name:intro-flight,intro-ink}
@@ -1851,8 +1854,8 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   100%{transform:translate(39%,-14%)}
 }
 @keyframes intro-shine{
-  0%,26%{transform:translateX(-2250px) skewX(-16deg)}
-  44%,100%{transform:translateX(2250px) skewX(-16deg)}
+  0%,26%{transform:translateX(-2300px) skewX(-16deg)}
+  43%,100%{transform:translateX(2300px) skewX(-16deg)}
 }
 @keyframes intro-flight{
   0%,13%{transform:translate(66px,18.9px) scale(.14)}
