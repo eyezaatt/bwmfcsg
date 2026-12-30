@@ -4,7 +4,7 @@ const matchPhotos = {
   Adib: "players/adib",
 };
 const portraits = {
-  Adib: ["players/adib/portrait.jpg", 28, 27, 32.8],
+  Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
   Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
@@ -92,7 +92,7 @@ function playerCards() {
  const photos=Object.hasOwn(matchPhotos,r.player)&&matchPhotos[r.player];
  const link=`<a href="#squad/${encodeURIComponent(r.player)}" class="player-tile" data-entry="${name}">
  ${portrait(r.player)||`<div class="squad-kit" aria-hidden="true"><div>${number||'<img src="crest.svg" alt="">'}</div></div>`}
- ${photos?`<img class="pose-alt" src="${photos}/hover.jpg" alt="" loading="lazy">`:""}
+ ${photos?`<img class="pose-alt" src="${photos}/alternate.jpg" alt="" loading="lazy">`:""}
  <img class="tile-crest" src="crest.svg" alt="">
  ${number?`<b class="shirt-id" aria-label="Squad number ${number}">${number}</b>`:""}
  <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></a>`;
