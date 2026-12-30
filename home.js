@@ -28,8 +28,8 @@ function latestStories() {
       title: item.title,
       href: item.url,
       external: true,
-      art: "BWM",
-      caption: video ? "Watch now" : social ? "View post" : "Read more",
+      art: social ? null : "BWM",
+      caption: video ? "Watch now" : "Read more",
       image: video ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : "",
     });
     if (list.length === 5) break;
@@ -65,7 +65,7 @@ function stories() {
   return `<div class="photo lead-photo"><img data-fallback="pitch.webp" src="${esc(story.image || image.src)}" alt="">
     ${story.image ? "" : `<small>Club archive · © Izzat Razali</small>`}</div>
     <a class="lead-copy" href="${esc(story.href)}" ${attrs}><div>${esc(story.label)}</div><h1>${esc(story.title)}</h1>
-    <div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${esc(story.art)}</b><em>${esc(story.caption)}</em></div></a>
+    ${story.art ? `<div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${esc(story.art)}</b><em>${esc(story.caption)}</em></div>` : ""}</a>
     ${list.length>1?`<div class="slide-nav"><button data-pause aria-label="Pause slideshow">Ⅱ</button><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="off">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`:""}`;
 }
 function leadStory() {
