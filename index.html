@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=intro2" />
+    <link rel="stylesheet" href="style.css?v=intro3" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -22,12 +22,16 @@
     <div id="club-intro" hidden aria-hidden="true">
       <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <svg id="intro-mark" viewBox="-339 -580 4000 2000" width="100%" height="100%">
-            <g transform="translate(0 840) scale(1 -1)"><path transform="translate(0)" d="M794 430V448C849 480 899 518 899 615C899 724 834 840 576 840H33V0H557C826 0 920 103 920 237C920 332 872 388 794 430ZM542 609C598 609 610 578 610 556C610 536 598 504 542 504H335V609ZM546 231H335V344H546C602 344 614 309 614 288C614 270 602 231 546 231Z"/><path transform="translate(942)" d="M174 0H582L640 362H666L724 0H1133L1288 840H980L905 324H879L772 840H534L428 324H402L326 840H19Z"/><path transform="translate(2248)" d="M33 0H321V328H344L426 0H648L730 328H753V0H1041V840H661L548 398H526L413 840H33Z"/></g>
-          </svg>
+          <g id="intro-mark" transform="translate(-1661 420) scale(1 -1)">
+            <path transform="translate(0)" d="M794 430V448C849 480 899 518 899 615C899 724 834 840 576 840H33V0H557C826 0 920 103 920 237C920 332 872 388 794 430ZM542 609C598 609 610 578 610 556C610 536 598 504 542 504H335V609ZM546 231H335V344H546C602 344 614 309 614 288C614 270 602 231 546 231Z"/>
+            <path transform="translate(942)" d="M174 0H582L640 362H666L724 0H1133L1288 840H980L905 324H879L772 840H534L428 324H402L326 840H19Z"/>
+            <path transform="translate(2248)" d="M33 0H321V328H344L426 0H648L730 328H753V0H1041V840H661L548 398H526L413 840H33Z"/>
+          </g>
           <mask id="intro-cut">
             <rect width="100%" height="100%" fill="white"/>
-            <g class="intro-zoom"><use href="#intro-mark" fill="black"/></g>
+            <svg width="100%" height="100%" viewBox="-2150 -1000 4300 2000">
+              <use href="#intro-mark" fill="black" class="intro-window"/>
+            </svg>
           </mask>
           <radialGradient id="intro-purple">
             <stop stop-color="#8344d6"/>
@@ -40,7 +44,9 @@
           <rect width="100%" height="100%" fill="black"/>
           <ellipse class="intro-flow" cx="50%" cy="50%" rx="115%" ry="130%" fill="url(#intro-purple)"/>
         </g>
-        <g class="intro-zoom intro-gold"><use href="#intro-mark" fill="#e2b444"/></g>
+        <svg width="100%" height="100%" viewBox="-2150 -1000 4300 2000">
+          <g class="intro-gold"><use href="#intro-mark" fill="#e2b444"/></g>
+        </svg>
       </svg>
     </div>
     <script>

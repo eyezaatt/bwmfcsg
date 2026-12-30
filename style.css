@@ -1825,7 +1825,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .store-banner h1{font-size:9vw}
 }
 
-/* Keep the screen fixed. The mark and its cutout follow the same zoom. */
+/* Keep the screen fixed. Only the gold lettering grows. The cutout never scales. */
 #club-intro{display:none}
 @media (prefers-reduced-motion:no-preference){
   #club-intro:not([hidden]){
@@ -1835,12 +1835,8 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   }
   #club-intro > svg{display:block}
   .intro-flow{animation:intro-flow var(--duration) both}
-  .intro-zoom{
-    transform-box:view-box;transform-origin:center;
-    animation:intro-zoom var(--duration) both;
-  }
-  #intro-cut .intro-zoom{animation-name:intro-zoom,intro-open}
-  .intro-gold{animation-name:intro-zoom,intro-gold}
+  .intro-gold{animation:intro-gold var(--duration) both}
+  .intro-window{animation:intro-open var(--duration) both}
 }
 @keyframes intro-flow{
   0%,7%{transform:translate(-167%,35%);opacity:0}
@@ -1848,14 +1844,11 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   100%{transform:translate(48%,-20%)}
 }
 @keyframes intro-gold{
-  0%,19%{opacity:0}
-  36%,60%{opacity:1}
-  73%,100%{opacity:0}
+  0%,17%{opacity:0;transform:scale(.1);animation-timing-function:ease-in}
+  33%{opacity:1;transform:scale(.2);animation-timing-function:cubic-bezier(.55,0,.75,.4)}
+  60%{opacity:1;transform:scale(.83);animation-timing-function:cubic-bezier(.2,.65,.35,1)}
+  69%{opacity:1;transform:scale(1)}
+  77%,100%{opacity:0;transform:scale(1)}
 }
-@keyframes intro-open{0%,60%{opacity:0}73%,100%{opacity:1}}
-@keyframes intro-zoom{
-  0%{transform:scale(.075);animation-timing-function:cubic-bezier(.55,0,.85,.24)}
-  60%{transform:scale(.94);animation-timing-function:cubic-bezier(.3,.15,.23,1)}
-  100%{transform:scale(6)}
-}
-@keyframes intro-out{0%,73%{opacity:1}96%,100%{opacity:0;visibility:hidden}}
+@keyframes intro-open{0%,69%{opacity:0}77%,100%{opacity:1}}
+@keyframes intro-out{0%,81%{opacity:1}100%{opacity:0;visibility:hidden}}
