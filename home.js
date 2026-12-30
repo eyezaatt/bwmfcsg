@@ -144,6 +144,7 @@ function homePage(results, upcoming) {
  }
  ${milestones.length ? `<section><h2>Upcoming milestones</h2><p>All seasons · ${format}</p><div class="targets">${milestones.map((p) => `<div><b>${esc(p.name)}</b> · ${p.need} away from ${p.g + p.need} goals<progress aria-label="${esc(p.name)} goals" value="${p.g}" max="${p.g + p.need}"></progress></div>`).join("")}</div></section>` : ""}
  ${anniversary ? `<section class="panel"><h2>On this day</h2>${match(anniversary)}</section>` : ""}
+ ${latestMedia()}
  <section><h2>Through the lens</h2><p>Photos of the week · From the club archive</p><div class="gallery">${[0, 1, 2].map((i) => photo((featured + i) % photos.length)).join("")}</div><a class="more" href="#media">All match photos ↗</a></section>
  <div class="pair"><section class="panel"><h2>26/27 kit colours</h2><div class="shirts"><div>Home</div><div>Away</div></div></section>
  ${facts.length ? `<section class="panel trivia"><h2>Did you know?</h2><p>${facts[dayIndex() % facts.length]}</p><a href="#records">Club records ↗</a></section>` : ""}</div>
