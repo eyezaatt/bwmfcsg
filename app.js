@@ -425,3 +425,8 @@ for (let i = 0; i < 3; i++) {
 const repeatGroup = markGroup.cloneNode(true);
 repeatGroup.setAttribute("aria-hidden", "true");
 track.append(repeatGroup);
+
+document.getElementById("club-top").onclick = () => {
+  document.querySelector("header .brand").focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:tickerMotion.matches ? "instant" : "smooth"});
+};
