@@ -1829,7 +1829,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .store-banner h1{font-size:9vw}
 }
 
-/* Keep the screen fixed. Only the white lettering grows. The cutout never scales. */
+/* Keep the viewport fixed and scale the ink and cutout together through the W. */
 #club-intro{display:none}
 @media (prefers-reduced-motion:no-preference){
   #club-intro:not([hidden]){
@@ -1840,8 +1840,11 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   #club-intro > svg{display:block}
   .intro-flow{animation:intro-flow var(--duration) cubic-bezier(.25,.55,.38,1) both}
   .intro-shine{animation:intro-shine var(--duration) linear both}
-  .intro-ink{mix-blend-mode:overlay;animation:intro-ink var(--duration) both}
-  .intro-window{animation:intro-open var(--duration) both}
+  .intro-ink,.intro-window{
+    transform-origin:-66px 0;
+    animation:intro-flight var(--duration) both, intro-open var(--duration) both;
+  }
+  .intro-ink{mix-blend-mode:overlay;animation-name:intro-flight,intro-ink}
 }
 @keyframes intro-flow{
   0%,5%{transform:translate(-165%,34%)}
@@ -1851,14 +1854,16 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   0%,26%{transform:translateX(-2250px) skewX(-16deg)}
   44%,100%{transform:translateX(2250px) skewX(-16deg)}
 }
-@keyframes intro-ink{
-  0%,13%{opacity:0;transform:scale(.14)}
-  26%,43%{opacity:1;transform:scale(.24);animation-timing-function:cubic-bezier(.46,0,.29,1)}
-  69%{opacity:1;transform:scale(1)}
-  77%,100%{opacity:0;transform:scale(1)}
+@keyframes intro-flight{
+  0%,13%{transform:translateX(66px) scale(.14)}
+  26%,43%{transform:translateX(66px) scale(.24);animation-timing-function:cubic-bezier(.48,0,.76,.31)}
+  62%{transform:translateX(66px) scale(.84);animation-timing-function:cubic-bezier(.42,.12,.84,.39)}
+  82%{transform:translateX(66px) scale(4);animation-timing-function:cubic-bezier(.35,.12,.6,1)}
+  100%{transform:translateX(66px) scale(22)}
 }
-@keyframes intro-open{0%,69%{opacity:0}77%,100%{opacity:1}}
-@keyframes intro-out{0%,81%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes intro-ink{0%,13%,69%,100%{opacity:0}26%,56%{opacity:1}}
+@keyframes intro-open{0%,56%{opacity:0}69%,100%{opacity:1}}
+@keyframes intro-out{0%,72%{opacity:1}98%,100%{opacity:0;visibility:hidden}}
 footer{background:#110b1c;padding:0;color:white}
 .club-partners{padding:26px 4% 32px;text-align:center;background:#faf7f0;color:var(--purple)}
 .club-partners strong{font:500 12px var(--medium);letter-spacing:.12em}
