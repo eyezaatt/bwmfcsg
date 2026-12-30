@@ -119,7 +119,7 @@ function tvLibrary() {
 }
 
 function latestMedia() {
-  const items = data.media.filter((r) => /^yes$/i.test(r.featured));
+  const items = data.media.filter((r) => /^yes$/i.test(r.featured)).reverse();
   if (!items.length) return "";
   return `<section class="tv"><div class="row"><h2>Latest from BWM</h2>
     <div class="tv-controls"><button aria-label="Previous feature" data-step="-1">←</button>

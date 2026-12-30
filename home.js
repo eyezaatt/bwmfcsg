@@ -12,45 +12,73 @@ const kickoff = (m) =>
 let slide = 0,
   countdownTimer;
 
-function stories(results) {
-  const list = [
-    [
-      0,
-      "Club photography",
-      "Benchwarmers in 2026: Behind the scenes at December’s matches",
-      "media",
-      "2026",
-      "In pictures",
-    ],
-    [
-      3,
-      "Meet the team",
-      "Get to know the players behind the crest",
-      "squad",
-      "BWM",
-      "Our squad",
-    ],
-  ];
-  if (results.length) {
-    const m = results[0];
-    list.push([
-      2,
-      "Latest result · " + format,
-      "Benchwarmers FC " + m.for + "–" + m.against + " " + m.opponent,
-      "results",
-      m.for + "–" + m.against,
-      "Full time",
-    ]);
+function latestStories() {
+  const list = [];
+  const seen = new Set();
+  // New posts are appended to Media Feed. Match dates aren't publication dates.
+  for (const item of [...data.media].reverse()) {
+    if (data.media === archive) break;
+    const social = socialPost(item.url);
+    const video = videoId(item.url);
+    const key = social?.src || video || item.url;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    list.push({
+      label: social?.label || (video ? "YouTube" : item.section || "Club news"),
+      title: item.title,
+      href: item.url,
+      external: true,
+      art: "BWM",
+      caption: video ? "Watch now" : social ? "View post" : "Read more",
+      image: video ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : "",
+    });
+    if (list.length === 5) break;
   }
+  const today = singaporeDay();
+  const games = [...data.matches].sort((a,b)=>a.date.localeCompare(b.date));
+  const last = games.filter(played).pop();
+  const next = games.find(m=>!played(m) && m.date>=today);
+  if (last) list.splice(1,0,{
+    label: "Latest result · " + date(last.date),
+    title: `Benchwarmers FC ${last.for}–${last.against} ${last.opponent}`,
+    href: "#results", format:last.format, art:last.for+"–"+last.against, caption:"Full time",
+  });
+  if (next) list.splice(2,0,{
+    label: "Next fixture · " + date(next.date),
+    title: "Benchwarmers FC vs " + next.opponent,
+    href: "#upcoming", format:next.format, art:"VS", caption:next.time || "Coming up",
+  });
+  return list.slice(0,5);
+}
+
+let previousLead;
+function stories() {
+  const list = latestStories();
+  const first = list.length ? list[0].href + list[0].title : "";
+  if (previousLead !== first) slide = 0;
+  previousLead = first;
+  if (!list.length) return "";
   slide = (slide + list.length) % list.length;
-  const [i, label, title, href, art, caption] = list[slide];
-  return `${photo(i, "kit.webp", "lead-photo")}<a class="lead-copy" href="#${href}"><div>${label}</div><h1>${esc(title)}</h1>
- <div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${art}</b><em>${caption}</em></div></a>
- <div class="slide-nav"><button data-pause aria-label="Pause slideshow">Ⅱ</button><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="off">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`;
+  const story = list[slide];
+  const image = photos[slide % photos.length];
+  const attrs = story.external ? 'data-film="" target="_blank" rel="noopener"' : `data-match-format="${esc(story.format)}"`;
+  return `<div class="photo lead-photo"><img data-fallback="pitch.webp" src="${esc(story.image || image.src)}" alt="">
+    ${story.image ? "" : `<small>Club archive · © Izzat Razali</small>`}</div>
+    <a class="lead-copy" href="${esc(story.href)}" ${attrs}><div>${esc(story.label)}</div><h1>${esc(story.title)}</h1>
+    <div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${esc(story.art)}</b><em>${esc(story.caption)}</em></div></a>
+    ${list.length>1?`<div class="slide-nav"><button data-pause aria-label="Pause slideshow">Ⅱ</button><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="off">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`:""}`;
 }
-function leadStory(results) {
-  return `<section class="wrap lead" aria-label="Featured stories">${stories(results)}</section>`;
+function leadStory() {
+  const content = stories();
+  return content ? `<section class="wrap lead" aria-label="Latest club updates">${content}</section>` : "";
 }
+page.addEventListener("click", event => {
+  const link = event.target.closest("[data-match-format]");
+  if (link) {
+    format = link.dataset.matchFormat || "11-A-Side";
+    matchSeason = "";
+  }
+});
 function homeStats(rows) {
   const totals = new Map();
   for (const r of rows) {
@@ -150,9 +178,9 @@ function homePage(results, upcoming) {
  ${facts.length ? `<section class="panel trivia"><h2>Did you know?</h2><p>${facts[dayIndex() % facts.length]}</p><a href="#records">Club records ↗</a></section>` : ""}</div>
  </div><hr>${leaderboard()}`;
 }
-function activateHome(results) {
+function activateHome() {
   const lead = page.querySelector(".lead");
-  carousel(lead, results);
+  if (lead?.querySelector("[data-turn]")) carousel(lead);
   const clock = page.querySelector("[data-kick]");
   if (clock) {
     const tick = () => {

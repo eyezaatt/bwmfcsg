@@ -67,7 +67,7 @@ Publish just the Media Feed tab as CSV alongside Website Feed and Squad Feed. Ke
 
 - title, url — display title and public HTTPS post link. YouTube videos, Instagram posts and Reels, and TikTok videos open in the player when embedding is permitted. Other links open externally.
 - section — BWM TV or Inside BWM
-- featured — Yes to include on the homepage, in sheet order. Put new features first.
+- featured — Yes to include in the lower homepage carousel, latest additions first.
 - match_date, opponent — optional. Use YYYY-MM-DD and the exact opponent from Website Feed to attach a YouTube highlight to a result.
 
 Only include public information. The website never needs social account passwords or API keys.
@@ -75,3 +75,7 @@ Only include public information. The website never needs social account password
 For social posts, use Inside BWM and paste the full public URL in column B.
 Supported paths include instagram.com/p/CODE/, instagram.com/reel/CODE/ and tiktok.com/@handle/video/VIDEO_ID with HTTPS. For shortened share links, open the link and copy the final post URL. Profile and shortened links open externally. Previews load only on click and include a link to the original if the platform requires login or disables embedding. Use the title column for your headline. No account credentials or developer tokens are needed.
 Titles are optional. Blank titles use the post type or hostname. Invalid URLs are skipped individually. Instagram /share/ links open externally until replaced with their final post URLs.
+
+### Homepage lead stories
+
+Append new public posts at the bottom of Media Feed. The last distinct link leads the banner. Up to five slides include the latest result and next scheduled fixture across both formats. Featured only controls the lower carousel. The top banner uses YouTube thumbnails or credited club archive photography. It does not import captions or images from social accounts. Add a title for a meaningful headline.
