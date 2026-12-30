@@ -151,7 +151,20 @@ function command(a) {
       Utilities.newBlob(value).getBytes().length < 8900,
       "Match log full. Undo the last entry or shorten names.",
     );
+    const privateData = {};
+    if (a.op === "setup" || a.op === "close") {
+      const picked = a.op === "setup" ? [...new Set(a.picked || [])] : [];
+      if (picked.length) {
+        const names = squadNames_();
+        check_(
+          picked.every((name) => names.includes(name)),
+          "Roster changed. Reload the page.",
+        );
+      }
+      privateData.matchdayNames = JSON.stringify(picked);
+    }
     store.setProperties({
+      ...privateData,
       revision: String(rev + 1),
       publicMatch: value,
       previous: ["undo", "setup", "publish", "close"].includes(a.op)
@@ -238,4 +251,32 @@ function publish_(m) {
     range.setValues([[serial, m.venue, m.format, m.opponent, ...result]]);
   }
   SpreadsheetApp.flush();
+}
+
+// The matchday shortlist stays in owner-only properties, outside publicMatch.
+function squadNames_() {
+  const sheet = SpreadsheetApp.openById(BOOK).getSheetByName("Squad Feed");
+  check_(
+    sheet && sheet.getRange("A1").getValue() === "player",
+    "Check Squad Feed",
+  );
+  const names = sheet
+    .getRange(2, 1, Math.max(1, sheet.getLastRow() - 1), 1)
+    .getDisplayValues()
+    .flat()
+    .map((s) => s.trim())
+    .filter(Boolean);
+  check_(
+    names.length && !names.some((s) => s.startsWith("#")),
+    "Squad Feed unavailable",
+  );
+  return names;
+}
+function readSquad() {
+  owner_();
+  const store = PropertiesService.getScriptProperties();
+  return {
+    names: squadNames_(),
+    picked: JSON.parse(store.getProperty("matchdayNames") || "[]"),
+  };
 }

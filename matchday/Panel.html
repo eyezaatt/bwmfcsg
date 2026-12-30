@@ -4,7 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <style>
-      [hidden] { display: none !important; }
+      #choices {
+        max-height: 235px;
+        overflow: auto;
+      }
+      #choices label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        border-bottom: 1px solid #eee;
+        margin: 0;
+      }
+      #choices input {
+        width: 21px;
+        min-height: 21px;
+        accent-color: #4f2b84;
+      }
+      #availability {
+        color: #4f2b84;
+      }
+      [hidden] {
+        display: none !important;
+      }
       * {
         box-sizing: border-box;
       }
@@ -148,8 +170,24 @@
             required
         /></label>
       </div>
+      <details>
+        <summary>Matchday squad · <span id="total">All</span></summary>
+        <small
+          >Tick the players available today or leave all unticked for the full
+          list. Only recorded events are public.</small
+        >
+        <input
+          type="search"
+          id="filter"
+          placeholder="Find a player"
+          aria-label="Find a player"
+        />
+        <div id="choices"></div>
+      </details>
       <button>Show upcoming match</button>
     </form>
+    <small id="availability"></small>
+    <datalist id="names"></datalist>
     <main hidden id="controls">
       <section id="board">
         <div id="teams"></div>
@@ -178,9 +216,16 @@
           <label
             >Player / player off<input
               id="player"
+              list="names"
+              autocomplete="off"
               placeholder="Optional for goals"
           /></label>
-          <label>Assist / player on<input id="other" /></label>
+          <label
+            >Assist / player on<input
+              id="other"
+              list="names"
+              autocomplete="off"
+          /></label>
           <button id="record">Save event</button>
         </details>
         <details>
@@ -236,6 +281,7 @@
             offset = s.now - Date.now();
             done("");
             draw();
+            if (op === "setup" || op === "close" || op === "read") loadNames();
             if (op === "Goal" || op === "Substitution" || op.includes("card")) {
               $("player").value = $("other").value = "";
               $("events").open = false;
@@ -309,7 +355,10 @@
       }
       $("setup").onsubmit = (e) => {
         e.preventDefault();
-        send("setup", Object.fromEntries(new FormData(e.target)));
+        send("setup", {
+          ...Object.fromEntries(new FormData(e.target)),
+          picked: checked(),
+        });
       };
       $("advance").onclick = () => send("advance");
       $("set").onclick = () => send("adjust", { clock: $("adjust").value });
@@ -331,7 +380,9 @@
         (b) =>
           (b.onclick = () => {
             $("side").value = b.dataset.goal;
+            changeTeam();
             $("kind").value = "Goal";
+            $("kind").onchange();
             $("events").open = true;
             $("player").focus();
           }),
@@ -342,6 +393,61 @@
           player: $("player").value,
           other: $("other").value,
         });
+      function checked() {
+        return Array.from(
+          $("choices").querySelectorAll(":checked"),
+          (el) => el.value,
+        );
+      }
+      function changeTeam() {
+        for (const id of ["player", "other"]) {
+          $(id).value = "";
+          if ($("side").value === "home") $(id).setAttribute("list", "names");
+          else $(id).removeAttribute("list");
+        }
+      }
+      $("side").onchange = changeTeam;
+      $("kind").onchange = () => {
+        $("other").closest("label").hidden = $("kind").value.includes("card");
+        $("other").value = "";
+      };
+      $("choices").onchange = () => {
+        $("total").textContent = checked().length || "All";
+      };
+      $("filter").oninput = () => {
+        for (const label of $("choices").children)
+          label.hidden = !label.textContent
+            .toLowerCase()
+            .includes($("filter").value.toLowerCase());
+      };
+      function loadNames() {
+        google.script.run
+          .withFailureHandler(() => {
+            $("availability").textContent =
+              "Squad unavailable. Enter display names manually.";
+          })
+          .withSuccessHandler(({ names, picked }) => {
+            $("choices").replaceChildren();
+            $("filter").value = "";
+            for (const name of names) {
+              const label = document.createElement("label"),
+                input = document.createElement("input");
+              input.type = "checkbox";
+              input.value = name;
+              input.checked = picked.includes(name);
+              label.append(input, name);
+              $("choices").append(label);
+            }
+            $("choices").onchange();
+            const list = picked.length ? picked : names;
+            $("names").replaceChildren(
+              ...list.map((name) => new Option(name, name)),
+            );
+            $("availability").textContent =
+              list.length + " BWM players available · Type to search";
+          })
+          .readSquad();
+      }
       setInterval(tick, 1000);
       send("read");
     </script>

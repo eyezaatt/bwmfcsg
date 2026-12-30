@@ -82,7 +82,10 @@ const fields = {
   second: 40,
 };
 assert.throws(() => send("setup", { ...fields, opponent: "=1+1" }));
-send("setup", fields);
+ctx.squadNames_ = () => ["Test scorer"];
+send("setup", { ...fields, picked: ["Test scorer"] });
+assert(!props.publicMatch.includes("Test scorer"));
+assert.equal(JSON.parse(props.matchdayNames)[0], "Test scorer");
 assert.throws(() => send("publish"));
 let m = send("advance");
 assert.equal(ctx.liveTime(m, m.start + 2410000), "40:00 + 00:10");

@@ -66,36 +66,55 @@ function portrait(name) {
   if (!src || !/^(https:\/\/|players\/)/.test(src)) return "";
   return `<img class="portrait" data-fallback="crest.svg" loading="lazy" src="${esc(src)}" alt="${esc(name)}">`;
 }
-function squadView() {
-  const players = data.squad.length
-    ? data.squad
-    : Object.keys(portraits).map((player) => ({ player }));
-  const gallery = photos.map((_, i) => photo(i)).join("");
-  return (
-    (players.length
-      ? '<div class="players">' +
-        players
-          .map(
-            (r) =>
-              `<article data-entry="${esc(r.player)}">${portrait(r.player) || '<img class="portrait placeholder" src="crest.svg" alt="">'}<strong>${esc(r.player)}</strong>${esc(r.position)}</article>`,
-          )
-          .join("") +
-        "</div>"
-      : "") +
-    (gallery
-      ? '<h2>Matchday photos</h2><div class="gallery">' + gallery + "</div>"
-      : !players.length
-        ? albumView()
-        : "")
-  );
+let squadQuery = "", squadOrder = "photos";
+function playerCards() {
+ const query=squadQuery.toLowerCase().trim().replace(/^#/,"");
+ const players=data.squad.filter(r=>r.player.toLowerCase().includes(query)||r.number===query);
+ const hasNumber=r=>/^\d{1,3}$/.test(r.number);
+ const num=r=>hasNumber(r)?Number(r.number):Infinity;
+ const image=r=>Boolean(r.photo||Object.hasOwn(portraits,r.player));
+ players.sort((a,b)=>(squadOrder==="number"?num(a)-num(b):squadOrder==="photos"?Number(image(b))-Number(image(a)):0)||a.player.localeCompare(b.player));
+ const today=dayIndex();
+ const roles=["Goalkeeper","Defender","Midfielder","Forward"];
+ const groups=roles.map(()=>[]);
+ const pending=data.squad.filter(r=>!roles.includes(r.position))
+   .sort((a,b)=>Number(image(b))-Number(image(a))||a.player.localeCompare(b.player));
+ const provisional=new Map(pending.map((r,i)=>[r,i%4]));
+ for(const r of players) groups[provisional.get(r)??roles.indexOf(r.position)].push(r);
+ function card(r){
+ const days=today-Date.parse(r.joined)/86400000;
+ const bio=Number.isInteger(days)&&days>=0?`<small>Joined ${date(r.joined)}</small><small>${days.toLocaleString("en-SG")} ${days===1?"day":"days"} at BWM</small>`:"";
+ const name=esc(r.player),number=hasNumber(r)?esc(r.number):"";
+ return `<article class="player-tile" data-entry="${name}">
+ ${portrait(r.player)||`<div class="squad-kit" aria-hidden="true"><div>${number||'<img src="crest.svg" alt="">'}</div></div>`}
+ <img class="tile-crest" src="crest.svg" alt="">
+ ${number?`<b class="shirt-id" aria-label="Squad number ${number}">${number}</b>`:""}
+ <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></article>`;
+ }
+ const sections=groups.map((list,i)=>list.length?`<section class="unit"><h2>${roles[i]}s <small>${list.length}</small></h2>
+ <div class="team-grid">${list.map(card).join("")}</div></section>`:"").join("");
+ if(sections) return (pending.length?`<p class="position-note">${pending.length===data.squad.length?"Preview · All positions are provisional.":"* Provisional position"}</p>`:"")+sections;
+ return empty(data.squad.length?"No matching players.":"Squad list unavailable.");
 }
+function squadView(){
+ return `<section class="team-tools"><h2>11-A-Side <small>${data.squad.length} players</small></h2>
+ <input type="search" id="squad-query" placeholder="Search name or number" aria-label="Search squad by name or number" value="${esc(squadQuery)}">
+ <select id="squad-sort" aria-label="Sort squad">${[["photos","Photos first"],["name","Name A–Z"],["number","Shirt number"]].map(([v,l])=>`<option value="${v}" ${squadOrder===v?"selected":""}>${l}</option>`).join("")}</select></section>
+ <div class="units">${playerCards()}</div>
+ <h2>Matchday photos</h2><div class="gallery">${photos.map((_,i)=>photo(i)).join("")}</div>`;
+}
+document.addEventListener("input",e=>{
+ if(e.target.id!=="squad-query")return;
+ squadQuery=e.target.value;
+ document.querySelector(".units").innerHTML=playerCards();
+});
 function albumView() {
   return (
     "<h2>Match galleries</h2><p>Photography by Izzat Razali</p>" +
     albums
       .map(
         ([name, day, id]) =>
-          `<a class="album row" href="${flickr}albums/${id}/"><strong>${name}</strong><small>${day} ↗</small></a>`,
+          `<a class="album row" href="${flickr}albums/${id}/"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong><small>${day} ↗</small></a>`,
       )
       .join("")
   );
