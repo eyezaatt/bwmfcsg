@@ -65,9 +65,12 @@ Use Squad Positions column B to confirm each role by display name. Squad Feed lo
 
 Publish just the Media Feed tab as CSV alongside Website Feed and Squad Feed. Keep automatic republishing enabled. The site checks every five minutes and starts with seven bundled video links. Public rows use these headers in order.
 
-- title, url — display title and public HTTPS post link. YouTube videos open in the player. Other links open externally.
+- title, url — display title and public HTTPS post link. YouTube videos, Instagram posts and Reels, and TikTok videos open in the player when embedding is permitted. Other links open externally.
 - section — BWM TV or Inside BWM
 - featured — Yes to include on the homepage, in sheet order. Put new features first.
 - match_date, opponent — optional. Use YYYY-MM-DD and the exact opponent from Website Feed to attach a YouTube highlight to a result.
 
 Only include public information. The website never needs social account passwords or API keys.
+
+For social posts, use Inside BWM and paste the full public URL in column B.
+Supported paths include instagram.com/p/CODE/, instagram.com/reel/CODE/ and tiktok.com/@handle/video/VIDEO_ID with HTTPS. For shortened share links, open the link and copy the final post URL. Profile and shortened links open externally. Previews load only on click and include a link to the original if the platform requires login or disables embedding. Use the title column for your headline. No account credentials or developer tokens are needed.
