@@ -87,9 +87,15 @@ function kitGallery(kit, design, photo, status) {
   const selected = labels.includes(activeViews.get(kit)) ? activeViews.get(kit) : labels[0];
   const options = labels.map(label => `<button type="button" aria-pressed="${selected===label}"
     data-kit-view="${label}" data-kit="${esc(kit)}" data-src="${views[label]}">${label}</button>`).join("");
-  return `<div class="kit-art" data-design="${kit}"><div class="kit-frame"><img alt="26/27 ${esc(kit)} ${selected || 'jersey concept'}"
+  const spin = showArtwork || photo ? "" : `
+    <div class="turn-controls">
+      <button type="button" data-kit-step="-1" aria-label="Rotate ${kit} left">←</button>
+      <output>${selected==="Back"?"180°":"Drag to rotate"}</output>
+      <button type="button" data-kit-step="1" aria-label="Rotate ${kit} right">→</button>
+    </div>`;
+  return `<div class="kit-art" data-angle="${selected==="Back"?4:0}" data-view="${selected}" data-design="${kit}"><div class="kit-frame"><img alt="26/27 ${esc(kit)} ${selected || 'jersey concept'}"
     src="${views[selected]}"></div>
-    <small>${status}</small></div>
+    <small>${status}</small>${spin}</div>
     ${labels.length>1 ? `<div class="kit-options" role="group" aria-label="${esc(kit)} kit views">${options}</div>` : ''}`;
 }
 
@@ -99,6 +105,12 @@ document.addEventListener("click", event => {
   const {kit, kitView, src} = button.dataset;
   activeViews.set(kit,kitView);
   const image = button.closest(".kit").querySelector(".kit-art img");
+  const art = image.closest(".kit-art");
+  art.dataset.view = kitView;
+  art.dataset.angle = kitView === "Back" ? 4 : 0;
+  image.style.objectPosition = "";
+  const output = art.querySelector("output");
+  if (output) output.value = kitView === "Back" ? "180°" : "Drag to rotate";
   image.src = src;
   image.alt = `26/27 ${kit} ${kitView}`;
   for (const option of button.parentElement.children)
@@ -111,3 +123,45 @@ function kitShowcase() {
   return `<a class="kit-showcase" href="#shop"><strong>26/27 Kit Collection →</strong>
     <div>${entries.map(([kit,design])=>`<div class="kit-frame" data-design="${kit}"><img loading="lazy" src="kits/studio-Front.webp" alt="${esc(kit)} jersey"></div>`).join("")}</div></a>`;
 }
+
+// Front and back use the catalogue images. Each side occupies one sprite row.
+function rotateKit(art, step) {
+  const angle = (step % 8 + 8) % 8;
+  const kit = art.dataset.design;
+  const image = art.querySelector("img");
+  const view = angle === 0 ? "Front" : angle === 4 ? "Back" : "Side";
+  art.dataset.angle = angle;
+  art.dataset.view = view;
+  const src = view === "Side" ? `kits/turn-${kit}.webp` : `kits/studio-${view}.webp`;
+  if (image.getAttribute("src") !== src) image.src = src;
+  image.style.objectPosition = view === "Side"
+    ? `${(Math.min(angle, 8-angle)-1)*50}% ${angle<4?0:100}%` : "";
+  image.style.setProperty("--origin", image.style.objectPosition);
+  image.alt = `${kit} jersey at ${angle*45} degrees`;
+  art.querySelector("output").value = angle*45 + "°";
+  activeViews.set(kit, angle>2 && angle<6 ? "Back" : "Front");
+  for (const option of art.closest(".kit").querySelectorAll("[data-kit-view]"))
+    option.setAttribute("aria-pressed", String(option.dataset.kitView === view));
+}
+
+document.addEventListener("click", e => {
+  const button = e.target.closest(".turn-controls button");
+  if (!button) return;
+  const art = button.closest(".kit-art");
+  rotateKit(art, Number(art.dataset.angle) + Number(button.dataset.kitStep));
+});
+
+document.addEventListener("pointerdown", e => {
+  const frame = e.target.closest(".kit-frame");
+  const art = frame?.closest(".kit-art");
+  if (!art?.querySelector(".turn-controls") || art.dataset.view==="Shorts" ||
+      !e.isPrimary || e.button !== 0) return;
+  frame.setPointerCapture(e.pointerId);
+  const start = Number(art.dataset.angle);
+  frame.onpointermove = move => {
+    if (move.pointerId !== e.pointerId) return;
+    const next = start + Math.round((e.clientX-move.clientX)*8/frame.clientWidth);
+    if (next !== Number(art.dataset.angle)) rotateKit(art,next);
+  };
+  frame.onlostpointercapture = () => { frame.onpointermove = null; };
+});
