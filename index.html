@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=palette1" />
+    <link rel="stylesheet" href="style.css?v=palette2" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -62,7 +62,7 @@
         try {
           const key = "bwm-intro-palette";
           const last = localStorage.getItem(key);
-          const palettes = ["purple", "lavender", "gold", "cream"];
+          const palettes = ["purple", "lavender", "gold", "cream", "charcoal", "goalkeeper"];
           const choices = palettes.filter(name => name !== last);
           const chosen = palettes.includes(last)
             ? choices[Math.floor(Math.random() * choices.length)] : "purple";

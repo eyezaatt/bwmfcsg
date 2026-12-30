@@ -1922,3 +1922,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 #club-intro[data-palette="lavender"]{--flow-light:#ba9aff;--flow-mid:#4f2b84;--flow-dark:#260e45}
 #club-intro[data-palette="gold"]{--flow-light:#e2b444;--flow-mid:#956120;--flow-dark:#321d0e}
 #club-intro[data-palette="cream"]{--flow-light:#e4cba2;--flow-mid:#85607f;--flow-dark:#4f2b84}
+#club-intro[data-palette="charcoal"]{--flow-light:#777;--flow-mid:#393939;--flow-dark:#101010}
+#club-intro[data-palette="goalkeeper"]{--flow-light:#96d2ed;--flow-mid:#4161a5;--flow-dark:#10142b}
