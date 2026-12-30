@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=palette2" />
+    <link rel="stylesheet" href="style.css?v=glint1" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -27,6 +27,16 @@
             <path transform="translate(942)" d="M174 0H582L640 362H666L724 0H1133L1288 840H980L905 324H879L772 840H534L428 324H402L326 840H19Z"/>
             <path transform="translate(2248)" d="M33 0H321V328H344L426 0H648L730 328H753V0H1041V840H661L548 398H526L413 840H33Z"/>
           </g>
+          <clipPath id="intro-letters" transform="translate(-1661 420) scale(1 -1)">
+            <path transform="translate(0)" d="M794 430V448C849 480 899 518 899 615C899 724 834 840 576 840H33V0H557C826 0 920 103 920 237C920 332 872 388 794 430ZM542 609C598 609 610 578 610 556C610 536 598 504 542 504H335V609ZM546 231H335V344H546C602 344 614 309 614 288C614 270 602 231 546 231Z"/>
+            <path transform="translate(942)" d="M174 0H582L640 362H666L724 0H1133L1288 840H980L905 324H879L772 840H534L428 324H402L326 840H19Z"/>
+            <path transform="translate(2248)" d="M33 0H321V328H344L426 0H648L730 328H753V0H1041V840H661L548 398H526L413 840H33Z"/>
+          </clipPath>
+          <linearGradient id="intro-light" x1="0%" y1="0%" x2="100%" y2="4%">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".5" stop-color="white" stop-opacity=".65"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
           <mask id="intro-cut">
             <rect width="100%" height="100%" fill="white"/>
             <svg width="100%" height="100%" viewBox="-2150 -1000 4300 2000">
@@ -46,6 +56,9 @@
         </g>
         <svg width="100%" height="100%" viewBox="-2150 -1000 4300 2000">
           <g class="intro-ink"><use href="#intro-mark" fill="white"/></g>
+          <g transform="scale(.24)" clip-path="url(#intro-letters)">
+            <rect class="intro-shine" x="-480" y="-450" width="960" height="900" fill="url(#intro-light)"/>
+          </g>
         </svg>
       </svg>
     </div>

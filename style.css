@@ -1838,19 +1838,22 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
     animation:intro-out var(--duration) both;
   }
   #club-intro > svg{display:block}
-  .intro-flow{animation:intro-flow var(--duration) both}
+  .intro-flow{animation:intro-flow var(--duration) cubic-bezier(.25,.55,.38,1) both}
+  .intro-shine{animation:intro-shine var(--duration) linear both}
   .intro-ink{mix-blend-mode:overlay;animation:intro-ink var(--duration) both}
   .intro-window{animation:intro-open var(--duration) both}
 }
 @keyframes intro-flow{
-  0%,7%{transform:translate(-167%,35%);opacity:0}
-  43%{transform:translate(-28%,10%);opacity:1}
-  100%{transform:translate(48%,-20%)}
+  0%,5%{transform:translate(-165%,34%)}
+  100%{transform:translate(39%,-14%)}
+}
+@keyframes intro-shine{
+  0%,26%{transform:translateX(-2250px) skewX(-16deg)}
+  44%,100%{transform:translateX(2250px) skewX(-16deg)}
 }
 @keyframes intro-ink{
-  0%,17%{opacity:0;transform:scale(.1);animation-timing-function:ease-in}
-  33%{opacity:1;transform:scale(.2);animation-timing-function:cubic-bezier(.55,0,.75,.4)}
-  60%{opacity:1;transform:scale(.83);animation-timing-function:cubic-bezier(.2,.65,.35,1)}
+  0%,13%{opacity:0;transform:scale(.14)}
+  26%,43%{opacity:1;transform:scale(.24);animation-timing-function:cubic-bezier(.46,0,.29,1)}
   69%{opacity:1;transform:scale(1)}
   77%,100%{opacity:0;transform:scale(1)}
 }
