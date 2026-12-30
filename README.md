@@ -74,3 +74,4 @@ Only include public information. The website never needs social account password
 
 For social posts, use Inside BWM and paste the full public URL in column B.
 Supported paths include instagram.com/p/CODE/, instagram.com/reel/CODE/ and tiktok.com/@handle/video/VIDEO_ID with HTTPS. For shortened share links, open the link and copy the final post URL. Profile and shortened links open externally. Previews load only on click and include a link to the original if the platform requires login or disables embedding. Use the title column for your headline. No account credentials or developer tokens are needed.
+Titles are optional. Blank titles use the post type or hostname. Invalid URLs are skipped individually. Instagram /share/ links open externally until replaced with their final post URLs.

@@ -16,7 +16,7 @@ const fields = {
   matches: "date season opponent for against",
   players: "date season player goals assists",
   squad: "player",
-  media: "title url",
+  media: "url",
 };
 const data = {},
   failed = new Set();
@@ -67,6 +67,15 @@ function parse(key, csv) {
     required.some((f) => !result.meta.fields.includes(f))
   )
     throw Error("Invalid headers or CSV");
+  if (key === "media") {
+    result.data = result.data.filter(row => {
+      let url;
+      try { url = new URL(row.url); } catch { return false; }
+      if (url.protocol !== "https:") return false;
+      row.title ||= socialPost(row.url)?.label || (videoId(row.url) ? "YouTube video" : url.hostname);
+      return true;
+    });
+  }
   for (const r of result.data) {
     for (const f of required) {
       if (
@@ -88,8 +97,7 @@ function parse(key, csv) {
       new Date(r.date + "T00:00Z").toISOString().slice(0, 10) !== r.date
     )
       throw Error("Date");
-    if (key === "media" && new URL(r.url).protocol !== "https:")
-      throw Error("Media URL");
+
   }
   return result.data;
 }
