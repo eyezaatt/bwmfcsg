@@ -1833,7 +1833,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 #club-intro{display:none}
 @media (prefers-reduced-motion:no-preference){
   #club-intro:not([hidden]){
-    --duration:2.6s;
+    --duration:2s;
     display:block;position:fixed;inset:0;overflow:hidden;z-index:10000;
     animation:intro-out var(--duration) both;
   }
@@ -1841,7 +1841,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .intro-flow{animation:intro-flow var(--duration) cubic-bezier(.25,.55,.38,1) both}
   .intro-shine{animation:intro-shine var(--duration) linear both}
   .intro-ink,.intro-window{
-    transform-origin:-66px 0;
+    transform-origin:-66px -135px;
     animation:intro-flight var(--duration) both, intro-open var(--duration) both;
   }
   .intro-ink{mix-blend-mode:overlay;animation-name:intro-flight,intro-ink}
@@ -1855,15 +1855,15 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   44%,100%{transform:translateX(2250px) skewX(-16deg)}
 }
 @keyframes intro-flight{
-  0%,13%{transform:translateX(66px) scale(.14)}
-  26%,43%{transform:translateX(66px) scale(.24);animation-timing-function:cubic-bezier(.48,0,.76,.31)}
-  62%{transform:translateX(66px) scale(.84);animation-timing-function:cubic-bezier(.42,.12,.84,.39)}
-  82%{transform:translateX(66px) scale(4);animation-timing-function:cubic-bezier(.35,.12,.6,1)}
-  100%{transform:translateX(66px) scale(22)}
+  0%,13%{transform:translate(66px,18.9px) scale(.14)}
+  26%,43%{transform:translate(66px,32.4px) scale(.24);animation-timing-function:cubic-bezier(.48,0,.76,.31)}
+  62%{transform:translate(66px,110px) scale(.84);animation-timing-function:cubic-bezier(.42,.12,.84,.39)}
+  82%{transform:translate(66px,135px) scale(4);animation-timing-function:cubic-bezier(.38,.073,.78,1)}
+  100%{transform:translate(66px,135px) scale(38)}
 }
 @keyframes intro-ink{0%,13%,69%,100%{opacity:0}26%,56%{opacity:1}}
 @keyframes intro-open{0%,56%{opacity:0}69%,100%{opacity:1}}
-@keyframes intro-out{0%,72%{opacity:1}98%,100%{opacity:0;visibility:hidden}}
+@keyframes intro-out{100%{visibility:hidden}}
 footer{background:#110b1c;padding:0;color:white}
 .club-partners{padding:26px 4% 32px;text-align:center;background:#faf7f0;color:var(--purple)}
 .club-partners strong{font:500 12px var(--medium);letter-spacing:.12em}
