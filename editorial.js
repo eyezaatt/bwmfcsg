@@ -4,11 +4,13 @@ const matchPhotos = {
   Adib: "players/adib",
   Afsal: "players/afsal",
   Aiman: "players/aiman",
+  Ammar: "players/ammar",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
   Afsal: ["players/afsal/portrait.jpg", 42, 31, 40],
   Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
+  Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
   Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
@@ -219,12 +221,12 @@ function playerProfile(slug) {
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
-    <div class="player-art">${photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="player-art">${photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${r.player==="Aiman"?aimanGallery():photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
+    ${r.player==="Aiman"?aimanGallery():r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
     ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 

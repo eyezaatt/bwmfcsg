@@ -1968,3 +1968,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
  .player-gallery{grid-template-columns:repeat(2,1fr);gap:6px}
  .player-gallery a:nth-child(4){grid-area:2/2/4/3}
 }
+.player-tile[data-entry="Ammar"]{--alt-width:225%;--alt-x:-63%;--alt-y:-36%}
+.player-art .match-hero[src*="/ammar/"]{object-position:68% center}
