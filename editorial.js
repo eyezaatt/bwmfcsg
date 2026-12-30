@@ -135,7 +135,7 @@ function navigation(key) {
     link("squad") +
     `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
     `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
-    link("about")
+    link("about") + link("shop")
   );
 }
 function searchSite() {

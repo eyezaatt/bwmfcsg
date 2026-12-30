@@ -1804,3 +1804,28 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 
   .ticker-track{animation-duration:28s}
 }
+
+/* Club store */
+.store-banner {
+  background:linear-gradient(90deg,#140622 6%,#250c41ed 32%,transparent 85%),url(kit.webp) right 30%/70% auto no-repeat,#160623;
+  color:white;padding:48px 0;
+}
+.store-banner i{font:italic 700 25px "TeX Gyre Termes";color:var(--cream)}
+.store-banner h1{font:500 clamp(32px,6vw,94px)/1.1 var(--medium);margin:12px 0 24px}
+.store-banner b{color:var(--gold);font-weight:inherit}
+.store-banner strong,.kit-art small{font:500 13px var(--medium)}
+.shop h2,.kit h3{font:500 clamp(20px,2vw,32px) var(--medium);margin:0 0 22px}
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.kit{overflow-wrap:anywhere}
+.kit-art{position:relative;border-radius:14px;background:radial-gradient(ellipse at top,#fff9ee,#e9dac3);padding:35px 0 23px}
+.kit:last-child .kit-art{background:radial-gradient(ellipse at top,#f7f3ff,#d6c8ee)}
+.kit-art img{display:block;width:100%;height:clamp(245px,24vw,370px);object-fit:contain;filter:drop-shadow(2px 12px 10px #19062545)}
+.kit-art small,.kit-art span{position:absolute;left:16px;top:14px;color:#251142}
+.kit-art span{top:auto;bottom:8px;font:13px var(--font)}
+.kit h3{font-size:clamp(17px,1.5vw,23px);margin:18px 0 6px}
+.kit a{display:inline-block;background:var(--purple);color:white;padding:14px 22px;border-radius:8px}
+@media(max-width:760px){
+  .kits{grid-template-columns:1fr}
+  .store-banner{background-size:cover;padding:30px 0}
+  .store-banner h1{font-size:9vw}
+}

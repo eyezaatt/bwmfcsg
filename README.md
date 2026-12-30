@@ -79,3 +79,11 @@ Titles are optional. Blank titles use the post type or hostname. Invalid URLs ar
 ### Homepage lead stories
 
 Append new public posts at the bottom of Media Feed. The last distinct link leads the banner. Up to five slides include the latest result and next scheduled fixture across both formats. Featured only controls the lower carousel. The top banner uses YouTube thumbnails or credited club archive photography. It does not import captions or images from social accounts. Add a title for a meaningful headline.
+
+## Club Store
+
+Open #shop. The site reads Store Feed (gid 823601274) from the same published workbook as Website Feed. Publish only that additional tab as CSV when ready. Keep Jersey Orders private. All published cells are public, including unfinished entries. Leave unknowns blank.
+
+Keep the headers and Home / Away labels unchanged. Use plain positive SGD amounts with up to two decimals. Enter sizes, personalisation (or None), public payment methods and delivery details. Photo URL optionally replaces the concept with a direct HTTPS image. Order URL should point to a trusted external HTTPS order form. Choose Pre-order or In stock to show its link once all required details are present. Coming soon and Sold out hide it. Close the form itself to stop orders immediately. Google publication may lag. Refresh the page to reload.
+
+There is no cart, payment processing, stock tracking or order storage on GitHub Pages.
