@@ -251,7 +251,7 @@ function render(animateRanks = false) {
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
-      body = homePage(results, upcoming);
+      body = homePage(results, upcoming) + kitShowcase();
       break;
     case "fixtures":
     case "results":
