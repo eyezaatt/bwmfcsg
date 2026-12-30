@@ -348,7 +348,6 @@ footer {
   nav a {
     justify-content: start;
     padding: 13px 0;
-    font-size: 16px;
   }
   nav [aria-current]:after {
     display: none;
@@ -1571,6 +1570,8 @@ nav, .hub h2, .season-band b, li strong, dd {
   letter-spacing: 0;
 }
 nav { font-size: clamp(12px, .93vw, 16px); }
+#links.open { font-size: 16px; }
+#links > a, #links > details > summary { font: inherit; font-weight: 500; line-height: 1.25; letter-spacing: inherit; }
 nav a, nav summary, .score b { font-weight: 500; }
 .players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 700; }
 .players article strong { font-size: 20px; }
@@ -1857,11 +1858,12 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   0%,26%{transform:translateX(-2300px) skewX(-16deg)}
   43%,100%{transform:translateX(2300px) skewX(-16deg)}
 }
+/* Match scale velocity across each join, including the shine. */
 @keyframes intro-flight{
-  0%,13%{transform:translate(66px,18.9px) scale(.14)}
-  26%,43%{transform:translate(66px,32.4px) scale(.24);animation-timing-function:cubic-bezier(.48,0,.76,.31)}
-  62%{transform:translate(66px,110px) scale(.84);animation-timing-function:cubic-bezier(.42,.12,.84,.39)}
-  82%{transform:translate(66px,135px) scale(4);animation-timing-function:cubic-bezier(.38,.073,.78,1)}
+  0%{transform:translate(66px,14.85px) scale(.11);animation-timing-function:cubic-bezier(.333,.12,.667,.36)}
+  43%{transform:translate(66px,39.15px) scale(.29);animation-timing-function:cubic-bezier(.333,.074,.667,.45)}
+  62%{transform:translate(66px,105px) scale(.98);animation-timing-function:cubic-bezier(.333,.099,.667,.36)}
+  82%{transform:translate(66px,135px) scale(5);animation-timing-function:cubic-bezier(.333,.07,.667,1)}
   100%{transform:translate(66px,135px) scale(38)}
 }
 @keyframes intro-ink{0%,13%,69%,100%{opacity:0}26%,56%{opacity:1}}
