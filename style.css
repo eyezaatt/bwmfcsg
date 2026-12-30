@@ -1738,3 +1738,32 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .player-art .match-hero{object-position:30% center}
 .match-action{display:block;width:min(100%,520px);border-radius:14px}
 .season-line + h2{margin-top:36px}
+
+/* Club videos and social channels */
+.tv{margin:32px 0 48px;min-width:0}
+.tv .row,.socials,.socials a,#cinema form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tv .row,#cinema form{justify-content:space-between}
+.tv h2{margin:0}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;margin:22px 0}
+.films.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:var(--gold) #ede8f4}
+.film{display:block;min-width:0;text-decoration:none;color:#24153b;flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
+.film div{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;background:#4f2b84 url(away-pattern.svg) center/cover;border-radius:14px;color:white}
+.film img{position:absolute;width:100%;height:100%;object-fit:cover}
+.film i{position:absolute;bottom:9%;left:5%;background:#220d42eb;color:white;font:20px Arial;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.film small{display:block;margin:15px 0 6px;color:var(--purple);font:500 14px var(--medium)}
+.film strong{font:bold clamp(18px,1.6vw,25px)/1.15 var(--font)}
+.film:hover strong{text-decoration:underline}
+.film:hover i,.tv-controls button:hover{background:var(--gold);color:black}
+.tv-controls button,#cinema button{width:44px;height:44px;border-radius:50%;padding:0;font:24px Arial;background:var(--purple);color:white;border:0;cursor:pointer}
+#cinema{width:min(94%,960px);padding:16px}
+#cinema iframe{display:block;border:0;width:100%;aspect-ratio:16/9;margin-top:14px}
+.watch{display:block;width:fit-content;margin:12px auto 20px;color:var(--purple);font-weight:bold}
+.socials{justify-content:center;gap:24px;margin-bottom:25px}
+.socials a{gap:7px;font-weight:bold}
+.socials svg{width:23px;fill:none;stroke:var(--gold);stroke-width:2}
+@media(max-width:900px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}.film{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){.films{grid-template-columns:1fr}.film{flex-basis:87%}.socials{gap:12px}.socials a{font-size:13px}.socials svg{width:18px}}
+.film .cover-label{font:italic 500 clamp(18px,2vw,32px) var(--medium);max-width:86%;text-align:center;line-height:1.1}
+.film img[src="crest.svg"]{width:11%;height:auto;right:5%;top:8%;border-radius:50%}
+.film i:before{content:"";border:8px solid transparent;border-left:13px solid currentColor;margin-left:12px}
+.films .film div span{color:white;text-shadow:0 1px 5px #260945}

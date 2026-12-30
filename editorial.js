@@ -121,7 +121,7 @@ function albumView() {
     albums
       .map(
         ([name, day, id]) =>
-          `<a class="album row" href="${flickr}albums/${id}/"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong><small>${day} ↗</small></a>`,
+          `<a class="album row" href="${flickr}albums/${id}/"><strong>${esc(name)}</strong><small>${day} ↗</small></a>`,
       )
       .join("")
   );

@@ -24,7 +24,7 @@ Use a dedicated spreadsheet containing only information approved for public rele
 | matches | date,season,opponent,for,against,time,venue | One match per row. Leave both score cells empty for a fixture. Enter both whole numbers for a result, club first. Optional time in Singapore local time and venue. |
 | players | date,season,player,goals,assists | One player per match per row. Enter explicit whole numbers including zeros. Use unique and consistent display names. |
 | squad | player,number,joined,position | One current member per row. Use YYYY-MM-DD for joined. Leave missing numbers blank. |
-| media | title,url | One public HTTPS link per row. |
+| media | title,url,section,featured,match_date,opponent | One public HTTPS link per row. |
 
 1. In Google Sheets choose File → Share → Publish to web. Select an individual tab and Comma-separated values (.csv). Enable automatic republishing. Repeat for each public tab.
 2. Paste each published CSV URL into its matching empty string in config.js. Use the published URL ending in output=csv, not an edit link. Verify each opens signed out. Leave unused feeds blank. Never put secrets in this repository.
@@ -60,3 +60,14 @@ See [matchday setup](matchday/README.md). The website remains in ordinary mode u
 
 The bundled squad.csv is a snapshot. The website checks the published Squad Feed at load and every five minutes. If unavailable it retains the last good roster or loads the snapshot. Keep the original Website Feed published. The private admin reads names directly from column A of Squad Feed. Matchday selections are private suggestions only. Update only the owner-only admin deployment for this feature.
 Use Squad Positions column B to confirm each role by display name. Squad Feed looks up positions automatically. Blank positions are provisional and distributed across the four groups for preview only.
+
+### Media Feed
+
+Publish just the Media Feed tab as CSV alongside Website Feed and Squad Feed. Keep automatic republishing enabled. The site checks every five minutes and starts with seven bundled video links. Public rows use these headers in order.
+
+- title, url — display title and public HTTPS post link. YouTube videos open in the player. Other links open externally.
+- section — BWM TV or Inside BWM
+- featured — Yes to include on the homepage, in sheet order. Put new features first.
+- match_date, opponent — optional. Use YYYY-MM-DD and the exact opponent from Website Feed to attach a YouTube highlight to a result.
+
+Only include public information. The website never needs social account passwords or API keys.

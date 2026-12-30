@@ -21,6 +21,7 @@ const fields = {
 const data = {},
   failed = new Set();
 for (const key in fields) data[key] = [];
+data.media = archive;
 let format = "11-A-Side";
 const selected = (r) => !r.format || r.format === format;
 let metric = "Goals",
@@ -58,6 +59,8 @@ function parse(key, csv) {
       "season,date,venue,format,opponent,score,result,scorers,assists"
   )
     throw Error("Invalid Website Feed");
+  if (key === "media" && result.meta.fields.join(",") !== "title,url,section,featured,match_date,opponent")
+    throw Error("Invalid Media Feed");
   const required = fields[key].split(" ");
   if (
     result.errors.length ||
@@ -106,6 +109,7 @@ async function refresh() {
         else data[key] = parse(key, await res.text());
         failed.delete(key);
       } catch (e) {
+        if (key === "media" && data.media === archive) {console.warn("Media Feed", e); return;}
         failed.add(key);
         console.warn(key, e);
         if (key === "squad" && !data.squad.length) {
@@ -274,15 +278,9 @@ function render(animateRanks = false) {
       body = profile ? playerProfile(location.hash.slice(7)) : squadView();
       break;
     case "media":
-      body =
+      body = tvLibrary() +
         `<h2>2026 in pictures</h2><div class="gallery">${photos.map((_, i) => photo(i)).join("")}</div>` +
-        albumView() +
-        data.media
-          .map(
-            (r) =>
-              `<article><a href="${esc(r.url)}">${esc(r.title)} ↗</a></article>`,
-          )
-          .join("");
+        albumView();
       break;
     case "about":
       body = `<img class="badge" src="crest.svg?v=2023" alt=""><h2>Benchwarmers FC Singapore</h2><p>Established in 2023, Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;

@@ -95,5 +95,5 @@ function matchLine(m) {
  <strong class="opponent"><i aria-hidden="true">${esc(letters)}</i>${esc(name)}</strong>
  <div class="expand">Details</div>
  </summary>
- <div class="match-info"><div><b>${esc(m.season)} · ${esc(m.format || "Match")}</b>${esc(m.venue || "Venue to be confirmed")} ${esc(m.time)}</div>${credits}${album ? `<a href="${flickr}albums/${album[2]}/">Photos ↗</a>` : ""}</div></details>`;
+ <div class="match-info"><div><b>${esc(m.season)} · ${esc(m.format || "Match")}</b>${esc(m.venue || "Venue to be confirmed")} ${esc(m.time)}</div>${credits}${album ? `<a href="${flickr}albums/${album[2]}/">Photos ↗</a>` : ""}</div></details>${played(m)?matchVideo(m):""}`;
 }
