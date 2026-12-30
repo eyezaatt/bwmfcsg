@@ -205,11 +205,11 @@ function playerProfile(slug) {
       const [g,a]=totals(rows.filter(p=>p.season===s));
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
-  return `${back}<div class="profile">
+  return `<div class="profile">${back}
     <div class="player-art">${portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
-    <h1 style="font-size:min(${Math.min(10,98/r.player.length)}vw,100px)">${esc(r.player)}</h1>
+    <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
-    <h2>Club record</h2><p>All seasons · All formats</p>${stats}
-    ${Object.hasOwn(portraits,r.player)?'<p>Photography by Izzat Razali</p>':""}`;
+    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${stats}
+    ${Object.hasOwn(portraits,r.player)?'<p>Photography by Izzat Razali</p>':""}</div>`;
 }

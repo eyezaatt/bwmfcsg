@@ -1712,3 +1712,14 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .career{font-size:14px}
 }
 .profile + h2,.career + h2{margin-top:32px}
+.wrap.content:has(> .profile){width:100%;max-width:none;padding:0}
+.profile{border-radius:0;min-height:clamp(420px,60svh,55vw)}
+.profile .back-team{position:absolute;top:24px;left:5%;z-index:2;background:#210d40db;color:white;padding:10px 17px;border-radius:24px;font-size:14px;text-decoration:none}
+.profile .back-team:before{content:"‹";margin-right:9px}
+.profile .back-team:hover{text-decoration:underline}
+.profile-record{padding:36px 5% 64px}
+.profile-record h2:first-child{margin-top:0}
+@media(max-width:700px){
+.profile{min-height:clamp(460px,68svh,700px)}
+.profile .back-team{top:14px}
+}
