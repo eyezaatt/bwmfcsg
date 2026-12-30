@@ -331,6 +331,7 @@ page.onclick = (e) => {
     .focus({ preventScroll: true });
 };
 page.onchange = (e) => {
+  if (e.target.id === "kit-artwork") return;
   if(e.target.id==="squad-query")return;
   if(e.target.id==="squad-sort"){
     squadOrder=e.target.value;

@@ -1913,3 +1913,15 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .kit-showcase>div{min-width:0;max-width:60%}
 .kit-showcase .kit-frame{width:30%;border-radius:8px}
 @media(max-width:760px){.kit-showcase{flex-direction:column}.kit-showcase>div{max-width:100%}}
+
+/* Each studio image has three square panels in collection order. */
+.kit-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.kit-heading h2{margin:0}
+.kit-heading label{display:flex;align-items:center;gap:8px;cursor:pointer;font:600 15px var(--font)}
+.kit-heading input{width:20px;height:20px;accent-color:var(--purple)}
+[data-design="Home"]{--panel:0%}
+[data-design="Away"]{--panel:50%}
+[data-design="GK"]{--panel:100%}
+.kit-frame:has(img[src^="kits/studio-"]){aspect-ratio:1}
+.kit-frame img[src^="kits/studio-"]{object-position:var(--panel) center}
+.kit-art:has(img[src^="kits/studio-"]){background:#e2d9d5}
