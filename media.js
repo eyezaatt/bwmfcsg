@@ -71,12 +71,37 @@ function videoId(url) {
   return /^[\w-]{11}$/.test(id || "") ? id : "";
 }
 
+function socialPost(url) {
+  const u = new URL(url);
+  if (u.protocol !== "https:" || u.username || u.password || u.port) return;
+  const host = u.hostname.replace(/^(www|m)\./, "");
+  if (host === "instagram.com") {
+    const match = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)\/?$/);
+    if (!match) return;
+    const kind = match[1] === "reels" ? "reel" : match[1];
+    return {
+      platform: "Instagram",
+      label: kind === "reel" ? "Instagram Reel" : "Instagram post",
+      src: `https://www.instagram.com/${kind}/${match[2]}/embed/`,
+    };
+  }
+  if (host === "tiktok.com") {
+    const match = u.pathname.match(/^\/@[\w.]+\/video\/(\d{15,22})\/?$/);
+    if (match) return {
+      platform: "TikTok",
+      label: "TikTok video",
+      src: `https://www.tiktok.com/player/v1/${match[1]}`,
+    };
+  }
+}
+
 function mediaCard(item) {
+  const post = socialPost(item.url);
   const id = videoId(item.url);
   const title = esc(item.title);
   const host = esc(new URL(item.url).hostname.replace(/^www\./, ""));
   return `<a class="film" href="${esc(item.url)}" data-film="${id}" target="_blank" rel="noopener">
-    <div>${id ? `<span class="cover-label">${esc(item.opponent || item.section || "BWM TV")}</span><img loading="lazy" data-fallback="crest.svg" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i aria-hidden="true"></i>` : `<span>${host} ↗</span>`}</div>
+    <div>${id ? `<span class="cover-label">${esc(item.opponent || item.section || "BWM TV")}</span><img loading="lazy" data-fallback="crest.svg" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i aria-hidden="true"></i>` : post ? `<span class="cover-label">${post.label}</span><i aria-hidden="true"></i>` : `<span>${host} ↗</span>`}</div>
     <small>${esc(item.section || "Inside BWM")}</small><strong>${title}</strong></a>`;
 }
 
@@ -137,10 +162,16 @@ document.addEventListener("click", (e) => {
     });
   }
   const link = e.target.closest("a[data-film]");
-  const id = link?.dataset.film;
-  if (!id || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const id = videoId(link.href);
+  const post = socialPost(link.href);
+  if (!id && !post) return;
   e.preventDefault();
-  cinema.innerHTML = `<form method="dialog" class="row"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ↗</a><button aria-label="Close video">×</button></form>
-    <iframe title="BWM TV video" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  const platform = post?.platform || "YouTube";
+  const src = post?.src || `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+  cinema.dataset.platform = platform;
+  cinema.setAttribute("aria-label", post?.label || "BWM TV");
+  cinema.innerHTML = `<form method="dialog" class="row"><a href="${esc(link.href)}" target="_blank" rel="noopener">Open on ${platform} ↗</a><button aria-label="Close preview">×</button></form>
+    <iframe title="${post?.label || "BWM TV video"}" src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   cinema.showModal();
 });

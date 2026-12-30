@@ -1767,3 +1767,11 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .film img[src="crest.svg"]{width:11%;height:auto;right:5%;top:8%;border-radius:50%}
 .film i:before{content:"";border:8px solid transparent;border-left:13px solid currentColor;margin-left:12px}
 .films .film div span{color:white;text-shadow:0 1px 5px #260945}
+#cinema[data-platform="Instagram"],#cinema[data-platform="TikTok"]{
+  width:min(98%,480px);padding:8px;max-width:100%;max-height:96dvh
+}
+#cinema[data-platform="Instagram"] iframe,
+#cinema[data-platform="TikTok"] iframe{
+  height:min(78dvh,760px);aspect-ratio:auto;margin-top:6px
+}
+#cinema form a{padding-left:6px;font-weight:bold;color:var(--purple)}
