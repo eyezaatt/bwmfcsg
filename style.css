@@ -1781,26 +1781,26 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 @media(max-width:760px){.lead-copy h1{-webkit-line-clamp:4}}
 .lead .slide-nav{z-index:3}
 
-/* Skyline news strip */
+/* Skyline motto */
 .mast-brand{display:flex;align-items:center;height:100%;gap:5%;width:37%;flex:none}
 .mast-brand img + img{max-width:78%;object-fit:contain}
 .mast-about{white-space:nowrap;margin-left:auto}
 .ticker:not([hidden]){display:flex;align-items:center;flex:1;min-width:0;padding-left:12px;background:#1a092ff5;border-radius:6px;border-left:3px solid var(--gold);color:white}
 .ticker-window{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.ticker-track{display:flex;width:max-content;animation:news-scroll 40s linear infinite}
+.ticker-track{display:flex;width:max-content;animation:motto-scroll 22s linear infinite}
 .ticker-track>div{display:flex;align-items:center;justify-content:space-around;min-width:650px}
-.mast .ticker-track span{color:white;white-space:nowrap;font:600 16px var(--font);display:flex;align-items:center;gap:12px}
+.mast .ticker-track span{color:white;white-space:nowrap;font:italic 700 24px "TeX Gyre Termes",serif;display:flex;align-items:center;gap:12px}
 .ticker-track span:after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin:0 24px 0 12px}
-.ticker-track b{color:#f5ca62;font:500 13px var(--medium)}
+.mast .ticker-track span:nth-child(even){color:var(--cream)}
 .ticker button{width:42px;height:42px;background:none;border:0;display:grid;place-items:center;cursor:pointer}
 .ticker button:before{content:"";width:5px;height:13px;border-inline:3px solid white}
 .ticker.stopped button:before{width:0;height:0;border:7px solid transparent;border-left:11px solid white;margin-left:8px}
 .ticker.stopped .ticker-track,.ticker-window:hover .ticker-track{animation-play-state:paused}
 .ticker.stopped .ticker-window{overflow-x:auto;scrollbar-width:none}
-@keyframes news-scroll{to{transform:translateX(-50%)}}
+@keyframes motto-scroll{to{transform:translateX(-50%)}}
 @media(max-width:760px){
   body:not(.match-page) .mast{display:flex;width:100%;aspect-ratio:auto;padding:0;margin:0;background:#26113e}
   .mast-brand,.mast-about,.mast:has(.ticker[hidden]){display:none}
   .ticker:not([hidden]){border-radius:0}
-  .ticker-track span{font-size:14px}
+  .mast .ticker-track span{font-size:21px}
 }
