@@ -5,6 +5,7 @@ const matchPhotos = {
   Afsal: "players/afsal",
   Aiman: "players/aiman",
   Ammar: "players/ammar",
+  Aniq: "players/aniq",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -16,7 +17,7 @@ const portraits = {
   Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
-  Aniq: ["https://live.staticflickr.com/65535/55334920853_6a544a73a7_b.jpg", 44.17, 37.50, 29.17],
+  Aniq: ["players/aniq/portrait.jpg", 46, 25, 20],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
 };
 const albums = [
@@ -226,7 +227,7 @@ function playerProfile(slug) {
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${r.player==="Aiman"?aimanGallery():r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
+    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
     ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
@@ -299,15 +300,25 @@ function updateComparison(input) {
     <p>A match counts once even if a player scores and assists.</p>`;
 }
 
-function aimanGallery() {
-  const shots = [
+const playerGalleries = {
+  Aiman: [
     ["55565196342","Smiling in the purple kit"],
     ["55434279722","On the pitch in white"],
     ["55418862687","In red alongside a teammate"],
     ["55023555764","Following through on a kick"],
     ["54637012825","In blue and black stripes"],
-  ];
-  return `<h2>In action</h2><div class="player-gallery">${shots.map(([id,caption]) =>
-    `<a href="${flickr}${id}/"><img loading="lazy" src="players/aiman/${id}.jpg" alt="Aiman — ${caption}"></a>`
+  ],
+  Aniq: [
+    ["54603293572","Standing by the touchline"],
+    ["55049180490","Challenging for the ball in purple"],
+    ["55419950803","Dribbling in black"],
+    ["54604461095","Controlling the ball by the fence"],
+    ["55419991244","Beside the training cones"],
+  ],
+};
+function playerGallery(name) {
+  const shots = playerGalleries[name];
+  return `<h2>In action</h2><div class="player-gallery${name==="Aniq"?" landscape":""}">${shots.map(([id,caption]) =>
+    `<a href="${flickr}${id}/"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
   ).join("")}</div>`;
 }

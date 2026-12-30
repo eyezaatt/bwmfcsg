@@ -1970,3 +1970,12 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 }
 .player-tile[data-entry="Ammar"]{--alt-width:225%;--alt-x:-63%;--alt-y:-36%}
 .player-art .match-hero[src*="/ammar/"]{object-position:68% center}
+.player-tile[data-entry="Aniq"]{--alt-width:365%;--alt-x:-55%;--alt-y:-35%}
+.player-art .match-hero[src*="/aniq/"]{object-position:35% center}
+.player-gallery.landscape{grid-template-columns:repeat(6,1fr)}
+.player-gallery.landscape a:nth-child(n){grid-area:auto;grid-column:span 2;aspect-ratio:3/2}
+.player-gallery.landscape a:nth-child(-n+2){grid-column:span 3}
+@media(max-width:680px){
+ .player-gallery.landscape a:nth-child(n){grid-column:span 3}
+ .player-gallery.landscape a:first-child{grid-column:span 6}
+}
