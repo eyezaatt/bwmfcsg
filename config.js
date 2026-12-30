@@ -6,4 +6,4 @@ const feeds = {
   squad: "",
   media: "",
 };
-const liveURL = ""; // Public reader /exec only
+const liveURL = "https://script.google.com/macros/s/AKfycbxVQ81KkAigyWweRvif8Viv0y_tEaIAbyyVyUE0QNsnx6iPb-m7QipPepKfSI2e9RXPMQ/exec"; // Public reader /exec only
