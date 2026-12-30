@@ -101,7 +101,7 @@ async function refresh() {
       try {
         const res = await fetch(url, {
           cache: "no-store",
-          signal: AbortSignal.timeout(key === "media" ? 4500 : 15000),
+          signal: AbortSignal.timeout(15000),
         });
         if (!res.ok) throw Error(res.status);
         if (key === "database")
@@ -109,7 +109,7 @@ async function refresh() {
         else data[key] = parse(key, await res.text());
         failed.delete(key);
       } catch (e) {
-        if (key === "media" && data.media === archive) return;
+        if (key === "media" && data.media === archive) {console.warn("Media Feed", e); return;}
         failed.add(key);
         console.warn(key, e);
         if (key === "squad" && !data.squad.length) {
