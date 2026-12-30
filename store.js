@@ -32,9 +32,19 @@ function storeURL(value) {
   } catch { return ""; }
 }
 
+let showArtwork = false;
+document.addEventListener("change", event => {
+  if (event.target.id !== "kit-artwork") return;
+  showArtwork = event.target.checked;
+  render();
+  document.getElementById("kit-artwork").focus({preventScroll:true});
+});
+
 function storeCards() {
   refreshStore();
-  return '<section class="shop"><h2>26/27 Kits</h2><div class="kits">' +
+  return `<section class="shop"><div class="kit-heading"><h2>26/27 Kits</h2>
+      <label><input type="checkbox" id="kit-artwork" ${showArtwork?"checked":""}> Show Kyna artwork</label></div>
+      <div class="kits">` +
     Object.entries(collection).map(([kit, design]) => {
       const matches = storeItems.filter(item=>item.Kit === kit);
       const item = matches.length === 1 ? matches[0] : {};
@@ -53,7 +63,7 @@ function storeCards() {
         ${fields.filter(k=>item[k]).map(k=>`<p><strong>${k}</strong>　${esc(item[k])}</p>`).join("")}
         ${open?`<a href="${order}" rel="noopener noreferrer" target="_blank">${status==="Pre-order"?"Pre-order":"Order"} ${kit} jersey ↗</a>`:""}
       </div>`;
-    }).join("") + "</div><p class=kit-note>Illustrations by Kyna Jerseys. Names and numbers are examples. Colours may vary by display.</p></section>";
+    }).join("") + "</div><p class=kit-note>Studio mockups are AI-generated previews. Refer to Kyna Jerseys’ artwork for design details. Names and numbers are examples. Colours may vary by display.</p></section>";
 }
 
 function kitViews(kit) {
@@ -69,12 +79,15 @@ const activeViews = new Map();
 
 function kitGallery(kit, design, photo, status) {
   const views = {...design.views};
-  if (photo) views.Front = photo;
+  if (!showArtwork) {
+    for (const view of Object.keys(views)) views[view] = `kits/studio-${view}.webp`;
+  }
+  if (photo && !showArtwork) views.Front = photo;
   const labels = Object.keys(views);
   const selected = labels.includes(activeViews.get(kit)) ? activeViews.get(kit) : labels[0];
   const options = labels.map(label => `<button type="button" aria-pressed="${selected===label}"
     data-kit-view="${label}" data-kit="${esc(kit)}" data-src="${views[label]}">${label}</button>`).join("");
-  return `<div class="kit-art"><div class="kit-frame"><img alt="26/27 ${esc(kit)} ${selected || 'jersey concept'}"
+  return `<div class="kit-art" data-design="${kit}"><div class="kit-frame"><img alt="26/27 ${esc(kit)} ${selected || 'jersey concept'}"
     src="${views[selected]}"></div>
     <small>${status}</small></div>
     ${labels.length>1 ? `<div class="kit-options" role="group" aria-label="${esc(kit)} kit views">${options}</div>` : ''}`;
@@ -96,5 +109,5 @@ function kitShowcase() {
   const entries = Object.entries(collection).filter(([,design])=>design.views.Front);
   if (!entries.length) return "";
   return `<a class="kit-showcase" href="#shop"><strong>26/27 Kit Collection →</strong>
-    <div>${entries.map(([kit,design])=>`<div class="kit-frame"><img loading="lazy" src="${design.views.Front}" alt="${esc(kit)} jersey"></div>`).join("")}</div></a>`;
+    <div>${entries.map(([kit,design])=>`<div class="kit-frame" data-design="${kit}"><img loading="lazy" src="kits/studio-Front.webp" alt="${esc(kit)} jersey"></div>`).join("")}</div></a>`;
 }
