@@ -6,6 +6,7 @@ const matchPhotos = {
   Aiman: "players/aiman",
   Ammar: "players/ammar",
   Aniq: "players/aniq",
+  Aqil: "players/aqil",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -18,6 +19,7 @@ const portraits = {
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
   Aniq: ["players/aniq/portrait.jpg", 46, 25, 20],
+  Aqil: ["players/aqil/portrait.jpg", 51, 32, 39],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
 };
 const albums = [
@@ -301,6 +303,14 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Aqil: [
+    ["53714457642","Standing on the pitch in black"],
+    ["54063128359","Watching play in midfield"],
+    ["54738125967","In white during a match"],
+    ["54887269612","On the pitch in red"],
+    ["54738969981","Running in a white shirt"],
+    ["53565327865","Wearing number 11 in black and gold"],
+  ],
   Aiman: [
     ["55565196342","Smiling in the purple kit"],
     ["55434279722","On the pitch in white"],
@@ -318,7 +328,7 @@ const playerGalleries = {
 };
 function playerGallery(name) {
   const shots = playerGalleries[name];
-  return `<h2>In action</h2><div class="player-gallery${name==="Aniq"?" landscape":""}">${shots.map(([id,caption]) =>
+  return `<h2>In action</h2><div class="player-gallery${name==="Aniq"?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
     `<a href="${flickr}${id}/"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
   ).join("")}</div>`;
 }

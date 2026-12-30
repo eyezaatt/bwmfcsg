@@ -1979,3 +1979,14 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
  .player-gallery.landscape a:nth-child(n){grid-column:span 3}
  .player-gallery.landscape a:first-child{grid-column:span 6}
 }
+.player-tile[data-entry="Aqil"]{--alt-width:345%;--alt-x:-66%;--alt-y:-26%}
+.player-art .match-hero[src*="/aqil/"]{object-position:50% center}
+.player-gallery.six{grid-template-columns:repeat(4,1fr)}
+.player-gallery.six a:nth-child(4){grid-area:auto;aspect-ratio:3/2}
+.player-gallery.six a:first-child{grid-row:span 2;aspect-ratio:auto}
+.player-gallery.six a:last-child{grid-column:span 2;aspect-ratio:auto}
+.player-gallery.six a:last-child img{object-position:center 20%}
+@media(max-width:680px){
+ .player-gallery.six{grid-template-columns:repeat(2,1fr)}
+ .player-gallery.six a:last-child{aspect-ratio:2/1}
+}
