@@ -48,6 +48,7 @@ function readDatabase(csv) {
           continue;
         const [, player, count] = entry.match(/^(.+?)(?:\s+[x×](\d+))?$/i);
         players.push({
+          matchIndex: matches.length - 1,
           season,
           date,
           format,

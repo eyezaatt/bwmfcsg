@@ -1937,3 +1937,22 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 #club-intro[data-palette="cream"]{--flow-light:#e4cba2;--flow-mid:#85607f;--flow-dark:#4f2b84}
 #club-intro[data-palette="charcoal"]{--flow-light:#777;--flow-mid:#393939;--flow-dark:#101010}
 #club-intro[data-palette="goalkeeper"]{--flow-light:#96d2ed;--flow-mid:#4161a5;--flow-dark:#10142b}
+
+.compare-box{margin:20px 0 32px;border:1px solid #ded6ec;border-radius:14px;overflow:hidden;background:white;color:#211334}
+.compare-box summary{cursor:pointer;background:var(--purple);color:white;padding:16px 5%;border-bottom:3px solid var(--gold)}
+.compare-box p,.compare-pair{margin:16px 5%}
+.compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
+.compare-pair select{width:100%;min-width:0;padding:10px 5px;font-size:14px}
+.compare-pair a{color:var(--purple);overflow-wrap:anywhere}
+.compare-pair .portrait{display:block;margin:0 auto 8px;width:54px;height:54px;object-fit:cover;border-radius:50%}
+.compare-stat,.contribution-game{display:grid;align-items:center;padding:16px 0;border-top:1px solid #ded6ec;gap:8px}
+.compare-stat{grid-template-columns:1fr 2fr 1fr;text-align:center;font-size:clamp(11px,2vw,16px)}
+.compare-stat b,.contribution-game b{color:var(--purple);font-size:clamp(18px,3vw,28px)}
+.contribution-game{grid-template-columns:1fr auto 1fr;overflow-wrap:anywhere}
+.contribution-game small,.compare-box p{font:14px/1.5 Arial,sans-serif}
+.contribution-game span{text-align:right}
+@media(max-width:760px){
+ .contribution-game{grid-template-columns:1fr auto;font-size:14px}
+ .contribution-game span{grid-column:1/-1;text-align:left;color:var(--purple)}
+}
+.compare-box summary,.compare-stat b,.compare-pair a,.contribution-game b{font-family:var(--medium);font-weight:500}
