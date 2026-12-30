@@ -1714,13 +1714,13 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 
 .poses{position:relative;align-self:start}
 .poses .frame img{top:32%;transition:none;scale:1}
-.poses .pose-alt{position:absolute;left:50%;top:32%;width:305%;max-width:none;transform:translate(-28%,-27%) scale(.95);opacity:0;transition:opacity .48s, transform .48s}
+.poses .pose-alt{position:absolute;left:50%;top:32%;width:var(--alt-width,305%);max-width:none;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(.95);opacity:0;transition:opacity .48s, transform .48s}
 .poses button{position:absolute;z-index:2;top:4%;left:4%;font:600 12px var(--font);background:#260946db;color:white;min-height:44px;padding:0 10px;border-radius:22px;border:0;cursor:pointer}
 .poses button[aria-pressed=true]{background:var(--gold);color:black}
-.poses.alternate .pose-alt,.poses a:focus-visible .pose-alt{opacity:1;transform:translate(-28%,-27%) scale(1.04)}
+.poses.alternate .pose-alt,.poses a:focus-visible .pose-alt{opacity:1;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(1.04)}
 @media(hover:hover) and (pointer:fine){
  .poses button{display:none}
- .poses a:hover .pose-alt{opacity:1;transform:translate(-28%,-27%) scale(1.04)}
+ .poses a:hover .pose-alt{opacity:1;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(1.04)}
 }
 @media(prefers-reduced-motion:reduce){.poses .pose-alt{transition:none}}
 .player-art .match-hero{object-position:30% center}
@@ -1956,3 +1956,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
  .contribution-game span{grid-column:1/-1;text-align:left;color:var(--purple)}
 }
 .compare-box summary,.compare-stat b,.compare-pair a,.contribution-game b{font-family:var(--medium);font-weight:500}
+.player-tile[data-entry="Afsal"]{--alt-width:360%;--alt-x:-54%;--alt-y:-29%}
+.player-art .match-hero[src*="/afsal/"]{object-position:54% center}
