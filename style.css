@@ -1829,7 +1829,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .store-banner h1{font-size:9vw}
 }
 
-/* Keep the screen fixed. The mark and its cutout follow the same zoom. */
+/* Keep the screen fixed. Only the white lettering grows. The cutout never scales. */
 #club-intro{display:none}
 @media (prefers-reduced-motion:no-preference){
   #club-intro:not([hidden]){
@@ -1839,31 +1839,23 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   }
   #club-intro > svg{display:block}
   .intro-flow{animation:intro-flow var(--duration) both}
-  .intro-zoom{
-    transform-box:view-box;transform-origin:center;
-    animation:intro-zoom var(--duration) both;
-  }
-  #intro-cut .intro-zoom{animation-name:intro-zoom,intro-open}
-  .intro-gold{animation-name:intro-zoom,intro-gold}
+  .intro-ink{mix-blend-mode:overlay;animation:intro-ink var(--duration) both}
+  .intro-window{animation:intro-open var(--duration) both}
 }
 @keyframes intro-flow{
   0%,7%{transform:translate(-167%,35%);opacity:0}
   43%{transform:translate(-28%,10%);opacity:1}
   100%{transform:translate(48%,-20%)}
 }
-@keyframes intro-gold{
-  0%,19%{opacity:0}
-  36%,60%{opacity:1}
-  73%,100%{opacity:0}
+@keyframes intro-ink{
+  0%,17%{opacity:0;transform:scale(.1);animation-timing-function:ease-in}
+  33%{opacity:1;transform:scale(.2);animation-timing-function:cubic-bezier(.55,0,.75,.4)}
+  60%{opacity:1;transform:scale(.83);animation-timing-function:cubic-bezier(.2,.65,.35,1)}
+  69%{opacity:1;transform:scale(1)}
+  77%,100%{opacity:0;transform:scale(1)}
 }
-@keyframes intro-open{0%,60%{opacity:0}73%,100%{opacity:1}}
-@keyframes intro-zoom{
-  0%{transform:scale(.075);animation-timing-function:cubic-bezier(.55,0,.85,.24)}
-  60%{transform:scale(.94);animation-timing-function:cubic-bezier(.3,.15,.23,1)}
-  100%{transform:scale(6)}
-}
-@keyframes intro-out{0%,73%{opacity:1}96%,100%{opacity:0;visibility:hidden}}
-
+@keyframes intro-open{0%,69%{opacity:0}77%,100%{opacity:1}}
+@keyframes intro-out{0%,81%{opacity:1}100%{opacity:0;visibility:hidden}}
 footer{background:#110b1c;padding:0;color:white}
 .club-partners{padding:26px 4% 32px;text-align:center;background:#faf7f0;color:var(--purple)}
 .club-partners strong{font:500 12px var(--medium);letter-spacing:.12em}
@@ -1925,3 +1917,10 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .kit-frame:has(img[src^="kits/studio-"]){aspect-ratio:1}
 .kit-frame img[src^="kits/studio-"]{object-position:var(--panel) center}
 .kit-art:has(img[src^="kits/studio-"]){background:#e2d9d5}
+
+#club-intro > svg{isolation:isolate}
+#club-intro[data-palette="lavender"]{--flow-light:#ba9aff;--flow-mid:#4f2b84;--flow-dark:#260e45}
+#club-intro[data-palette="gold"]{--flow-light:#e2b444;--flow-mid:#956120;--flow-dark:#321d0e}
+#club-intro[data-palette="cream"]{--flow-light:#e4cba2;--flow-mid:#85607f;--flow-dark:#4f2b84}
+#club-intro[data-palette="charcoal"]{--flow-light:#777;--flow-mid:#393939;--flow-dark:#101010}
+#club-intro[data-palette="goalkeeper"]{--flow-light:#96d2ed;--flow-mid:#4161a5;--flow-dark:#10142b}
