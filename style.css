@@ -1824,3 +1824,21 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   .store-banner{background-size:cover;padding:30px 0}
   .store-banner h1{font-size:9vw}
 }
+
+/* The gold mark fades first, leaving a transparent window through the purple. */
+#club-intro{display:none}
+@media (prefers-reduced-motion:no-preference){
+  #club-intro:not([hidden]){
+    display:block;position:fixed;inset:0;overflow:hidden;z-index:10000;
+    animation:intro-out 1.65s both;
+  }
+  #club-intro > svg{display:block;animation:intro-zoom 1.65s both}
+  #club-intro > svg > use{animation:intro-gold 1.65s both}
+}
+@keyframes intro-gold{0%,24%{opacity:1}48%,100%{opacity:0}}
+@keyframes intro-zoom{
+  0%{transform:scale(.88);animation-timing-function:ease-out}
+  27%{transform:scale(1);animation-timing-function:cubic-bezier(.7,0,.9,.4)}
+  100%{transform:scale(12)}
+}
+@keyframes intro-out{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}

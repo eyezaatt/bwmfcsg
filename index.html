@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Benchwarmers FC Singapore</title>
     <link rel="icon" href="crest.svg?v=2023" />
-    <link rel="stylesheet" href="style.css?v=bwm2" />
+    <link rel="stylesheet" href="style.css?v=intro1" />
     <script defer src="papaparse.min.js"></script>
     <script defer src="config.js?v=tv1"></script>
     <script defer src="database.js?v=hub1"></script>
@@ -19,6 +19,47 @@
     <script defer src="app.js?v=bwm2"></script>
   </head>
   <body>
+    <div id="club-intro" hidden aria-hidden="true">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <svg id="intro-mark" viewBox="-339 -580 4000 2000" width="100%" height="100%">
+            <g transform="translate(0 840) scale(1 -1)"><path transform="translate(0)" d="M794 430V448C849 480 899 518 899 615C899 724 834 840 576 840H33V0H557C826 0 920 103 920 237C920 332 872 388 794 430ZM542 609C598 609 610 578 610 556C610 536 598 504 542 504H335V609ZM546 231H335V344H546C602 344 614 309 614 288C614 270 602 231 546 231Z"/><path transform="translate(942)" d="M174 0H582L640 362H666L724 0H1133L1288 840H980L905 324H879L772 840H534L428 324H402L326 840H19Z"/><path transform="translate(2248)" d="M33 0H321V328H344L426 0H648L730 328H753V0H1041V840H661L548 398H526L413 840H33Z"/></g>
+          </svg>
+          <mask id="intro-cut">
+            <rect width="100%" height="100%" fill="white"/>
+            <use href="#intro-mark" fill="black"/>
+          </mask>
+          <radialGradient id="intro-purple" r="75%">
+            <stop stop-color="#5c29a0"/>
+            <stop offset="1" stop-color="#260e45"/>
+          </radialGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#intro-purple)" mask="url(#intro-cut)"/>
+        <use href="#intro-mark" fill="#e2b444"/>
+      </svg>
+    </div>
+    <script>
+      (() => {
+        const intro = document.getElementById("club-intro");
+        const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        if (motion.matches || (location.hash && location.hash !== "#home")) return intro.remove();
+        try {
+          if (sessionStorage.getItem("bwm-intro")) return intro.remove();
+          sessionStorage.setItem("bwm-intro", "1");
+        } catch { /* Storage may be disabled. */ }
+        const events = new AbortController();
+        function finish() {
+          events.abort();
+          intro.remove();
+        }
+        for (const event of ["pointerdown", "keydown", "hashchange", "pagehide"])
+          window.addEventListener(event, finish, {signal:events.signal});
+        motion.addEventListener("change", finish, {signal:events.signal});
+        intro.onanimationend = e => { if (e.target === intro) finish(); };
+        setTimeout(finish, 2200);
+        intro.hidden = false;
+      })();
+    </script>
     <div class="mast">
       <a class="mast-brand" href="#about"><img src="crest.svg" alt=""><img src="titles/home.svg?v=kit2627" alt="Benchwarmers FC Singapore"></a>
       <div class="ticker">
