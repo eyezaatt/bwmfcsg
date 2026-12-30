@@ -288,7 +288,7 @@ function render(animateRanks = false) {
   }
   const centre = ["fixtures", "results", "upcoming"].includes(key);
   document.body.classList.toggle("match-page", centre);
-  const banner = key === "live" ? "" : centre
+  const banner = key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
       ? leadStory(results)
@@ -314,6 +314,12 @@ page.onclick = (e) => {
     .focus({ preventScroll: true });
 };
 page.onchange = (e) => {
+  if(e.target.id==="squad-query")return;
+  if(e.target.id==="squad-sort"){
+    squadOrder=e.target.value;
+    page.querySelector(".team-grid").innerHTML=playerCards();
+    return;
+  }
   const label = e.target.getAttribute("aria-label");
   if (label === "match season") matchSeason = e.target.value;
   else if (label === "season") season = e.target.value;
@@ -333,6 +339,7 @@ query.oninput = searchSite;
 document.querySelector("#hits").onclick = (e) => {
   const a = e.target.closest("a");
   if (!a) return;
+  if (a.hash === "#squad") squadQuery = "";
   if (a.dataset.format) {
     format = a.dataset.format;
     matchSeason = "";
