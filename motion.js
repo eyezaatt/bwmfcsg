@@ -94,7 +94,7 @@ function animatePage(key, oldRanks) {
     .forEach((el) => reveals.observe(el));
 }
 
-function carousel(lead, results) {
+function carousel(lead) {
   function controls() {
     const button = lead.querySelector("[data-pause]");
     button.textContent = paused ? "▶" : "Ⅱ";
@@ -107,7 +107,7 @@ function carousel(lead, results) {
   function turn(direction, manual) {
     const focused = document.activeElement;
     slide += direction;
-    lead.innerHTML = stories(results);
+    lead.innerHTML = stories();
     controls();
     move(
       lead.querySelector(".lead-photo"),
