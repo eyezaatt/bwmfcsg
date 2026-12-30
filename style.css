@@ -1859,3 +1859,42 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   100%{transform:scale(6)}
 }
 @keyframes intro-out{0%,73%{opacity:1}96%,100%{opacity:0;visibility:hidden}}
+
+footer{background:#110b1c;padding:0;color:white}
+.club-partners{display:none}
+.club-partners:has(>a){
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:32px 60px;padding:38px 6%;background:#faf7f0;
+}
+.club-partners img{width:128px;height:60px;object-fit:contain}
+.club-connect{
+  border-top:4px solid var(--gold);
+  background:linear-gradient(100deg,#34175af5,#4f2b84ec 44%,#160b28ba),url(pitch.webp) center 55%/cover;
+}
+.club-connect .wrap,.footer-brand,#club-top,.footer-links,.footer-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.club-connect .wrap{padding:38px 0}
+.footer-brand{font:italic 700 34px/.92 "TeX Gyre Termes";color:var(--cream)}
+.footer-brand img{width:78px}
+footer .socials{margin:0;gap:14px}
+footer .socials a{
+  width:50px;height:50px;background:#190d31;justify-content:center;
+  border-radius:50%;font-size:0;gap:0;
+}
+footer .socials svg{width:22px;stroke:currentColor}
+footer .socials a:hover,footer .socials a:focus-visible{background:var(--gold);color:#160b28}
+#club-top{border:0;background:none;color:white;cursor:pointer;padding:12px 0;font:500 13px var(--medium);gap:10px}
+#club-top svg{color:var(--gold)}
+.footer-links{justify-content:center;flex-wrap:wrap;gap:20px 32px;padding:34px 0;font:500 13px var(--medium)}
+.footer-meta{border-top:1px solid #ffffff30;padding:22px 0;color:#d6c9e6}
+.footer-links a:hover,.footer-meta a:hover,#club-top:hover{color:var(--gold)}
+@media(max-width:820px){
+  .club-connect .wrap,.footer-meta{flex-direction:column}
+  .club-connect .wrap{padding:28px 0 16px;gap:24px}
+  .footer-brand img{width:64px}
+  .footer-brand{font-size:29px}
+  .footer-links{font-size:11px;gap:18px 22px;padding:26px 0}
+  .footer-meta{gap:8px;font-size:13px}
+}
+footer .footer-brand span,footer .footer-meta span{color:inherit}
