@@ -1723,3 +1723,18 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .profile{min-height:clamp(460px,68svh,700px)}
 .profile .back-team{top:14px}
 }
+
+.poses{position:relative;align-self:start}
+.poses .frame img{top:32%;transition:none;scale:1}
+.poses .pose-alt{position:absolute;left:50%;top:32%;width:242%;max-width:none;transform:translate(-55%,-42%) scale(.95);opacity:0;transition:opacity .48s, transform .48s}
+.poses button{position:absolute;z-index:2;top:4%;left:4%;font:600 12px var(--font);background:#260946db;color:white;min-height:44px;padding:0 10px;border-radius:22px;border:0;cursor:pointer}
+.poses button[aria-pressed=true]{background:var(--gold);color:black}
+.poses.alternate .pose-alt,.poses a:focus-visible .pose-alt{opacity:1;transform:translate(-55%,-42%) scale(1.04)}
+@media(hover:hover) and (pointer:fine){
+ .poses button{display:none}
+ .poses a:hover .pose-alt{opacity:1;transform:translate(-55%,-42%) scale(1.04)}
+}
+@media(prefers-reduced-motion:reduce){.poses .pose-alt{transition:none}}
+.player-art .match-hero{object-position:30% center}
+.match-action{display:block;width:min(100%,520px);border-radius:14px}
+.season-line + h2{margin-top:36px}

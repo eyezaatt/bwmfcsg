@@ -1,6 +1,10 @@
 // Only add approved portraits. Keys must match public display names.
 // Flickr source, face centre (%) and frame width relative to the photo (%).
+const matchPhotos = {
+  Adib: "players/adib",
+};
 const portraits = {
+  Adib: ["players/adib/portrait.jpg", 28, 27, 32.8],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
   Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
@@ -85,11 +89,14 @@ function playerCards() {
  const days=today-Date.parse(r.joined)/86400000;
  const bio=Number.isInteger(days)&&days>=0?`<small>Joined ${date(r.joined)}</small><small>${days.toLocaleString("en-SG")} ${days===1?"day":"days"} at BWM</small>`:"";
  const name=esc(r.player),number=hasNumber(r)?esc(r.number):"";
- return `<a href="#squad/${encodeURIComponent(r.player)}" class="player-tile" data-entry="${name}">
+ const photos=Object.hasOwn(matchPhotos,r.player)&&matchPhotos[r.player];
+ const link=`<a href="#squad/${encodeURIComponent(r.player)}" class="player-tile" data-entry="${name}">
  ${portrait(r.player)||`<div class="squad-kit" aria-hidden="true"><div>${number||'<img src="crest.svg" alt="">'}</div></div>`}
+ ${photos?`<img class="pose-alt" src="${photos}/hover.jpg" alt="" loading="lazy">`:""}
  <img class="tile-crest" src="crest.svg" alt="">
  ${number?`<b class="shirt-id" aria-label="Squad number ${number}">${number}</b>`:""}
  <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></a>`;
+ return photos?`<div class="poses">${link}<button type="button" aria-pressed="false" aria-label="Switch pose for ${name}">Switch pose</button></div>`:link;
  }
  const sections=groups.map((list,i)=>list.length?`<section class="unit"><h2>${roles[i]}s <small>${list.length}</small></h2>
  <div class="team-grid">${list.map(card).join("")}</div></section>`:"").join("");
@@ -110,7 +117,7 @@ document.addEventListener("input",e=>{
 });
 function albumView() {
   return (
-    "<h2>Match galleries</h2><p>Photography by Izzat Razali</p>" +
+    "<h2>Match galleries</h2><p>Flickr photography by Izzat Razali</p>" +
     albums
       .map(
         ([name, day, id]) =>
@@ -190,6 +197,7 @@ function playerProfile(slug) {
   const r = data.squad.find(p => encodeURIComponent(p.player) === slug);
   if (!r) return back + empty(data.squad.length ? "Player unavailable." : "Loading squad…");
   document.title = r.player + " | Benchwarmers FC Singapore";
+  const photos = Object.hasOwn(matchPhotos,r.player) && matchPhotos[r.player];
   const rows = data.players.filter(p => p.player === r.player);
   const days = dayIndex() - Date.parse(r.joined)/86400000;
   const info = Number.isInteger(days) && days >= 0 ?
@@ -206,10 +214,16 @@ function playerProfile(slug) {
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
-    <div class="player-art">${portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="player-art">${photos?`<img class="portrait match-hero" src="${photos}/hero.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${stats}
-    ${Object.hasOwn(portraits,r.player)?'<p>Photography by Izzat Razali</p>':""}</div>`;
+    ${photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
+    ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
+
+document.addEventListener("click", event => {
+  const toggle = event.target.closest(".poses button");
+  if (toggle) toggle.setAttribute("aria-pressed", String(toggle.parentElement.classList.toggle("alternate")));
+});
