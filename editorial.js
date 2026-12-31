@@ -55,6 +55,7 @@ const portraits = {
   Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
   Declan: ["players/declan/portrait.jpg", 56, 21, 24],
   Jasper: ["players/jasper/portrait.jpg", 53, 19, 22],
+  Rusyaidi: ["players/rusyaidi/portrait.jpg", 57, 31, 42],
   "Jayden Ho": ["players/jayden-ho/portrait.jpg", 50, 32, 48],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
@@ -265,7 +266,7 @@ function playerProfile(slug) {
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
-    <div class="player-art">${["Asim","Declan","Jasper"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="player-art">${["Asim","Declan","Jasper","Rusyaidi"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
