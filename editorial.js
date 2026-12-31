@@ -16,6 +16,7 @@ const matchPhotos = {
   Erwin: "players/erwin",
   Fian: "players/fian",
   Ilham: "players/ilham",
+  Imran: "players/imran",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -24,6 +25,7 @@ const portraits = {
   Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["players/ilham/portrait.jpg", 46, 30, 26],
+  Imran: ["players/imran/portrait.jpg", 50, 26, 30],
   Fian: ["players/fian/portrait.jpg", 44, 30, 68],
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
@@ -321,6 +323,28 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Imran: [
+    ["55566382944","Walking in purple near the penalty area"],
+    ["55434298917","Smiling with hands on hips"],
+    ["55435447239","Looking across the pitch in white"],
+    ["55418863802","Holding the ball at the touchline"],
+    ["55305133696","Running alongside teammates"],
+    ["54888395184","Evading a sliding tackle"],
+    ["54817281406","Challenging for possession near the fence"],
+    ["54636707391","Stretching beside teammates"],
+    ["54288253251","Walking near the centre circle"],
+    ["54096597611","In white alongside a player in red"],
+    ["54096934339","Looking over his shoulder"],
+    ["53994413248","Crossing his arms at the stadium"],
+    ["53715685869","Controlling the ball on the line"],
+    ["53715355046","Racing an opponent to the ball"],
+    ["53565074783","In black with yellow shoulder stripes"],
+    ["53565203239","Smiling on the training pitch"],
+    ["53565328295","Posing in a cap with arms crossed"],
+    ["53492689856","Turning towards the camera"],
+    ["53308557891","Wearing number 99 under the lights"],
+    ["53264816669","Posing with a teammate by the goal"],
+  ],
   Ilham: [
     ["55706179440","Taking possession near goal"],
     ["55566624440","Controlling a bouncing ball"],
