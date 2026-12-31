@@ -2027,3 +2027,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-tile[data-entry="Izz"]{--alt-width:310%;--alt-x:-57%;--alt-y:-40%}
 .player-art .match-hero[src*="/izz/"]{position:absolute;inset:0;object-position:72% 25%}
 .player-art .match-hero[src*="/jasper/"]{position:absolute;inset:0;object-position:54% 30%}
+.player-tile[data-entry="Jayden Ho"]{--alt-width:296%;--alt-x:-55%;--alt-y:-23%}
+.player-art .match-hero[src*="/jayden-ho/"]{position:absolute;inset:0;object-position:66% top}

@@ -19,6 +19,7 @@ const matchPhotos = {
   Imran: "players/imran",
   Iryan: "players/iryan",
   Izz: "players/izz",
+  "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -43,6 +44,7 @@ const portraits = {
   Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
   Declan: ["players/declan/portrait.jpg", 56, 21, 24],
   Jasper: ["players/jasper/portrait.jpg", 53, 19, 22],
+  "Jayden Ho": ["players/jayden-ho/portrait.jpg", 50, 32, 48],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
@@ -328,6 +330,11 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  "Jayden Ho": [
+    ["53799784594","Running near the touchline"],
+    ["53799447916","In white and gold beside the referee"],
+    ["53993285077","Watching play on the pitch"],
+  ],
   Imran: [
     ["55566382944","Walking in purple near the penalty area"],
     ["55434298917","Smiling with hands on hips"],
