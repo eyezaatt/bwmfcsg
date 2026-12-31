@@ -42,6 +42,7 @@ const portraits = {
   Cayden: ["players/cayden/portrait.jpg", 53, 31, 31],
   Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
   Declan: ["players/declan/portrait.jpg", 56, 21, 24],
+  Jasper: ["players/jasper/portrait.jpg", 53, 19, 22],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
@@ -248,13 +249,13 @@ function playerProfile(slug) {
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
-    <div class="player-art">${["Asim","Declan"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="player-art">${["Asim","Declan","Jasper"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
     ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&r.player!=="Izz"?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
-    ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
+    ${r.player!=="Jasper"&&Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
 document.addEventListener("click", event => {
