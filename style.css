@@ -2043,3 +2043,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]){grid-template-columns:2.25fr 1fr}
 .player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:first-child{aspect-ratio:3/2}
 .player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:last-child{aspect-ratio:2/3}
+.player-tile[data-entry="Nazrul"]{--alt-width:255%;--alt-x:-59%;--alt-y:-38%}
+.player-art .match-hero[src*="/nazrul/"]{position:absolute;inset:0;object-position:27% top}
+.player-gallery.four{grid-template-columns:repeat(2,1fr)}
+.player-gallery.four a:nth-child(4){grid-area:auto;aspect-ratio:3/2}

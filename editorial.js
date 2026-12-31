@@ -24,6 +24,7 @@ const matchPhotos = {
   Martin: "players/martin",
   Matthew: "players/matthew",
   Natesh: "players/natesh",
+  Nazrul: "players/nazrul",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -56,6 +57,7 @@ const portraits = {
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
   Matthew: ["players/matthew/portrait.jpg", 61, 27, 34],
   Natesh: ["players/natesh/portrait.jpg", 49, 39, 23],
+  Nazrul: ["players/nazrul/portrait.jpg", 36, 33, 50],
 };
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
@@ -338,6 +340,12 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Nazrul: [
+    ["53715559003","Walking across the pitch in blue shorts"],
+    ["54096846473","Pointing towards the camera with a teammate"],
+    ["54604351799","Kicking the ball near the goal"],
+    ["55420005834","Watching play in black and gold"],
+  ],
   Natesh: [
     ["55705888833","Watching play in purple"],
     ["55049100479","Standing on the pitch in red with hands on hips"],
@@ -443,7 +451,7 @@ const playerGalleries = {
 };
 function playerGallery(name) {
   const shots = playerGalleries[name];
-  return `<h2>In action</h2><div class="player-gallery${shots.length > 6?" extended":["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
+  return `<h2>In action</h2><div class="player-gallery${shots.length===4?" four":shots.length > 6?" extended":["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
     `<a href="${/^\d+$/.test(id) ? flickr + id + "/" : matchPhotos[name] + "/" + id + ".jpg"}"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
   ).join("")}</div>`;
 }
