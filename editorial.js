@@ -26,6 +26,7 @@ const matchPhotos = {
   Natesh: "players/natesh",
   Nazrul: "players/nazrul",
   Noah: "players/noah",
+  Radhi: "players/radhi",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -33,7 +34,7 @@ const portraits = {
   Afsal: ["players/afsal/portrait.jpg", 42, 31, 40],
   Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
   Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
-  Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
+  Radhi: ["players/radhi/portrait.jpg", 51, 30, 31],
   Ilham: ["players/ilham/portrait.jpg", 46, 30, 26],
   Imran: ["players/imran/portrait.jpg", 50, 26, 30],
   Iryan: ["players/iryan/portrait.jpg", 49, 26, 37],
@@ -342,6 +343,18 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Radhi: [
+    ["55510043957","Striking the ball in purple"],
+    ["53799769849","Celebrating with arms outstretched"],
+    ["54062811881","Waving near the touchline"],
+    ["54160038297","Wearing blue beside the pitch"],
+    ["54817617145","Moving forward in black and gold"],
+    ["54817616400","Standing beside a teammate in purple"],
+    ["54888381754","Close-up in a red shirt"],
+    ["54888432170","Jogging in red"],
+    ["55023308276","Carrying the ball past the basketball court"],
+    ["53491791207","Holding the ball at the touchline"],
+  ],
   Noah: [
     ["53341277291","Wearing number 9 in black"],
     ["53715369691","Jogging in pink boots"],

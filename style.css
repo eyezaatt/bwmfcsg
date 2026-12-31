@@ -2049,3 +2049,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-gallery.four a:nth-child(4){grid-area:auto;aspect-ratio:3/2}
 .player-tile[data-entry="Noah"]{--alt-width:470%;--alt-x:-54%;--alt-y:-24%}
 .player-art .match-hero[src*="/noah/"]{position:absolute;inset:0;object-position:78% 24%}
+.player-tile[data-entry="Radhi"]{--alt-width:330%;--alt-x:-51%;--alt-y:-28%}
+.player-art .match-hero[src*="/radhi/"]{position:absolute;inset:0;object-position:35% 24%}
