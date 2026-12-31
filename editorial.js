@@ -1,17 +1,73 @@
 // Only add approved portraits. Keys must match public display names.
 // Flickr source, face centre (%) and frame width relative to the photo (%).
 const matchPhotos = {
+  Aart: "players/aart",
   Adib: "players/adib",
+  Afsal: "players/afsal",
+  Aiman: "players/aiman",
+  Ammar: "players/ammar",
+  Aniq: "players/aniq",
+  Aqil: "players/aqil",
+  Artem: "players/artem",
+  Azhar: "players/azhar",
+  Azimi: "players/azimi",
+  Cayden: "players/cayden",
+  Cleophas: "players/cleophas",
+  Ernest: "players/ernest",
+  Erwin: "players/erwin",
+  Fian: "players/fian",
+  Ilham: "players/ilham",
+  Imran: "players/imran",
+  Iryan: "players/iryan",
+  Izz: "players/izz",
+  Jonathan: "players/jonathan",
+  Justuz: "players/justuz",
+  Martin: "players/martin",
+  Matthew: "players/matthew",
+  Natesh: "players/natesh",
+  Nazrul: "players/nazrul",
+  Noah: "players/noah",
+  Radhi: "players/radhi",
+  Rayhan: "players/rayhan",
+  Yasir: "players/yasir",
+  "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
-  Adib: ["players/adib/portrait.jpg", 28, 27, 32.8],
-  Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
-  Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
-  Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
-  Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
-  Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
-  Aniq: ["https://live.staticflickr.com/65535/55334920853_6a544a73a7_b.jpg", 44.17, 37.50, 29.17],
-  Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
+  Aart: ["players/aart/portrait.jpg", 49, 20, 30],
+  Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
+  Afsal: ["players/afsal/portrait.jpg", 42, 31, 40],
+  Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
+  Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
+  Radhi: ["players/radhi/portrait.jpg", 51, 30, 31],
+  Ilham: ["players/ilham/portrait.jpg", 46, 30, 26],
+  Imran: ["players/imran/portrait.jpg", 50, 26, 30],
+  Iryan: ["players/iryan/portrait.jpg", 49, 26, 37],
+  Izz: ["players/izz/portrait.jpg", 47, 19, 27],
+  Fian: ["players/fian/portrait.jpg", 44, 30, 68],
+  Rayhan: ["players/rayhan/portrait.jpg", 51, 22, 20],
+  Jonathan: ["players/jonathan/portrait.jpg", 52, 36, 95],
+  Justuz: ["players/justuz/portrait.jpg", 44, 30, 45],
+  Martin: ["players/martin/portrait.jpg", 55, 27, 40],
+  Aniq: ["players/aniq/portrait.jpg", 46, 25, 20],
+  Aqil: ["players/aqil/portrait.jpg", 51, 32, 39],
+  Artem: ["players/artem/portrait.jpg", 48, 20, 23],
+  Asim: ["players/asim/portrait.jpg", 54, 25, 29],
+  Azhar: ["players/azhar/portrait.jpg", 38, 36, 49],
+  Azimi: ["players/azimi/portrait.jpg", 62, 38, 30],
+  Cayden: ["players/cayden/portrait.jpg", 53, 31, 31],
+  Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
+  Declan: ["players/declan/portrait.jpg", 56, 21, 24],
+  Jasper: ["players/jasper/portrait.jpg", 53, 19, 22],
+  Rusyaidi: ["players/rusyaidi/portrait.jpg", 57, 31, 42],
+  Umar: ["players/umar/portrait.jpg", 51, 43, 22],
+  Yasir: ["players/yasir/portrait.jpg", 55, 25, 25],
+  "Jayden Ho": ["players/jayden-ho/portrait.jpg", 50, 32, 48],
+  Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
+  Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
+  Matthew: ["players/matthew/portrait.jpg", 61, 27, 34],
+  Natesh: ["players/natesh/portrait.jpg", 49, 39, 23],
+  Nazrul: ["players/nazrul/portrait.jpg", 36, 33, 50],
+  Noah: ["players/noah/portrait.jpg", 51, 28, 69],
 };
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
@@ -92,7 +148,7 @@ function playerCards() {
  const photos=Object.hasOwn(matchPhotos,r.player)&&matchPhotos[r.player];
  const link=`<a href="#squad/${encodeURIComponent(r.player)}" class="player-tile" data-entry="${name}">
  ${portrait(r.player)||`<div class="squad-kit" aria-hidden="true"><div>${number||'<img src="crest.svg" alt="">'}</div></div>`}
- ${photos?`<img class="pose-alt" src="${photos}/hover.jpg" alt="" loading="lazy">`:""}
+ ${photos?`<img class="pose-alt" src="${photos}/alternate.jpg" alt="" loading="lazy">`:""}
  <img class="tile-crest" src="crest.svg" alt="">
  ${number?`<b class="shirt-id" aria-label="Squad number ${number}">${number}</b>`:""}
  <div class="player-bio"><strong style="font-size:${Math.min(10,109/r.player.length)}cqw">${name}${pending.length!==data.squad.length&&provisional.has(r)?"*":""}</strong>${bio}</div></a>`;
@@ -215,13 +271,13 @@ function playerProfile(slug) {
       return `<div class="season-line"><b>${esc(s)}</b><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
-    <div class="player-art">${photos?`<img class="portrait match-hero" src="${photos}/hero.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
+    <div class="player-art">${["Asim","Declan","Jasper","Rusyaidi","Umar"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} tracking the ball">`:""}
-    ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
+    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Aart","Izz","Jonathan","Matthew"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
+    ${r.player!=="Jasper"&&Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
 document.addEventListener("click", event => {
@@ -291,4 +347,151 @@ function updateComparison(input) {
     ${[...metrics,"Matches with contributions"].map((label,i)=>
       `<div class="compare-stat"><b>${stats[0][i]}</b>${label}<b>${stats[1][i]}</b></div>`).join("")}
     <p>A match counts once even if a player scores and assists.</p>`;
+}
+
+const playerGalleries = {
+  Rayhan: [
+    ["54095726122","Challenging for possession in white"],
+    ["54287380022","Wearing red on the pitch"],
+  ],
+  Radhi: [
+    ["55510043957","Striking the ball in purple"],
+    ["53799769849","Celebrating with arms outstretched"],
+    ["54062811881","Waving near the touchline"],
+    ["54160038297","Wearing blue beside the pitch"],
+    ["54817617145","Moving forward in black and gold"],
+    ["54817616400","Standing beside a teammate in purple"],
+    ["54888381754","Close-up in a red shirt"],
+    ["54888432170","Jogging in red"],
+    ["55023308276","Carrying the ball past the basketball court"],
+    ["53491791207","Holding the ball at the touchline"],
+  ],
+  Noah: [
+    ["53341277291","Wearing number 9 in black"],
+    ["53715369691","Jogging in pink boots"],
+    ["53715366836","Gesturing across the pitch"],
+    ["53715575003","Watching play near the halfway line"],
+    ["54062811866","Pointing to his shirt by the touchline"],
+    ["54096588706","In white near the fence"],
+    ["54161183318","Looking back beside a player in white"],
+    ["54495658385","Walking down the pitch in black"],
+    ["55023557794","Preparing to strike the ball"],
+    ["55049179935","Running onto the ball in red and white stripes"],
+    ["55048839451","Dribbling away from goal"],
+    ["55049023693","Controlling the ball alongside an opponent in blue"],
+  ],
+  Nazrul: [
+    ["53715559003","Walking across the pitch in blue shorts"],
+    ["54096846473","Pointing towards the camera with a teammate"],
+    ["54604351799","Kicking the ball near the goal"],
+    ["55420005834","Watching play in black and gold"],
+  ],
+  Natesh: [
+    ["55705888833","Watching play in purple"],
+    ["55049100479","Standing on the pitch in red with hands on hips"],
+  ],
+  "Jayden Ho": [
+    ["53799784594","Running near the touchline"],
+    ["53799447916","In white and gold beside the referee"],
+    ["53993285077","Watching play on the pitch"],
+  ],
+  Imran: [
+    ["55566382944","Walking in purple near the penalty area"],
+    ["55434298917","Smiling with hands on hips"],
+    ["55435447239","Looking across the pitch in white"],
+    ["55418863802","Holding the ball at the touchline"],
+    ["55305133696","Running alongside teammates"],
+    ["54888395184","Evading a sliding tackle"],
+    ["54817281406","Challenging for possession near the fence"],
+    ["54636707391","Stretching beside teammates"],
+    ["54288253251","Walking near the centre circle"],
+    ["54096597611","In white alongside a player in red"],
+    ["54096934339","Looking over his shoulder"],
+    ["53994413248","Crossing his arms at the stadium"],
+    ["53715685869","Controlling the ball on the line"],
+    ["53715355046","Racing an opponent to the ball"],
+    ["53565074783","In black with yellow shoulder stripes"],
+    ["53565203239","Smiling on the training pitch"],
+    ["53565328295","Posing in a cap with arms crossed"],
+    ["53492689856","Turning towards the camera"],
+    ["53308557891","Wearing number 99 under the lights"],
+    ["53264816669","Posing with a teammate by the goal"],
+  ],
+  Ilham: [
+    ["55706179440","Taking possession near goal"],
+    ["55566624440","Controlling a bouncing ball"],
+    ["54849117008","Waiting in front of goal"],
+    ["54848861001","Challenging for a high ball"],
+    ["54739336170","Alongside teammates in white"],
+    ["54738136137","Smiling in white and gold"],
+    ["54097049195","Posing with a teammate"],
+    ["53994490029","Standing in front of goal"],
+    ["53993299382","Moving forward with the ball"],
+    ["53715793360","Running after a pass"],
+    ["53715800440","Gesturing in black"],
+    ["53564036112","Beside the goal net"],
+    ["53565328435","Waving in a white jacket"],
+    ["53492838093","Walking in red"],
+    ["53429869482","Shielding the ball"],
+    ["53341495033","Standing on the pitch in black"],
+    ["53492680551","Smiling in pink with a backpack"],
+  ],
+  Fian: [
+    ["55566224866","In purple holding the ball"],
+    ["55304235557","Walking across the pitch in white and navy"],
+  ],
+  Erwin: [
+    ["53492835433","Holding the ball by the fence"],
+    ["53994602180","In yellow and white at the stadium"],
+    ["54097049195","Posing with a teammate"],
+  ],
+  Azimi: [
+    ["54604170641","Walking across the pitch"],
+    ["55334901373","Wearing a white shirt with a teammate"],
+    ["55511213419","In purple alongside Artem"],
+    ["az1","Dribbling in purple"],
+    ["az2","On the pitch in black"],
+  ],
+  Azhar: [
+    ["54637012180","In a white and red jersey"],
+    ["54095723107","Watching the ball overhead"],
+    ["54097049720","Laughing with a teammate"],
+    ["54097048360","Contesting the ball"],
+    ["54495566203","With teammates by the goal"],
+  ],
+  Artem: [
+    ["55511213419","Walking with a teammate"],
+    ["55511165258","Facing a teammate in purple"],
+    ["55511165168","Watching play in purple"],
+    ["55334751811","Close-up in white"],
+    ["55334903938","Running towards the ball"],
+  ],
+  Aqil: [
+    ["53714457642","Standing on the pitch in black"],
+    ["54063128359","Watching play in midfield"],
+    ["54738125967","In white during a match"],
+    ["54887269612","On the pitch in red"],
+    ["54738969981","Running in a white shirt"],
+    ["53565327865","Wearing number 11 in black and gold"],
+  ],
+  Aiman: [
+    ["55565196342","Smiling in the purple kit"],
+    ["55434279722","On the pitch in white"],
+    ["55418862687","In red alongside a teammate"],
+    ["55023555764","Following through on a kick"],
+    ["54637012825","In blue and black stripes"],
+  ],
+  Aniq: [
+    ["54603293572","Standing by the touchline"],
+    ["55049180490","Challenging for the ball in purple"],
+    ["55419950803","Dribbling in black"],
+    ["54604461095","Controlling the ball by the fence"],
+    ["55419991244","Beside the training cones"],
+  ],
+};
+function playerGallery(name) {
+  const shots = playerGalleries[name];
+  return `<h2>In action</h2><div class="player-gallery${shots.length===4?" four":shots.length > 6?" extended":["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
+    `<a href="${/^\d+$/.test(id) ? flickr + id + "/" : matchPhotos[name] + "/" + id + ".jpg"}"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
+  ).join("")}</div>`;
 }

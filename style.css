@@ -1714,13 +1714,13 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 
 .poses{position:relative;align-self:start}
 .poses .frame img{top:32%;transition:none;scale:1}
-.poses .pose-alt{position:absolute;left:50%;top:32%;width:242%;max-width:none;transform:translate(-55%,-42%) scale(.95);opacity:0;transition:opacity .48s, transform .48s}
+.poses .pose-alt{position:absolute;left:50%;top:32%;width:var(--alt-width,305%);max-width:none;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(.95);opacity:0;transition:opacity .48s, transform .48s}
 .poses button{position:absolute;z-index:2;top:4%;left:4%;font:600 12px var(--font);background:#260946db;color:white;min-height:44px;padding:0 10px;border-radius:22px;border:0;cursor:pointer}
 .poses button[aria-pressed=true]{background:var(--gold);color:black}
-.poses.alternate .pose-alt,.poses a:focus-visible .pose-alt{opacity:1;transform:translate(-55%,-42%) scale(1.04)}
+.poses.alternate .pose-alt,.poses a:focus-visible .pose-alt{opacity:1;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(1.04)}
 @media(hover:hover) and (pointer:fine){
  .poses button{display:none}
- .poses a:hover .pose-alt{opacity:1;transform:translate(-55%,-42%) scale(1.04)}
+ .poses a:hover .pose-alt{opacity:1;transform:translate(var(--alt-x,-28%),var(--alt-y,-27%)) scale(1.04)}
 }
 @media(prefers-reduced-motion:reduce){.poses .pose-alt{transition:none}}
 .player-art .match-hero{object-position:30% center}
@@ -1956,3 +1956,108 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
  .contribution-game span{grid-column:1/-1;text-align:left;color:var(--purple)}
 }
 .compare-box summary,.compare-stat b,.compare-pair a,.contribution-game b{font-family:var(--medium);font-weight:500}
+.player-tile[data-entry="Afsal"]{--alt-width:360%;--alt-x:-54%;--alt-y:-29%}
+.player-art .match-hero[src*="/afsal/"]{object-position:54% center}
+.player-tile[data-entry="Aiman"]{--alt-width:310%;--alt-x:-48%;--alt-y:-23%}
+.player-art .match-hero[src*="/aiman/"]{object-position:43% center}
+.player-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.player-gallery a{aspect-ratio:3/2;position:relative}
+.player-gallery img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.player-gallery a:nth-child(4){grid-area:1/3/3/4;aspect-ratio:auto}
+@media(max-width:680px){
+ .player-gallery{grid-template-columns:repeat(2,1fr);gap:6px}
+ .player-gallery a:nth-child(4){grid-area:2/2/4/3}
+}
+.player-tile[data-entry="Ammar"]{--alt-width:225%;--alt-x:-63%;--alt-y:-36%}
+.player-art .match-hero[src*="/ammar/"]{object-position:68% center}
+.player-tile[data-entry="Aniq"]{--alt-width:365%;--alt-x:-55%;--alt-y:-35%}
+.player-art .match-hero[src*="/aniq/"]{object-position:35% center}
+.player-gallery.landscape{grid-template-columns:repeat(6,1fr)}
+.player-gallery.landscape a:nth-child(n){grid-area:auto;grid-column:span 2;aspect-ratio:3/2}
+.player-gallery.landscape a:nth-child(-n+2){grid-column:span 3}
+@media(max-width:680px){
+ .player-gallery.landscape a:nth-child(n){grid-column:span 3}
+ .player-gallery.landscape a:first-child{grid-column:span 6}
+}
+.player-tile[data-entry="Aqil"]{--alt-width:345%;--alt-x:-66%;--alt-y:-26%}
+.player-art .match-hero[src*="/aqil/"]{object-position:50% center}
+.player-gallery.six{grid-template-columns:repeat(4,1fr)}
+.player-gallery.six a:nth-child(4){grid-area:auto;aspect-ratio:3/2}
+.player-gallery.six a:first-child{grid-row:span 2;aspect-ratio:auto}
+.player-gallery.six a:last-child{grid-column:span 2;aspect-ratio:auto}
+.player-gallery.six a:last-child img{object-position:center 20%}
+@media(max-width:680px){
+ .player-gallery.six{grid-template-columns:repeat(2,1fr)}
+ .player-gallery.six a:last-child{aspect-ratio:2/1}
+}
+.player-tile[data-entry="Artem"]{--alt-width:170%;--alt-x:-46%;--alt-y:-24%}
+.player-art .match-hero[src*="/artem/"]{object-position:50% 25%}
+@media(min-width:960px){.player-art .match-hero[src*="/artem/"]{object-position:50% 39%}}
+.player-art .match-hero[src*="/asim/"]{object-position:54% 23%}
+.player-tile[data-entry="Azhar"]{--alt-width:390%;--alt-x:-53%;--alt-y:-30%}
+.player-art .match-hero[src*="/azhar/"]{object-position:64% center}
+.player-tile[data-entry="Azimi"]{--alt-width:440%;--alt-x:-51%;--alt-y:-41%}
+.player-art .match-hero[src*="/azimi/"]{object-position:50% 31%}
+.player-tile[data-entry="Cayden"]{--alt-width:395%;--alt-x:-63%;--alt-y:-22%}
+.player-art .match-hero[src*="/cayden/"]{object-position:48% center}
+.player-tile[data-entry="Cleophas"]{--alt-width:430%;--alt-x:-41%;--alt-y:-21%}
+.player-art .match-hero[src*="/cleophas/"]{object-position:23% center}
+.player-art .match-hero[src*="/declan/"]{object-position:65% 21%;transform:scale(1.65);transform-origin:52% 18%;mask-image:linear-gradient(to right,transparent 41%,black 50%)}
+@media(max-width:960px){.player-art .match-hero[src*="/declan/"]{object-position:58% 20%;transform:scale(1.32);mask-image:linear-gradient(to right,transparent 24%,black 39%)}}
+.player-tile[data-entry="Ernest"]{--alt-width:265%;--alt-x:-44%;--alt-y:-37%}
+.player-art .match-hero[src*="/ernest/"]{object-position:33% center}
+.player-tile[data-entry="Erwin"]{--alt-width:155%;--alt-x:-50%;--alt-y:-20%}
+.player-art .match-hero[src*="/erwin/"]{object-position:66% top}
+@media(max-width:640px){.player-gallery:has(>a:last-child:nth-child(3)) a:first-child{grid-column:span 2}}
+.player-tile[data-entry="Fian"]{--alt-width:340%;--alt-x:-44%;--alt-y:-39%}
+.player-art .match-hero[src*="/fian/"]{object-position:center 36%}
+.player-gallery:has(>a:last-child:nth-child(2)){grid-template-columns:1fr 2.25fr}
+.player-gallery:has(>a:last-child:nth-child(2)) a:first-child{aspect-ratio:2/3}
+@media(min-width:960px){.player-art .match-hero[src*="/fian/"]{position:absolute;inset:0;object-position:center 29%}}
+.player-tile[data-entry="Ilham"]{--alt-width:253%;--alt-x:-60%;--alt-y:-25%}
+.player-art .match-hero[src*="/ilham/"]{position:absolute;inset:0;object-position:70% 26%}
+.player-gallery.extended{display:block;columns:3;column-gap:12px}
+.player-gallery.extended a:nth-child(n){display:block;aspect-ratio:auto;break-inside:avoid;margin-bottom:12px}
+.player-gallery.extended img{display:block;position:static;height:auto}
+@media(max-width:640px){.player-gallery.extended{columns:2;column-gap:6px}.player-gallery.extended a:nth-child(n){margin-bottom:6px}}
+.player-tile[data-entry="Imran"]{--alt-width:333%;--alt-x:-50%;--alt-y:-25%}
+.player-art .match-hero[src*="/imran/"]{position:absolute;inset:0;object-position:50% 26%}
+.player-tile[data-entry="Iryan"]{--alt-width:360%;--alt-x:-41%;--alt-y:-30%}
+.player-art .match-hero[src*="/iryan/"]{position:absolute;inset:0;object-position:39% 23%}
+.player-tile[data-entry="Izz"]{--alt-width:310%;--alt-x:-57%;--alt-y:-40%}
+.player-art .match-hero[src*="/izz/"]{position:absolute;inset:0;object-position:72% 25%}
+.player-art .match-hero[src*="/jasper/"]{position:absolute;inset:0;object-position:54% 30%}
+.player-tile[data-entry="Jayden Ho"]{--alt-width:296%;--alt-x:-55%;--alt-y:-23%}
+.player-art .match-hero[src*="/jayden-ho/"]{position:absolute;inset:0;object-position:66% top}
+.player-tile[data-entry="Jonathan"]{--alt-width:255%;--alt-x:-66%;--alt-y:-35%}
+.player-art .match-hero[src*="/jonathan/"]{position:absolute;inset:0;object-position:8% top}
+.player-tile[data-entry="Justuz"]{--alt-width:396%;--alt-x:-57%;--alt-y:-28%}
+.player-art .match-hero[src*="/justuz/"]{position:absolute;inset:0;object-position:44% center}
+.player-tile[data-entry="Martin"]{--alt-width:375%;--alt-x:-58%;--alt-y:-23%}
+.player-art .match-hero[src*="/martin/"]{position:absolute;inset:0;object-position:74% 20%}
+.player-tile[data-entry="Matthew"]{--alt-width:510%;--alt-x:-48%;--alt-y:-32%}
+.frame img[src*="/matthew/portrait.jpg"]{filter:brightness(1.4) contrast(.84)}
+.player-art .match-hero[src*="/matthew/"]{position:absolute;inset:0;object-position:68% 36%}
+.player-tile[data-entry="Natesh"]{--alt-width:250%;--alt-x:-47%;--alt-y:-27%}
+.player-art .match-hero[src*="/natesh/"]{position:absolute;inset:0;object-position:42% center}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]){grid-template-columns:2.25fr 1fr}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:first-child{aspect-ratio:3/2}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:last-child{aspect-ratio:2/3}
+.player-tile[data-entry="Nazrul"]{--alt-width:255%;--alt-x:-59%;--alt-y:-38%}
+.player-art .match-hero[src*="/nazrul/"]{position:absolute;inset:0;object-position:27% top}
+.player-gallery.four{grid-template-columns:repeat(2,1fr)}
+.player-gallery.four a:nth-child(4){grid-area:auto;aspect-ratio:3/2}
+.player-tile[data-entry="Noah"]{--alt-width:470%;--alt-x:-54%;--alt-y:-24%}
+.player-art .match-hero[src*="/noah/"]{position:absolute;inset:0;object-position:78% 24%}
+.player-tile[data-entry="Radhi"]{--alt-width:330%;--alt-x:-51%;--alt-y:-28%}
+.player-art .match-hero[src*="/radhi/"]{position:absolute;inset:0;object-position:35% 24%}
+.player-tile[data-entry="Rayhan"]{--alt-width:375%;--alt-x:-59%;--alt-y:-50%}
+.player-art .match-hero[src*="/rayhan/"]{position:absolute;inset:0;object-position:37% 16%}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/rayhan/"]){grid-template-columns:1fr 1fr}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/rayhan/"]) a:first-child{aspect-ratio:3/2}
+.player-art .match-hero[src*="/rusyaidi/"]{position:absolute;inset:0;object-position:61% 15%}
+.player-art .match-hero[src*="/umar/"]{position:absolute;inset:0;object-position:53% 60%}
+.player-tile[data-entry="Yasir"]{--alt-width:290%;--alt-x:-57%;--alt-y:-30%}
+.player-art .match-hero[src*="/yasir/"]{position:absolute;inset:0;object-position:62% 20%}
+.player-tile[data-entry="Aart"]{--alt-width:610%;--alt-x:-42%;--alt-y:-48%}
+.player-art .match-hero[src*="/aart/"]{position:absolute;inset:0;object-position:46% center}
