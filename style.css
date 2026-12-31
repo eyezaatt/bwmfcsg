@@ -2029,3 +2029,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/jasper/"]{position:absolute;inset:0;object-position:54% 30%}
 .player-tile[data-entry="Jayden Ho"]{--alt-width:296%;--alt-x:-55%;--alt-y:-23%}
 .player-art .match-hero[src*="/jayden-ho/"]{position:absolute;inset:0;object-position:66% top}
+.player-tile[data-entry="Jonathan"]{--alt-width:255%;--alt-x:-66%;--alt-y:-35%}
+.player-art .match-hero[src*="/jonathan/"]{position:absolute;inset:0;object-position:8% top}
+.player-tile[data-entry="Justuz"]{--alt-width:396%;--alt-x:-57%;--alt-y:-28%}
+.player-art .match-hero[src*="/justuz/"]{position:absolute;inset:0;object-position:44% center}
