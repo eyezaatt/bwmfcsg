@@ -18,6 +18,7 @@ const matchPhotos = {
   Ilham: "players/ilham",
   Imran: "players/imran",
   Iryan: "players/iryan",
+  Izz: "players/izz",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -28,6 +29,7 @@ const portraits = {
   Ilham: ["players/ilham/portrait.jpg", 46, 30, 26],
   Imran: ["players/imran/portrait.jpg", 50, 26, 30],
   Iryan: ["players/iryan/portrait.jpg", 49, 26, 37],
+  Izz: ["players/izz/portrait.jpg", 47, 19, 27],
   Fian: ["players/fian/portrait.jpg", 44, 30, 68],
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
@@ -251,7 +253,7 @@ function playerProfile(slug) {
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
+    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&r.player!=="Izz"?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
     ${Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
