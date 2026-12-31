@@ -2088,3 +2088,43 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   .news-feature { grid-template-columns:1fr }
   .news-feature img { height:220px }
 }
+
+.top-five {
+  --leader: #ffe093;
+  background: linear-gradient(155deg,#492181,#190e31 48%);
+  color:white;
+  padding:clamp(14px,4vw,38px);
+  border-radius:20px;
+  margin:32px auto;
+  max-width:900px;
+}
+.top-five h2, .top-five li b, .top-five li strong {
+  font:oblique 800 22px "Integral News",sans-serif;
+  color:inherit;
+}
+.top-five h2 {font-size:clamp(23px,6vw,34px);margin:0;padding:0}
+.top-five h2:before {display:none}
+.top-five .filters {gap:12px;flex-wrap:wrap}
+.top-five select {background:transparent;color:var(--leader);padding:0;border:none;font:bold 13px Arial;min-height:40px}
+.top-five option {color:#281048;background:white}
+.top-five .tabs {background:#ffffff14;border-radius:10px;padding:4px;gap:0;margin:14px 0}
+.top-five button {flex:auto;color:white;background:none;border:none;font:bold clamp(12px,3vw,15px) Arial;padding:12px 4px;border-radius:7px}
+.top-five button:hover {background:#ffffff18}
+.top-five button[aria-pressed=true] {background:var(--leader);color:#281048}
+.top-five ol {background:none;border:none;box-shadow:none;margin:0;border-radius:0}
+.top-five li {display:flex;flex-wrap:nowrap;background:none;padding:13px 0;gap:clamp(8px,3vw,18px);border-color:#ffffff1c}
+.top-five li b {color:var(--leader);font-size:15px;min-width:25px}
+.top-five .portrait {border-radius:9px;width:48px;height:48px}
+.top-five .initial {display:grid;place-items:center;background:#e9defb;color:#542c85}
+.top-five li .comparison-name {color:white;flex:1;font:500 15px var(--medium);overflow-wrap:anywhere}
+.top-five li strong {min-width:2em;text-align:right}
+.score-track {display:block;margin-top:9px;border-radius:5px;background:#ffffff21}
+.score-track span {display:block;height:5px;border-radius:5px;background:#ac83fd;transform-origin:left}
+.top-five li:first-child .score-track span {background:var(--leader)}
+.top-five > a {display:flex;justify-content:space-between;align-items:center;color:var(--leader);font:500 14px var(--medium);padding-top:18px;text-decoration:none}
+.top-five > a:hover {text-decoration:underline}
+.top-five > a span {color:inherit;font:24px Arial}
+@media(prefers-reduced-motion:no-preference){
+  .score-track span {animation:score-fill .6s ease-out}
+}
+@keyframes score-fill {from {transform:scaleX(0)}}
