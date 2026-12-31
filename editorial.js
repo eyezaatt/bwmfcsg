@@ -25,6 +25,7 @@ const matchPhotos = {
   Matthew: "players/matthew",
   Natesh: "players/natesh",
   Nazrul: "players/nazrul",
+  Noah: "players/noah",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -58,6 +59,7 @@ const portraits = {
   Matthew: ["players/matthew/portrait.jpg", 61, 27, 34],
   Natesh: ["players/natesh/portrait.jpg", 49, 39, 23],
   Nazrul: ["players/nazrul/portrait.jpg", 36, 33, 50],
+  Noah: ["players/noah/portrait.jpg", 51, 28, 69],
 };
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
@@ -340,6 +342,20 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Noah: [
+    ["53341277291","Wearing number 9 in black"],
+    ["53715369691","Jogging in pink boots"],
+    ["53715366836","Gesturing across the pitch"],
+    ["53715575003","Watching play near the halfway line"],
+    ["54062811866","Pointing to his shirt by the touchline"],
+    ["54096588706","In white near the fence"],
+    ["54161183318","Looking back beside a player in white"],
+    ["54495658385","Walking down the pitch in black"],
+    ["55023557794","Preparing to strike the ball"],
+    ["55049179935","Running onto the ball in red and white stripes"],
+    ["55048839451","Dribbling away from goal"],
+    ["55049023693","Controlling the ball alongside an opponent in blue"],
+  ],
   Nazrul: [
     ["53715559003","Walking across the pitch in blue shorts"],
     ["54096846473","Pointing towards the camera with a teammate"],
