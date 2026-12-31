@@ -2059,3 +2059,5 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/umar/"]{position:absolute;inset:0;object-position:53% 60%}
 .player-tile[data-entry="Yasir"]{--alt-width:290%;--alt-x:-57%;--alt-y:-30%}
 .player-art .match-hero[src*="/yasir/"]{position:absolute;inset:0;object-position:62% 20%}
+.player-tile[data-entry="Aart"]{--alt-width:610%;--alt-x:-42%;--alt-y:-48%}
+.player-art .match-hero[src*="/aart/"]{position:absolute;inset:0;object-position:46% center}

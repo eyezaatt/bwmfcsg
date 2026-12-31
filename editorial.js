@@ -1,6 +1,7 @@
 // Only add approved portraits. Keys must match public display names.
 // Flickr source, face centre (%) and frame width relative to the photo (%).
 const matchPhotos = {
+  Aart: "players/aart",
   Adib: "players/adib",
   Afsal: "players/afsal",
   Aiman: "players/aiman",
@@ -32,6 +33,7 @@ const matchPhotos = {
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
+  Aart: ["players/aart/portrait.jpg", 49, 20, 30],
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
   Afsal: ["players/afsal/portrait.jpg", 42, 31, 40],
   Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
@@ -274,7 +276,7 @@ function playerProfile(slug) {
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Izz","Jonathan","Matthew"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
+    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Aart","Izz","Jonathan","Matthew"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
     ${r.player!=="Jasper"&&Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
