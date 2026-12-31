@@ -2051,3 +2051,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/noah/"]{position:absolute;inset:0;object-position:78% 24%}
 .player-tile[data-entry="Radhi"]{--alt-width:330%;--alt-x:-51%;--alt-y:-28%}
 .player-art .match-hero[src*="/radhi/"]{position:absolute;inset:0;object-position:35% 24%}
+.player-tile[data-entry="Rayhan"]{--alt-width:375%;--alt-x:-59%;--alt-y:-50%}
+.player-art .match-hero[src*="/rayhan/"]{position:absolute;inset:0;object-position:37% 16%}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/rayhan/"]){grid-template-columns:1fr 1fr}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/rayhan/"]) a:first-child{aspect-ratio:3/2}

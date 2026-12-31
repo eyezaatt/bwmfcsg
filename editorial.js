@@ -27,6 +27,7 @@ const matchPhotos = {
   Nazrul: "players/nazrul",
   Noah: "players/noah",
   Radhi: "players/radhi",
+  Rayhan: "players/rayhan",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -40,7 +41,7 @@ const portraits = {
   Iryan: ["players/iryan/portrait.jpg", 49, 26, 37],
   Izz: ["players/izz/portrait.jpg", 47, 19, 27],
   Fian: ["players/fian/portrait.jpg", 44, 30, 68],
-  Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
+  Rayhan: ["players/rayhan/portrait.jpg", 51, 22, 20],
   Jonathan: ["players/jonathan/portrait.jpg", 52, 36, 95],
   Justuz: ["players/justuz/portrait.jpg", 44, 30, 45],
   Martin: ["players/martin/portrait.jpg", 55, 27, 40],
@@ -343,6 +344,10 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Rayhan: [
+    ["54095726122","Challenging for possession in white"],
+    ["54287380022","Wearing red on the pitch"],
+  ],
   Radhi: [
     ["55510043957","Striking the ball in purple"],
     ["53799769849","Celebrating with arms outstretched"],
