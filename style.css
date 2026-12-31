@@ -2014,3 +2014,9 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-gallery:has(>a:last-child:nth-child(2)){grid-template-columns:1fr 2.25fr}
 .player-gallery:has(>a:last-child:nth-child(2)) a:first-child{aspect-ratio:2/3}
 @media(min-width:960px){.player-art .match-hero[src*="/fian/"]{position:absolute;inset:0;object-position:center 29%}}
+.player-tile[data-entry="Ilham"]{--alt-width:253%;--alt-x:-60%;--alt-y:-25%}
+.player-art .match-hero[src*="/ilham/"]{position:absolute;inset:0;object-position:70% 26%}
+.player-gallery.extended{display:block;columns:3;column-gap:12px}
+.player-gallery.extended a:nth-child(n){display:block;aspect-ratio:auto;break-inside:avoid;margin-bottom:12px}
+.player-gallery.extended img{display:block;position:static;height:auto}
+@media(max-width:640px){.player-gallery.extended{columns:2;column-gap:6px}.player-gallery.extended a:nth-child(n){margin-bottom:6px}}

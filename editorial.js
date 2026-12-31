@@ -15,6 +15,7 @@ const matchPhotos = {
   Ernest: "players/ernest",
   Erwin: "players/erwin",
   Fian: "players/fian",
+  Ilham: "players/ilham",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -22,7 +23,7 @@ const portraits = {
   Aiman: ["players/aiman/portrait.jpg", 53, 32, 40],
   Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
-  Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
+  Ilham: ["players/ilham/portrait.jpg", 46, 30, 26],
   Fian: ["players/fian/portrait.jpg", 44, 30, 68],
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
@@ -320,6 +321,25 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Ilham: [
+    ["55706179440","Taking possession near goal"],
+    ["55566624440","Controlling a bouncing ball"],
+    ["54849117008","Waiting in front of goal"],
+    ["54848861001","Challenging for a high ball"],
+    ["54739336170","Alongside teammates in white"],
+    ["54738136137","Smiling in white and gold"],
+    ["54097049195","Posing with a teammate"],
+    ["53994490029","Standing in front of goal"],
+    ["53993299382","Moving forward with the ball"],
+    ["53715793360","Running after a pass"],
+    ["53715800440","Gesturing in black"],
+    ["53564036112","Beside the goal net"],
+    ["53565328435","Waving in a white jacket"],
+    ["53492838093","Walking in red"],
+    ["53429869482","Shielding the ball"],
+    ["53341495033","Standing on the pitch in black"],
+    ["53492680551","Smiling in pink with a backpack"],
+  ],
   Fian: [
     ["55566224866","In purple holding the ball"],
     ["55304235557","Walking across the pitch in white and navy"],
@@ -375,7 +395,7 @@ const playerGalleries = {
 };
 function playerGallery(name) {
   const shots = playerGalleries[name];
-  return `<h2>In action</h2><div class="player-gallery${["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
+  return `<h2>In action</h2><div class="player-gallery${shots.length > 6?" extended":["Aniq","Artem","Azhar"].includes(name)?" landscape":shots.length===6?" six":""}">${shots.map(([id,caption]) =>
     `<a href="${/^\d+$/.test(id) ? flickr + id + "/" : matchPhotos[name] + "/" + id + ".jpg"}"><img loading="lazy" src="${matchPhotos[name]}/${id}.jpg" alt="${esc(name)} — ${caption}"></a>`
   ).join("")}</div>`;
 }
