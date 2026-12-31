@@ -21,6 +21,7 @@ const matchPhotos = {
   Izz: "players/izz",
   Jonathan: "players/jonathan",
   Justuz: "players/justuz",
+  Martin: "players/martin",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -37,6 +38,7 @@ const portraits = {
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["players/jonathan/portrait.jpg", 52, 36, 95],
   Justuz: ["players/justuz/portrait.jpg", 44, 30, 45],
+  Martin: ["players/martin/portrait.jpg", 55, 27, 40],
   Aniq: ["players/aniq/portrait.jpg", 46, 25, 20],
   Aqil: ["players/aqil/portrait.jpg", 51, 32, 39],
   Artem: ["players/artem/portrait.jpg", 48, 20, 23],
