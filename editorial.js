@@ -187,7 +187,7 @@ function navigation(key) {
   const link = (k, label = routes[k]) =>
     `<a href="#${k}" ${k === key ? 'aria-current="page"' : ""}>${label}</a>`;
   return (
-    link("home") +
+    link("home") + link("news") +
     `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${liveURL ? link("live") : ""}${link("upcoming")}${link("results")}</div></details>` +
     link("squad") +
     `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +

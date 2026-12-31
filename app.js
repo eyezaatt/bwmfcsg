@@ -1,5 +1,6 @@
 const routes = {
   home: "Home",
+  news: "News",
   live: "Live match centre",
   fixtures: "Fixtures & Results",
   upcoming: "Fixtures",
@@ -237,10 +238,11 @@ function summary(results) {
 function render(animateRanks = false) {
   const oldRanks = animateRanks === true ? rankPositions() : null;
   const profile = location.hash.startsWith("#squad/");
-  const key = profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
+  const story = clubNews.find(item => location.hash === "#news/" + item.slug);
+  const key = story ? "news" : profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
-  document.title = routes[key] + " | Benchwarmers FC Singapore";
+  document.title = (story?.title || routes[key]) + " | Benchwarmers FC Singapore";
   links.innerHTML = navigation(key);
   const matches = data.matches
       .filter(selected)
@@ -249,10 +251,11 @@ function render(animateRanks = false) {
     upcoming = matches.filter((m) => !played(m));
   let body = "";
   switch (key) {
+    case "news": body = story ? newsArticle(story) : newsIndex(false); break;
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
-      body = homePage(results, upcoming) + kitShowcase();
+      body = newsIndex(true) + homePage(results, upcoming) + kitShowcase();
       break;
     case "fixtures":
     case "results":
@@ -306,7 +309,7 @@ function render(animateRanks = false) {
   }
   const centre = ["fixtures", "results", "upcoming"].includes(key);
   document.body.classList.toggle("match-page", centre);
-  const banner = key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
+  const banner = key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
       ? leadStory()
