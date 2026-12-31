@@ -14,6 +14,7 @@ const matchPhotos = {
   Cleophas: "players/cleophas",
   Ernest: "players/ernest",
   Erwin: "players/erwin",
+  Fian: "players/fian",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -22,7 +23,7 @@ const portraits = {
   Ammar: ["players/ammar/portrait.jpg", 38, 24, 28],
   Radhi: ["https://live.staticflickr.com/65535/53944310075_3394424d79_b.jpg", 67.50, 26.88, 30.00],
   Ilham: ["https://live.staticflickr.com/65535/55566631100_9a706b7066_b.jpg", 38.33, 49.38, 47.50],
-  Fian: ["https://live.staticflickr.com/65535/55435449104_07313a32d8_b.jpg", 52.92, 36.88, 41.25],
+  Fian: ["players/fian/portrait.jpg", 44, 30, 68],
   Rayhan: ["https://live.staticflickr.com/65535/55511215444_026bdf2ca8_b.jpg", 31.67, 38.75, 25.83],
   Jonathan: ["https://live.staticflickr.com/65535/55511060601_363b82b05d_b.jpg", 58.75, 36.25, 27.08],
   Aniq: ["players/aniq/portrait.jpg", 46, 25, 20],
@@ -319,6 +320,10 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Fian: [
+    ["55566224866","In purple holding the ball"],
+    ["55304235557","Walking across the pitch in white and navy"],
+  ],
   Erwin: [
     ["53492835433","Holding the ball by the fence"],
     ["53994602180","In yellow and white at the stadium"],
