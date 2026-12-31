@@ -23,6 +23,7 @@ const matchPhotos = {
   Justuz: "players/justuz",
   Martin: "players/martin",
   Matthew: "players/matthew",
+  Natesh: "players/natesh",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -54,6 +55,7 @@ const portraits = {
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
   Matthew: ["players/matthew/portrait.jpg", 61, 27, 34],
+  Natesh: ["players/natesh/portrait.jpg", 49, 39, 23],
 };
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
@@ -336,6 +338,10 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Natesh: [
+    ["55705888833","Watching play in purple"],
+    ["55049100479","Standing on the pitch in red with hands on hips"],
+  ],
   "Jayden Ho": [
     ["53799784594","Running near the touchline"],
     ["53799447916","In white and gold beside the referee"],

@@ -2038,3 +2038,8 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-tile[data-entry="Matthew"]{--alt-width:510%;--alt-x:-48%;--alt-y:-32%}
 .frame img[src*="/matthew/portrait.jpg"]{filter:brightness(1.4) contrast(.84)}
 .player-art .match-hero[src*="/matthew/"]{position:absolute;inset:0;object-position:68% 36%}
+.player-tile[data-entry="Natesh"]{--alt-width:250%;--alt-x:-47%;--alt-y:-27%}
+.player-art .match-hero[src*="/natesh/"]{position:absolute;inset:0;object-position:42% center}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]){grid-template-columns:2.25fr 1fr}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:first-child{aspect-ratio:3/2}
+.player-gallery:has(>a:first-child:nth-last-child(2) img[src*="/natesh/"]) a:last-child{aspect-ratio:2/3}
