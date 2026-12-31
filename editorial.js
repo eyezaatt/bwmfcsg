@@ -28,6 +28,7 @@ const matchPhotos = {
   Noah: "players/noah",
   Radhi: "players/radhi",
   Rayhan: "players/rayhan",
+  Yasir: "players/yasir",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -57,6 +58,7 @@ const portraits = {
   Jasper: ["players/jasper/portrait.jpg", 53, 19, 22],
   Rusyaidi: ["players/rusyaidi/portrait.jpg", 57, 31, 42],
   Umar: ["players/umar/portrait.jpg", 51, 43, 22],
+  Yasir: ["players/yasir/portrait.jpg", 55, 25, 25],
   "Jayden Ho": ["players/jayden-ho/portrait.jpg", 50, 32, 48],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
