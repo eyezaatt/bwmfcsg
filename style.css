@@ -2006,3 +2006,6 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 @media(max-width:960px){.player-art .match-hero[src*="/declan/"]{object-position:58% 20%;transform:scale(1.32);mask-image:linear-gradient(to right,transparent 24%,black 39%)}}
 .player-tile[data-entry="Ernest"]{--alt-width:265%;--alt-x:-44%;--alt-y:-37%}
 .player-art .match-hero[src*="/ernest/"]{object-position:33% center}
+.player-tile[data-entry="Erwin"]{--alt-width:155%;--alt-x:-50%;--alt-y:-20%}
+.player-art .match-hero[src*="/erwin/"]{object-position:66% top}
+@media(max-width:640px){.player-gallery:has(>a:last-child:nth-child(3)) a:first-child{grid-column:span 2}}

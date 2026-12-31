@@ -13,6 +13,7 @@ const matchPhotos = {
   Cayden: "players/cayden",
   Cleophas: "players/cleophas",
   Ernest: "players/ernest",
+  Erwin: "players/erwin",
 };
 const portraits = {
   Adib: ["players/adib/54061929862.jpg", 55, 42, 41.32],
@@ -34,6 +35,7 @@ const portraits = {
   Cleophas: ["players/cleophas/portrait.jpg", 33, 23, 24],
   Declan: ["players/declan/portrait.jpg", 56, 21, 24],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
+  Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
   Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
 };
 const albums = [
@@ -317,6 +319,11 @@ function updateComparison(input) {
 }
 
 const playerGalleries = {
+  Erwin: [
+    ["53492835433","Holding the ball by the fence"],
+    ["53994602180","In yellow and white at the stadium"],
+    ["54097049195","Posing with a teammate"],
+  ],
   Azimi: [
     ["54604170641","Walking across the pitch"],
     ["55334901373","Wearing a white shirt with a teammate"],
