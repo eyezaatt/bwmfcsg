@@ -2035,3 +2035,6 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .player-art .match-hero[src*="/justuz/"]{position:absolute;inset:0;object-position:44% center}
 .player-tile[data-entry="Martin"]{--alt-width:375%;--alt-x:-58%;--alt-y:-23%}
 .player-art .match-hero[src*="/martin/"]{position:absolute;inset:0;object-position:74% 20%}
+.player-tile[data-entry="Matthew"]{--alt-width:510%;--alt-x:-48%;--alt-y:-32%}
+.frame img[src*="/matthew/portrait.jpg"]{filter:brightness(1.4) contrast(.84)}
+.player-art .match-hero[src*="/matthew/"]{position:absolute;inset:0;object-position:68% 36%}

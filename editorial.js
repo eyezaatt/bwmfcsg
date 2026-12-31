@@ -22,6 +22,7 @@ const matchPhotos = {
   Jonathan: "players/jonathan",
   Justuz: "players/justuz",
   Martin: "players/martin",
+  Matthew: "players/matthew",
   "Jayden Ho": "players/jayden-ho",
 };
 const portraits = {
@@ -52,7 +53,7 @@ const portraits = {
   "Jayden Ho": ["players/jayden-ho/portrait.jpg", 50, 32, 48],
   Ernest: ["players/ernest/portrait.jpg", 47, 38, 43],
   Erwin: ["players/erwin/portrait.jpg", 50, 28, 22],
-  Matthew: ["https://live.staticflickr.com/65535/55333839497_71f155fb1d_b.jpg", 55.83, 38.12, 40.83],
+  Matthew: ["players/matthew/portrait.jpg", 61, 27, 34],
 };
 const albums = [
   ["BWM vs Blue Jay Team 89", "27 Dec 2026", "72177720337758104"],
@@ -261,7 +262,7 @@ function playerProfile(slug) {
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
     <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats</p>${comparisonBox(r.player)}${stats}${matchHistory(rows)}
-    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Izz","Jonathan"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
+    ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Izz","Jonathan","Matthew"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
     ${r.player!=="Jasper"&&Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
 
