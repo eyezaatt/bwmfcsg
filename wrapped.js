@@ -214,7 +214,6 @@ function openWrapped() {
   dots.arc(6, 6, 4.6, 0, Math.PI * 2);
   dots.fill();
   const screen = ctx.createPattern(dots.canvas, "repeat");
-  const typeLayer = layer(1080, 540);
   const palettes = [
     [
       "090711",
@@ -340,18 +339,24 @@ function openWrapped() {
               ? "800 " + size + 'px "Integral Digits","Integral CF"'
               : "500 " + size + 'px "Integral CF"';
       ctx.fillStyle = color;
+      ctx.fontKerning = "normal";
+      const text = type === "display" ? String(s).toUpperCase() : String(s);
+      const tracking = type === "serif" ? -0.025 : 0;
+      ctx.letterSpacing = size * tracking + "px";
+      // Fit long names and scores without stretching their letterforms.
+      const measured = ctx.measureText(text).width;
+      if (measured > width) {
+        size *= width / measured;
+        ctx.font = ctx.font.replace(/[0-9.]+px/, size + "px");
+        ctx.letterSpacing = size * tracking + "px";
+      }
       ctx.textAlign = align;
       ctx.beginPath();
       ctx.rect(0, y - size * 1.15, 1080, size * 1.42);
       ctx.clip();
       const p = ease(delay);
       ctx.globalAlpha = p;
-      ctx.fillText(
-        type === "display" ? String(s).toUpperCase() : s,
-        x,
-        y + (1 - p) * size * 1.5,
-        width,
-      );
+      ctx.fillText(text, x, y + (1 - p) * size * 1.5);
       ctx.restore();
     }
     function fade(y, end, a, b) {
@@ -362,50 +367,6 @@ function openWrapped() {
     }
     const n =
       typeof value === "number" ? Math.round(value * ease(0.18)) : value;
-    // Condense lettering to the poster bounds, then bend each scan line.
-    function wave(word, y, h, color, delay, width = 930, outline = false) {
-      const p = ease(delay),
-        s = String(word).toUpperCase();
-      const c = typeLayer;
-      c.clearRect(0, 0, 1080, 540);
-      c.save();
-      c.font = /^[0-9–]+$/.test(s)
-        ? '800 360px "Integral Digits","Integral CF"'
-        : '500 360px "Integral CF"';
-      const m = c.measureText(s);
-      c.translate(540, 510);
-      c.scale(
-        1000 / m.width,
-        480 / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
-      );
-      c.textAlign = "center";
-      c.fillStyle = color;
-      c.strokeStyle = color;
-      c.lineWidth = 5;
-      if (outline) c.strokeText(s, 0, -m.actualBoundingBoxDescent);
-      else c.fillText(s, 0, -m.actualBoundingBoxDescent);
-      c.restore();
-      ctx.save();
-      ctx.globalAlpha = p;
-      const height = Math.round(h * (0.3 + 0.7 * p)),
-        top = Math.round(y + (h - height) / 2);
-      for (let r = 0; r < height; r += 3) {
-        const shift =
-          (26 + 90 * (1 - p)) * Math.sin((r / h) * 5.6 + t * 1.7 + y * 0.006);
-        ctx.drawImage(
-          c.canvas,
-          0,
-          (r * 540) / height,
-          1080,
-          (3 * 540) / height,
-          540 - width / 2 + shift,
-          top + r,
-          width,
-          3,
-        );
-      }
-      ctx.restore();
-    }
     const variant = cover ? 0 : score || index === 2 ? 1 : index % 2 ? 2 : 0;
     flow(t + index, variant);
     if (portrait || final) {
@@ -432,53 +393,59 @@ function openWrapped() {
     fade(0, 630, "#090515ed", "#09051500");
     fade(1280, 1800, "#09051500", "#090515f7");
     if (cover && !personal) {
-      wave("20", 231, 700, cream, 0.03, 1040);
-      wave("26", 958, 700, cream, 0.24, 1040);
-      ctx.save();
-      ctx.translate(540, 950);
-      ctx.rotate(-0.12);
-      ctx.translate(-540, -950);
-      ctx.shadowBlur = 28;
-      ctx.shadowColor = "#290350";
-      line("Wrapped", 1040, 248, gold, "serif", 0.48, 540, 1010, "center");
-      ctx.restore();
+      ctx.shadowBlur = 24;
+      ctx.shadowColor = ink;
+      line("2026", 985, 300, cream, "number", 0.08, 540, 800, "center");
+      line("Wrapped", 1150, 155, gold, "serif", 0.3, 540, 780, "center");
+      ctx.shadowBlur = 0;
     } else if (portrait) {
-      line(cover ? "Player edition" : label, 1090, 67, gold, "serif");
-      wave(title, 1115, 335, cream, 0.12, 1010);
-      line(n, 1680, 220, gold, "number", 0.32, 56, 430);
+      line(
+        cover ? "Player edition" : label,
+        1230,
+        58,
+        gold,
+        "serif",
+        0.05,
+        94,
+        890,
+      );
+      line(title, 1370, 130, cream, "display", 0.15, 94, 890);
+      line(n, 1600, 158, gold, "number", 0.32, 94, 390);
       line(
         cover ? "Wrapped" : sub,
-        1650,
-        75,
+        1595,
+        62,
         cream,
         "serif",
         0.46,
-        1020,
-        505,
+        986,
+        470,
         "right",
       );
     } else if (final) {
-      wave("THANK", 840, 420, cream, 0.08, 1000);
-      wave("YOU", 1230, 340, gold, 0.22, 970, true);
-      line(sub, 1700, 70, cream, "serif", 0.38, 540, 950, "center");
+      line("Thank you", 1440, 130, cream, "display", 0.1, 540, 825, "center");
+      line(sub, 1560, 62, gold, "serif", 0.38, 540, 860, "center");
     } else {
-      const center = (v, y, size, style, d) =>
-        line(v, y, size, cream, style, d, 540, 960, "center");
-      ctx.shadowBlur = 16;
+      rect(0, 0, 1080, 1920, variant === 1 ? "#ffac4738" : "#12052455");
+      ctx.shadowBlur = 14;
       ctx.shadowColor = ink;
-      center(label, 425, 98, "serif", 0.04);
+      line(label, 655, 74, cream, "serif", 0.04, 540, 820, "center");
       ctx.shadowBlur = 0;
-      if (score || !light) {
-        if (variant !== 1) rect(0, 0, 1080, 1920, "#12052444");
-        wave(n, 490, 910, variant === 1 ? ink : cream, 0.12, 1010);
-      } else {
-        wave(n, 530, 790, gold, 0.12, 880);
-      }
+      line(
+        n,
+        1080,
+        score ? 280 : 365,
+        variant === 1 ? ink : light ? gold : cream,
+        "number",
+        0.12,
+        540,
+        765,
+        "center",
+      );
       ctx.shadowBlur = 16;
-      center(title, 1520, 140, "display", 0.3);
-      center(sub, 1650, 72, "serif", 0.46);
+      line(title, 1250, 94, cream, "display", 0.3, 540, 835, "center");
+      line(sub, 1360, 60, cream, "serif", 0.46, 540, 850, "center");
       ctx.shadowBlur = 0;
-      ctx.shadowColor = "transparent";
     }
     rect(0, 0, 1080, 1920, grain);
     if (crest.naturalWidth) ctx.drawImage(crest, 58, 80, 113, 113);
