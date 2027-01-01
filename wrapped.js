@@ -25,31 +25,15 @@ function wrappedStats() {
     return people.get(name);
   }
   for (const g of games) {
-    const squad = wrappedLineups[g.date];
-    if (
-      !squad ||
-      g.opponent.trim() !== squad.opponent ||
-      g.format !== "11-A-Side"
-    )
-      continue;
+    const squad = matchLineup(g);
+    if (!squad) continue;
     coverage.add(g);
-    for (const name of squad.names) player(name).played.add(g);
+    for (const name of squad) player(name).played.add(g);
   }
   for (const row of data.players) {
     const game = data.matches[row.matchIndex];
     if (!games.includes(game) || !(+row.goals || +row.assists)) continue;
-    // Fixture-specific corrections also cover older cached feeds.
-    const name =
-      game.date === "2026-07-07" &&
-      game.opponent === "Pasir Ris Utd" &&
-      row.player === "Dylan"
-        ? "Dylan Christopher Liang"
-        : game.date === "2026-12-13" &&
-            game.opponent === "Cobra Kai FC" &&
-            row.player === "Hafiz"
-          ? "Hariz"
-          : row.player;
-    const p = player(name);
+    const p = player(row.player);
     p.goals += +row.goals;
     p.assists += +row.assists;
     p.total = p.goals + p.assists;
@@ -1508,6 +1492,7 @@ function openWrapped() {
     inHub = true;
     menu.textContent = "Story";
     action("Play the story  →", () => watch());
+    if (coverage.size) action("Explore appearances", appearanceExplorer);
     action("How well do you know BWM?", () => quiz());
     if (names.length) {
       if (names.some((n) => people.get(n).total))
@@ -1554,6 +1539,59 @@ function openWrapped() {
     select.value = initial;
     select.onchange = () => change(select.value);
     return select;
+  }
+  function appearanceExplorer() {
+    view("Appearance tracker");
+    const options = names
+      .filter((name) => people.get(name).apps)
+      .sort((a, b) => people.get(b).apps - people.get(a).apps);
+    const input = chooser(
+      options.includes(pick.value) ? pick.value : options[0],
+      update,
+      "Player appearances",
+      options,
+    );
+    const result = control("article", "");
+    result.className = "tracker-results";
+    function update() {
+      result.replaceChildren();
+      const p = people.get(input.value);
+      control(
+        "h3",
+        p.apps + " / " + coverage.size + " recorded lineups",
+        result,
+      );
+      control(
+        "p",
+        p.wins +
+          " wins · " +
+          p.winRate +
+          " win rate · " +
+          p.shutouts +
+          " team clean sheets",
+        result,
+      );
+      action(
+        "Watch " + p.name + "’s year →",
+        () => {
+          pick.value = p.name;
+          slides = personal(p);
+          watch(1);
+        },
+        result,
+      );
+      const table = control("table", "", result);
+      for (const g of [...coverage].reverse()) {
+        const row = table.insertRow();
+        for (const v of [
+          date(g.date).replace(/ 2026$/, ""),
+          g.opponent,
+          p.played.has(g) ? "Played" : "—",
+        ])
+          row.insertCell().textContent = v;
+      }
+    }
+    update();
   }
   function twins() {
     view("Who’s your pro twin?");

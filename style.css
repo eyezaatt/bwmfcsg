@@ -2215,3 +2215,25 @@ body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.l
 .news-story .story-photo img {display:block;height:auto;margin:0 0 10px}
 .story-photo figcaption {border-left:3px solid var(--gold);padding-left:10px;color:#564369;font:italic 15px/1.35 var(--reading)}
 .story-photo figcaption a {white-space:nowrap;color:var(--purple);font-weight:700}
+
+.leaderboard .coverage{font:italic 17px var(--reading);color:var(--leader);margin:10px 0}
+.with-apps.career,.with-apps.season-line{grid-template-columns:repeat(4,minmax(0,1fr))}
+.appearance-record{display:flex;align-items:center;gap:20px;font:italic 700 25px var(--reading)}
+.appearance-record strong{font:800 42px "Integral Digits";color:var(--purple)}
+.match-roster{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:0 22px}
+.match-roster li{font:italic 700 21px var(--reading);padding:12px 0;border-bottom:1px solid #ded6ec}
+.match-roster a{color:var(--purple);text-decoration:none}
+.match-roster a:hover{color:#301654;text-shadow:0 0 12px #ffd75e}
+@media(max-width:680px){
+  .leaderboard .tabs,.career.with-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .career.with-apps div:nth-child(3){border-left:0}
+  .season-line.with-apps{font-size:15px;align-items:center}
+  .match-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#explore26 .tracker-results{background:transparent;color:inherit;border:0;box-shadow:none;padding:4px 0}
+#explore26 .tracker-results td{font-size:15px}
+#explore26 .tracker-results td:first-child{white-space:nowrap;font-size:12px}
+#explore26 .tracker-results td:last-child{font-size:12px}
+dl.season-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px}
+.season-stats dd{font-size:clamp(18px,4.5vw,38px)}
+@media(max-width:520px){.season-stats div{padding:12px 6px;font-size:15px}.season-stats dt{min-height:2.4em}}

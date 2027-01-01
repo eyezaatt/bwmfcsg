@@ -170,8 +170,13 @@ function leaderboard(limit) {
 }
 
 function rankings(limit) {
-  const totals = new Map();
-  for (const r of data.players.filter(selected)) {
+  const fixtures = data.matches.filter(m=>selected(m) && played(m));
+  const scope = fixtures.filter(m=>(!season || m.season===season) && (!year || m.date.startsWith(year)));
+  const covered = scope.filter(matchLineup);
+  const apps = appearanceCounts(covered);
+  const attendance = metric==="Appearances";
+  const totals = attendance ? apps : new Map();
+  if (!attendance) for (const r of data.players.filter(selected)) {
     if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
       continue;
     const value =
@@ -192,17 +197,18 @@ function rankings(limit) {
       '<div class="filters">' +
         select(
           "season",
-          data.players.filter(selected).map((r) => r.season),
+          fixtures.map((r) => r.season),
           season,
         ) +
         select(
           "calendar year",
-          data.players.filter(selected).map((r) => r.date.slice(0, 4)),
+          fixtures.map((r) => r.date.slice(0, 4)),
           year,
         ) +
         "</div>",
     ) +
-    buttons(metrics, metric, "metric") +
+    buttons([...metrics,"Appearances"], metric, "metric") +
+    (attendance && covered.length ? '<p class="coverage">Lineups recorded for '+covered.length+' of '+scope.length+' matches</p>' : "") +
     (sorted.length
       ? "<ol>" +
         sorted
@@ -216,7 +222,7 @@ function rankings(limit) {
           })
           .join("") +
         "</ol>"
-      : empty("No player statistics available for this period."))
+      : empty(attendance ? "No lineups recorded for this selection." : "No player statistics available for this period."))
   );
 }
 function summary(results) {
@@ -230,8 +236,12 @@ function summary(results) {
         d = games.filter((m) =>
           m.outcome ? m.outcome === "Draw" : +m.for === +m.against,
         ).length;
-      return `<h2>${esc(s)}</h2><dl>${Object.entries({
-        Played: games.length,
+      const apps = appearanceCounts(games);
+      return `<h2>${esc(s)}</h2><dl class="season-stats">${Object.entries({
+        "Matches played": games.length,
+        "Lineups recorded": games.filter(matchLineup).length+" / "+games.length,
+        "Players used": apps.size || "—",
+        "Appearances": apps.size ? [...apps.values()].reduce((a,b)=>a+b,0) : "—",
         Won: w,
         Drawn: d,
         Lost: games.length - w - d,
@@ -294,7 +304,7 @@ function render(animateRanks = false) {
         );
       };
       body =
-        "<h2>Biggest wins</h2>" +
+        appearanceRecord(results) + "<h2>Biggest wins</h2>" +
         best(wins, (m) => m.for - m.against) +
         "<h2>Most goals in a match</h2>" +
         best(results, (m) => +m.for);

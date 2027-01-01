@@ -169,6 +169,7 @@ function matchPage(m) {
       ${venue ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue+", Singapore")}">${esc(venue)} ↗</a>` : done ? "" : "<span>Venue TBC</span>"}
     </div>
     ${credits ? `<section class="game-credits">${credits}</section>` : ""}
+    ${lineupSection(m)}
     ${album || media.length ? `<section><h2>From the match</h2>
       ${album ? `<a class="fixture-link" href="${flickr}albums/${album[2]}/">View match photos ↗</a>` : ""}
       <div class="game-media">${media.map(mediaCard).join("")}</div></section>` : ""}
