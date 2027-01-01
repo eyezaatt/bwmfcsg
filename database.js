@@ -13,6 +13,9 @@ function readDatabase(csv) {
     }
     if (date==="2026-12-13" && opponent==="Cobra Kai FC")
       r.scorers=r.scorers.replace(/\bHafiz\b/g,"Hariz");
+    if ((date==="2024-10-13" && opponent==="Wariseen Warriors FC") ||
+        (date==="2026-01-04" && opponent==="Imperium FC"))
+      r.scorers=r.scorers.replace(/(^|[,;\n])(\s*)Javier(?=\s*(?:[x×]\d+\b|[,;\n]|$))/g,"$1$2Javier Chew");
     const parts = score.match(
       /^(\d+)\s*[-–]\s*(\d+)(?:\s*\((\d+)-(\d+)\s*P\))?$/i,
     );
