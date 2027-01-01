@@ -2150,3 +2150,16 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   .bench-grid a {flex:0 0 88%;scroll-snap-align:start}
   .bench-hub .tabs button {font-size:12px;padding:10px}
 }
+
+.ig-story {overflow-wrap:anywhere}
+.ig-gallery {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:center;
+  margin:24px 0 12px;border-radius:16px;background:#190d2b}
+.ig-gallery > :is(img,video,iframe) {flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;
+  margin:0;border:0;border-radius:0;max-height:75svh;object-fit:contain}
+.ig-gallery iframe {height:680px;background:white}
+.ig-arrows {display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px}
+.ig-arrows button {font:22px Arial;border-radius:50%;width:44px;height:44px;padding:0}
+.ig-story .ig-body {white-space:pre-wrap;font:17px/1.65 Arial,sans-serif;margin:22px 0}
+.ig-story h2 {margin-top:44px}
+.ig-related {display:block;padding:18px 0;border-top:1px solid #ded6ed}
+.ig-story > a[target] {font:bold 16px Arial,sans-serif}
