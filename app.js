@@ -217,7 +217,7 @@ function rankings(limit) {
             if (i === 0 || sorted[i - 1][1] !== n) rank = i + 1;
             const avatar = portrait(name) || `<span class="portrait initial">${esc(name.charAt(0))}</span>`;
             return `<li data-entry="${esc(name)}"><b>${String(rank).padStart(2,"0")}</b>${avatar}
-              <span class="comparison-name">${esc(name)}<span class="score-track" aria-hidden="true"><span style="width:${100*n/sorted[0][1]}%"></span></span></span>
+              <a class="comparison-name" href="#squad/${encodeURIComponent(name)}">${esc(name)}<span class="score-track" aria-hidden="true"><span style="width:${100*n/sorted[0][1]}%"></span></span></a>
               <strong>${n}</strong></li>`;
           })
           .join("") +
@@ -248,8 +248,8 @@ function summary(results) {
         "Goals for": games.reduce((n, m) => n + +m.for, 0),
         "Goals against": games.reduce((n, m) => n + +m.against, 0),
       })
-        .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
-        .join("")}</dl>`;
+        .map(([k, v]) => `<div><dt><button aria-expanded="false" data-season="${esc(s)}">${k}</button></dt><dd>${v}</dd></div>`)
+        .join("")}</dl><section class="stat-detail" hidden></section>`;
     })
     .join("");
 }
@@ -264,12 +264,7 @@ function render(animateRanks = false) {
     ? location.hash.slice(1)
     : "home";
   document.title = (detail ? (game ? "BWM vs " + game.opponent + " · " + date(game.date) : "Match centre") : story?.title || (igRoute && instagramArchive().find(i=>i.href===location.hash)?.title) || routes[key]) + " | Benchwarmers FC Singapore";
-  const navMarkup = navigation(key);
-  if (links.dataset.route !== key || links.dataset.live !== String(Boolean(liveURL))) {
-    links.innerHTML = navMarkup;
-    links.dataset.route = key;
-    links.dataset.live = String(Boolean(liveURL));
-  }
+  links.innerHTML = navigation(key);
   const matches = data.matches
       .filter(selected)
       .sort((a, b) => a.date.localeCompare(b.date)),
@@ -350,6 +345,29 @@ function render(animateRanks = false) {
 page.onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.season) {
+    const grid = b.closest("dl"), panel = grid.nextElementSibling;
+    const open = b.getAttribute("aria-expanded") !== "true";
+    grid.querySelectorAll("button").forEach(el => el.setAttribute("aria-expanded", String(open && el === b)));
+    panel.hidden = !open;
+    if (!open) return;
+    const stat = b.textContent;
+    const games = data.matches.filter(selected).filter(played).filter(m => m.season === b.dataset.season);
+    const outcome = {Won:"Win", Drawn:"Draw", Lost:"Loss"}[stat];
+    const filtered = games.filter(m => {
+      if (stat === "Lineups recorded") return matchLineup(m);
+      if (!outcome) return true;
+      const result = m.outcome || (+m.for > +m.against ? "Win" : +m.for === +m.against ? "Draw" : "Loss");
+      return result === outcome || (outcome === "Loss" && result === "Lost");
+    });
+    const list = ["Players used", "Appearances"].includes(stat)
+      ? [...appearanceCounts(games)].sort((a,b)=>b[1]-a[1]).map(([name,n]) =>
+          `<p><a href="#squad/${encodeURIComponent(name)}">${esc(name)} · ${n}</a></p>`).join("")
+      : filtered.map(match).join("");
+    panel.innerHTML = `<h3>${esc(b.dataset.season)} · ${esc(stat)}</h3>` + (list || empty("No records available."));
+    panel.scrollIntoView({block:"start"});
+    return;
+  }
   if (b.dataset.control === "metric") metric = b.textContent;
   else if (b.dataset.control === "format") {
     format = b.textContent;

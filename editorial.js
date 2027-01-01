@@ -190,7 +190,7 @@ function navigation(key) {
     link("home") + link("news") +
     `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${liveURL ? link("live") : ""}${link("upcoming")}${link("results")}</div></details>` +
     link("squad") +
-    `<div class="stats-nav">${link("players", "Statistics")}<details><summary aria-label="Statistics menu">${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details></div>` +
+    `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
     `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
     link("about") + link("shop")
   );
@@ -256,7 +256,9 @@ function contributionTotals(list) {
 }
 function playerProfile(slug) {
   const back = '<a class="back-team" href="#squad">Back to squad</a>';
-  const r = data.squad.find(p => encodeURIComponent(p.player) === slug);
+  const recorded = data.players.find(p => encodeURIComponent(p.player) === slug)?.player ||
+    [...appearanceCounts(data.matches).keys()].find(name => encodeURIComponent(name) === slug);
+  const r = data.squad.find(p => encodeURIComponent(p.player) === slug) || (recorded && {player: recorded});
   if (!r) return back + empty(data.squad.length ? "Player unavailable." : "Loading squad…");
   document.title = r.player + " | Benchwarmers FC Singapore";
   const photos = Object.hasOwn(matchPhotos,r.player) && matchPhotos[r.player];
@@ -317,7 +319,7 @@ function matchHistory(rows,appearances) {
 }
 
 function comparisonBox(first = "") {
-  const names = [...new Set(data.squad.map(p => p.player))].sort((a,b)=>a.localeCompare(b));
+  const names = [...new Set(data.squad.map(p => p.player).concat(first || []))].sort((a,b)=>a.localeCompare(b));
   if (names.length < 2) return "";
   return `<details class="compare-box"><summary>Compare players</summary>
     <p>All seasons · All formats · Appearances from recorded lineups</p>

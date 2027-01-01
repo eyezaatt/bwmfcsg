@@ -2238,21 +2238,10 @@ dl.season-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px
 .season-stats dd{font-size:clamp(18px,4.5vw,38px)}
 @media(max-width:520px){.season-stats div{padding:12px 6px;font-size:15px}.season-stats dt{min-height:2.4em}}
 
-/* Keep the Statistics destination and menu toggle independently tappable. */
-.stats-nav { position: relative; padding-right: 30px; }
-.stats-nav details { position: static; }
-.stats-nav summary {
-  position: absolute;
-  top: 50%;
-  right: -6px;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 44px;
-  justify-content: center;
-}
-.stats-nav details div { left: 0; }
-@media (max-width: 1260px) {
-  .stats-nav { padding-right: 0; }
-  .stats-nav > a { width: fit-content; min-height: 48px; }
-  .stats-nav summary { top: 0; right: 0; transform: none; width: 48px; height: 48px; }
-}
+.leaderboard li, .season-stats > div { position:relative }
+.leaderboard li a.comparison-name {text-decoration:none;position:static}
+.season-stats button {background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+.leaderboard li .comparison-name::after,.season-stats button::after {content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.leaderboard li:is(:hover,:focus-within) .comparison-name {color:var(--leader);text-shadow:0 0 12px #ffe19666}
+.season-stats button:is(:hover,[aria-expanded=true]) {text-decoration:underline}
+.stat-detail {scroll-margin-top:140px;margin-bottom:32px}
