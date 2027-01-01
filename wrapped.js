@@ -632,9 +632,7 @@ function openWrapped() {
     const personal = !!pick.value,
       cover = index === 0,
       final = index === slides.length - 1;
-    const portrait = personal ? final || cover : slides[index][5] === "leader";
-    const score = !personal && label === "Biggest win";
-    const light = !cover && !portrait && !final && !score && index % 2 === 1,
+    const portrait = personal ? final || cover : slides[index][5] === "leader",
       fg = cream,
       accent = gold;
     function rect(x, y, w, h, c) {
@@ -711,113 +709,410 @@ function openWrapped() {
     }
     const n =
       typeof value === "number" ? Math.round(value * ease(0.18)) : value;
-    const variant = cover ? 0 : score || index === 2 ? 1 : index % 2 ? 2 : 0;
-    flow(t + index, variant);
-    if (portrait || final) {
-      const mask = ctx.createRadialGradient(540, 620, 130, 540, 620, 590);
-      mask.addColorStop(0, "#221531");
-      mask.addColorStop(1, "#22153100");
-      rect(0, 0, 1080, 1400, mask);
+    const violet = "#5a28cf",
+      lilac = "#c5adff",
+      orange = "#ff673e",
+      mint = "#a5f9cd";
+    const p = ease(0.08),
+      phase = t + index;
+    const bg = (c) => rect(0, 0, 1080, 1920, c);
+    const center = (
+      s,
+      y,
+      size,
+      c = cream,
+      font = "display",
+      d = 0.2,
+      w = 896,
+    ) => line(s, y, size, c, font, d, 540, w, "center");
+    const number = (y, size = 290, c = cream) =>
+      center(n, y, size, c, "number", 0.12, 790);
+    const kicker = (y, c = gold) => center(label, y, 75, c, "serif", 0.04);
+    const caption = (y, c = cream) => {
+      center(title, y, 98, c);
+      center(sub, y + 105, 59, c, "serif", 0.41);
+    };
+    function ring(x, y, r, c, weight = 4, fraction = 1) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, -Math.PI / 2, Math.PI * 2 * fraction - Math.PI / 2);
+      ctx.strokeStyle = c;
+      ctx.lineWidth = weight;
+      ctx.stroke();
     }
-    if (variant === 1) rect(0, 0, 1080, 1920, "#ff8e2644");
-    if (portrait || final || light) {
+    function burst(x, y, r, c, count = 26) {
       ctx.save();
-      ctx.globalCompositeOperation = "luminosity";
-      ctx.globalAlpha = portrait || final ? 0.87 : 0.62;
-      shot(0, 1920);
+      ctx.translate(x, y);
+      ctx.rotate(t * 0.18);
+      ctx.beginPath();
+      for (let j = 0; j < count * 2; j++) {
+        const a = (Math.PI * j) / count,
+          b = r * (j % 2 ? 0.76 : 1) * (0.55 + 0.45 * p);
+        ctx.lineTo(Math.cos(a) * b, Math.sin(a) * b);
+      }
+      ctx.closePath();
+      ctx.fillStyle = c;
+      ctx.fill();
       ctx.restore();
-      fade(600, portrait || final ? 1700 : 1350, "#09031900", "#0c061afa");
     }
-    if (variant === 2 || portrait) {
+    function crop(x, y, w, h, focus = 0.5) {
+      if (w < 1) return;
       ctx.save();
-      ctx.globalAlpha = portrait ? 0.32 : 0.68;
-      rect(0, 0, 1080, 1920, screen);
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      ctx.translate(x, y);
+      ctx.scale(w / 1080, w / 1080);
+      shot(0, (h * 1080) / w, focus);
       ctx.restore();
     }
-    fade(0, 630, "#090515ed", "#09051500");
-    fade(1280, 1800, "#09051500", "#090515f7");
-    if (slides[index][5] === "twin") {
-      rect(0, 0, 1080, 1920, "#10031b88");
-      line(
-        label + "’s pro twin",
-        655,
-        78,
-        gold,
-        "serif",
-        0,
-        540,
-        850,
-        "center",
-      );
-      line(title, 945, 125, cream, "display", 0.42, 540, 920, "center");
-      line(n, 1080, 84, gold, "serif", 0.65, 540, 850, "center");
-      line(sub, 1290, 55, cream, "serif", 0.81, 540, 900, "center");
-      line(
-        "Just for fun · BWM stats only",
-        1540,
-        36,
-        cream,
-        "small",
-        0.92,
-        540,
-        840,
-        "center",
-      );
-    } else if (cover && !personal) {
-      ctx.shadowBlur = 24;
-      ctx.shadowColor = ink;
-      line("2026", 985, 300, cream, "number", 0.08, 540, 800, "center");
-      line("Wrapped", 1150, 155, gold, "serif", 0.3, 540, 780, "center");
-      ctx.shadowBlur = 0;
-    } else if (portrait) {
+    function film(y) {
+      rect(0, y, 1080, 535, "#0b0912");
+      for (let i = -1; i < 20; i++) {
+        const x = i * 63 + ((t * 35) % 63);
+        rect(x, y + 15, 35, 22, cream);
+        rect(x, y + 498, 35, 22, cream);
+      }
+      for (let i = -1; i <= 1; i++)
+        crop(
+          166 + i * 772 + 70 * Math.sin(t * 0.7),
+          y + 53,
+          748,
+          429,
+          0.45 + i * 0.25,
+        );
+    }
+    function ticket() {
+      flow(phase, 2);
+      ctx.save();
+      ctx.translate(540, 960 + 250 * (1 - p));
+      ctx.rotate(-0.055);
+      ctx.translate(-540, -960);
+      rect(125, 340, 830, 1240, cream);
+      rect(125, 340, 830, 200, violet);
+      center(label, 470, 64, cream, "serif", 0.12, 760);
+      number(925, 265, ink);
+      center(title, 1080, 92, ink, "display", 0.24, 750);
+      for (let x = 125; x < 945; x += 32) rect(x, 1170, 19, 3, ink);
+      for (const x of [125, 955]) ring(x, 1170, 18, ink, 36);
+      center(sub, 1300, 56, ink, "serif", 0.4, 735);
+      for (let j = 0; j < 79 * p; j++)
+        rect(187 + 9 * j, 1375, 2 + ((j * j) % 7), 111, ink);
+      ctx.restore();
+    }
+    function dial() {
+      bg(ink);
+      const c = index % 2 ? orange : mint;
+      for (let j = 0; j < 100; j++) {
+        ctx.save();
+        ctx.translate(540, 900);
+        ctx.rotate((j * Math.PI) / 50);
+        rect(
+          -6,
+          -460,
+          12,
+          j % 5 ? 45 : 79,
+          j < p * parseFloat(value) ? c : "#362754",
+        );
+        ctx.restore();
+      }
+      kicker(330, c);
+      number(975, 216);
+      caption(1530);
+    }
+    function playerPoster() {
+      const mode = cover
+        ? 0
+        : final
+          ? 4
+          : 1 + ["Goals", "Assists", "Goal contributions"].indexOf(sub);
+      const c = [lilac, gold, mint, orange, cream][mode];
+      bg(mode === 2 ? "#023d35" : ink);
+      if (mode === 0 || mode === 3) {
+        flow(phase, mode === 0 ? 2 : 1);
+        fade(850, 1520, "#140d2000", ink);
+        rect(0, 1520, 1080, 400, ink);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(540, 790, 417 * p, 0, Math.PI * 2);
+        ctx.clip();
+        crop(120, 370, 840, 840);
+        ctx.restore();
+        ring(540, 790, 435, cream, 3, p);
+      } else if (mode === 2) {
+        for (let j = 0; j < 3; j++) {
+          const y = 330 + j * 294;
+          crop(80 + (j === 1 ? 120 : 0), y, 800 * ease(j * 0.12), 274, 0.5);
+        }
+      } else {
+        shot(0, 1490);
+        fade(0, 420, "#10091cef", "#10091c00");
+        fade(820, 1490, "#140d2000", ink);
+        if (mode === 1) {
+          burst(850, 1050, 149, gold);
+          if (crest.naturalWidth) ctx.drawImage(crest, 765, 965, 170, 170);
+        }
+      }
       line(
         cover ? "Player edition" : label,
-        1230,
-        58,
-        gold,
+        1270,
+        66,
+        c,
         "serif",
-        0.05,
-        94,
-        890,
+        0.12,
+        84,
+        910,
       );
-      line(title, 1370, 130, cream, "display", 0.15, 94, 890);
-      line(n, 1600, 158, gold, "number", 0.32, 94, 390);
+      line(title, 1410, 126, cream, "display", 0.23, 84, 910);
+      rect(84, 1470, 910 * p, 3, c);
+      line(n, 1650, 158, c, "number", 0.3, 84, 395);
       line(
         cover ? "Wrapped" : sub,
-        1595,
+        1635,
         62,
         cream,
         "serif",
-        0.46,
-        986,
-        470,
+        0.4,
+        995,
+        498,
         "right",
       );
-    } else if (final) {
-      line("Thank you", 1440, 130, cream, "display", 0.1, 540, 825, "center");
-      line(sub, 1560, 62, gold, "serif", 0.38, 540, 860, "center");
-    } else {
-      rect(0, 0, 1080, 1920, variant === 1 ? "#ffac4738" : "#12052455");
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = ink;
-      line(label, 655, 74, cream, "serif", 0.04, 540, 820, "center");
-      ctx.shadowBlur = 0;
-      line(
-        n,
-        1080,
-        score ? 280 : 365,
-        variant === 1 ? ink : light ? gold : cream,
-        "number",
-        0.12,
-        540,
-        765,
-        "center",
-      );
-      ctx.shadowBlur = 16;
-      line(title, 1250, 94, cream, "display", 0.3, 540, 835, "center");
-      line(sub, 1360, 60, cream, "serif", 0.46, 540, 850, "center");
-      ctx.shadowBlur = 0;
     }
+    function poster() {
+      if (slides[index][5] === "twin") {
+        flow(phase, 0);
+        rect(0, 0, 1080, 1920, "#12051a62");
+        for (let i = 0; i < 15; i++)
+          ring(
+            540,
+            945,
+            304 + 18 * i + 13 * Math.sin(t + i * 0.23),
+            "#d8adff7a",
+            3,
+            p,
+          );
+        rect(0, 730, 1080, 452, ink);
+        center(label + "’s pro twin", 314, 78, gold, "serif");
+        center(title, 942, 122, cream, "display", 0.48);
+        center(n, 1065, 78, gold, "serif", 0.73);
+        center(sub, 1590, 59, cream, "serif", 0.72);
+        center("Just for fun · BWM stats only", 1680, 36, lilac, "small");
+        return;
+      }
+      if (portrait) return playerPoster();
+      if (cover) {
+        flow(t, 0);
+        for (let i = 0; i < 5; i++)
+          ring(
+            540,
+            961,
+            453 + i * 28 + 12 * Math.sin(t + i * 0.5),
+            "#fff9ea66",
+            2,
+            p,
+          );
+        ctx.shadowBlur = 24;
+        ctx.shadowColor = ink;
+        number(986);
+        center("Wrapped", 1145, 155, gold, "serif", 0.31);
+        ctx.shadowBlur = 0;
+        return;
+      }
+      if (final) {
+        bg(ink);
+        shot(0, 1920);
+        fade(0, 450, "#140d20ee", "#140d2000");
+        fade(730, 1920, "#140d2000", ink);
+        for (let j = 0; j < 44; j++) {
+          ctx.save();
+          ctx.translate(
+            (j * 317 + 60 * Math.sin(j + t)) % 1080,
+            (j * 143 + t * 108) % 1920,
+          );
+          ctx.rotate(t + j);
+          rect(0, 0, 10, 27, [lilac, orange, gold][j % 3]);
+          ctx.restore();
+        }
+        center("Thank you", 1430, 130);
+        center(sub, 1550, 68, gold, "serif", 0.38);
+        return;
+      }
+      switch (label) {
+        case "In the books":
+        case "Your first goal came here":
+        case "Your first assist came here":
+          return ticket();
+        case "On the scoresheet": {
+          bg(personal ? "#173e30" : "#280d45");
+          line(label, 365, 78, gold, "serif", 0.04, 85);
+          line(n, 704, 290, cream, "number", 0.12, 85, 865);
+          line(title, 839, 100, cream, "display", 0.22, 85, 860);
+          const cols = Math.ceil(Math.sqrt(value * 1.6)),
+            gap = Math.min(210, 860 / cols);
+          for (let i = 0; i < value; i++) {
+            const x = 540 + ((i % cols) - (cols - 1) / 2) * gap,
+              y = 990 + Math.floor(i / cols) * gap;
+            ring(x, y, gap * 0.17, i < n ? gold : "#664883", gap * 0.32);
+          }
+          line(sub, 1650, 64, cream, "serif", 0.35, 85, 885);
+          return;
+        }
+        case "Biggest win":
+        case "Your biggest day":
+          bg(ink);
+          shot(225, 713);
+          rect(0, 938, 1080, 660, violet);
+          rect(0, 938, 1080 * p, 15, gold);
+          kicker(1090);
+          number(1350, 236);
+          caption(1470);
+          return;
+        case "Holding the line":
+        case "Your favourite ground":
+          bg("#073d35");
+          for (let j = 0; j < 7; j++)
+            rect(0, 240 + j * 207, 1080, 102, "#ffffff08");
+          ctx.strokeStyle = "#b1ffddaa";
+          ctx.lineWidth = 5;
+          ctx.strokeRect(62, 238, 956, 1444);
+          ctx.strokeRect(198, 238, 684, 224);
+          ctx.strokeRect(198, 1458, 684, 224);
+          rect(62, 960, 956 * p, 4, "#b1ffddaa");
+          ring(540, 960, 245, mint, 5, p);
+          kicker(630, mint);
+          number(1040, 229);
+          caption(1270);
+          return;
+        case "Longest run":
+        case "Your longest streak":
+          bg("#210e34");
+          for (let j = 0; j < value; j++) {
+            const w = 970 / value;
+            rect(
+              54 + j * w,
+              1560 - (240 + (630 * j) / value) * ease((j / value) * 0.58),
+              w * 0.84,
+              (240 + (630 * j) / value) * ease((j / value) * 0.58),
+              j === value - 1 ? gold : "#966aff",
+            );
+          }
+          line(label, 370, 72, lilac, "serif");
+          line(n, 675, 280, gold, "number");
+          line(title, 805, 95);
+          center(sub, 1680, 61, cream, "serif");
+          return;
+        case "Absolute cinema":
+        case "The architect":
+          bg("#35131c");
+          kicker(370);
+          film(496);
+          number(1340, 250, orange);
+          caption(1480);
+          return;
+        case "No room for error":
+        case "The all-rounder":
+          bg(ink);
+          rect(540, 0, 540 * p, 1920, violet);
+          rect(537, 230, 6, 1360, cream);
+          burst(540, 930, 380, orange, 38);
+          kicker(405);
+          number(1040, 287);
+          caption(1450);
+          return;
+        case "Sharing the love":
+        case "Company on the scoresheet":
+          bg(violet);
+          kicker(357);
+          number(692, 280, gold);
+          for (let j = 0; j < value; j++) {
+            const scale = Math.min(1, 6 / Math.ceil(value / 8)),
+              x = 540 + ((j % 8) - 3.5) * 115 * scale - 44 * scale,
+              y = 800 + Math.floor(j / 8) * 100 * scale;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(
+              scale * ease((j / value) * 0.5),
+              scale * ease((j / value) * 0.5),
+            );
+            ctx.fillStyle = j % 3 ? cream : gold;
+            ctx.beginPath();
+            for (const [u, v] of [
+              [0, 14],
+              [26, 0],
+              [44, 13],
+              [62, 0],
+              [88, 14],
+              [78, 38],
+              [67, 34],
+              [67, 79],
+              [21, 79],
+              [21, 34],
+              [10, 38],
+            ])
+              ctx.lineTo(u, v);
+            ctx.fill();
+            ctx.restore();
+          }
+          caption(1500);
+          return;
+        case "The century":
+        case "You took charge":
+          flow(phase, 1);
+          rect(0, 0, 1080, 1920, "#19082b75");
+          burst(540, 906, 457, ink, 52);
+          kicker(350);
+          number(985, 213, gold);
+          caption(1510);
+          return;
+        case "The fortress":
+        case "When you scored":
+        case "The provider":
+          return dial();
+        case "Purple patch":
+        case "Peak form":
+          bg("#251048");
+          rect(76, 430, 928, 1020, cream);
+          rect(76, 430, 928, 235, lilac);
+          for (let j = 0; j < 8; j++) rect(150 + j * 110, 392, 17, 98, orange);
+          kicker(592, ink);
+          number(1060, 300, violet);
+          center(title, 1270, 90, ink);
+          center(sub, 1610, 68, cream, "serif");
+          return;
+        case "Better together":
+          bg("#171027");
+          for (let j = 0; j < 2; j++)
+            ring(
+              540 + (j ? 1 : -1) * (410 - 227 * p),
+              931,
+              272,
+              j ? orange : lilac,
+              60,
+            );
+          kicker(410);
+          ring(540, 931, 111, ink, 25);
+          number(977, 115);
+          caption(1460);
+          return;
+        case "They might remember you":
+        case "Favourite opponent":
+        case "A tough matchup":
+          bg(ink);
+          shot(300, 895);
+          fade(600, 1195, "#140d2000", ink);
+          rect(0, 1195, 1080 * p, 280, orange);
+          line(label, 1122, 74, cream, "serif");
+          center(n, 1410, 193, ink, "number");
+          caption(1600);
+          return;
+        default:
+          flow(phase, 2);
+          rect(0, 0, 1080, 1920, "#140d2077");
+          kicker(590);
+          number(1030, 215);
+          caption(1300);
+      }
+    }
+    poster();
     rect(0, 0, 1080, 1920, grain);
     if (crest.naturalWidth) ctx.drawImage(crest, 58, 80, 113, 113);
     line("BENCHWARMERS FC", 150, 34, fg, "small", 0, 198, 490);
