@@ -306,7 +306,7 @@ function matchHistory(rows) {
       const [g,a] = contributionTotals(entries);
       return `<div class="contribution-game">
         <div><small>${date(m.date)} · ${esc(m.format)}</small>
-        <div>vs ${esc(m.opponent || "Unknown opponent")}</div></div>
+        <a href="${matchURL(m)}">vs ${esc(m.opponent || "Unknown opponent")} →</a></div>
         <b>${m.for}–${m.against}${m.penalties ? " (" + esc(m.penalties) + ")" : ""}</b>
         <span>${g} goal${g===1?"":"s"} · ${a} assist${a===1?"":"s"}</span>
       </div>`;

@@ -18,9 +18,9 @@ function latestStories() {
     .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
   const picks = [
     items.find(i=>i.source==="Instagram"),
-    items.find(i=>i.href==="#results"),
+    items.find(i=>i.source==="Full time"),
     next && {label:"Next fixture · "+date(next.date),title:"Benchwarmers FC vs "+next.opponent,
-      href:"#upcoming",format:next.format,art:"VS",caption:next.time || "Coming up"},
+      href:matchURL(next),format:next.format,art:"VS",caption:next.time || "Coming up"},
     items.find(i=>i.source==="BWM")
   ].filter(Boolean);
   const seen = new Set();
