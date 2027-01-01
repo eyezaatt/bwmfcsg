@@ -263,11 +263,11 @@ function render(animateRanks = false) {
   let body = "";
   switch (key) {
     case "match": body = matchPage(game); break;
-    case "news": body = igRoute ? instagramArticle(location.hash) : story ? newsArticle(story) : newsIndex(false); break;
+    case "news": body = igRoute ? instagramArticle(location.hash) : story ? newsArticle(story) : wrappedBanner() + newsIndex(false); break;
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
-      body = benchHub() + homePage(results, upcoming) + kitShowcase();
+      body = wrappedBanner() + benchHub() + homePage(results, upcoming) + kitShowcase();
       break;
     case "fixtures":
     case "results":
