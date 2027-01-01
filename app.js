@@ -165,6 +165,11 @@ function select(label, values, current) {
     .join("")}</select>`;
 }
 function leaderboard(limit) {
+  const more = limit ? '<a href="#players">Full leaderboard <span>→</span></a>' : "";
+  return `<section class="leaderboard">${rankings(limit)}${more}</section>`;
+}
+
+function rankings(limit) {
   const totals = new Map();
   for (const r of data.players.filter(selected)) {
     if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
@@ -204,13 +209,10 @@ function leaderboard(limit) {
           .slice(0, limit)
           .map(([name, n], i) => {
             if (i === 0 || sorted[i - 1][1] !== n) rank = i + 1;
-            if (limit) {
-              const avatar = portrait(name) || `<span class="portrait initial">${esc(name.charAt(0))}</span>`;
-              return `<li data-entry="${esc(name)}"><b>${String(rank).padStart(2,"0")}</b>${avatar}
-                <span class="comparison-name">${esc(name)}<span class="score-track" aria-hidden="true"><span style="width:${100*n/sorted[0][1]}%"></span></span></span>
-                <strong>${n}</strong></li>`;
-            }
-            return `<li data-entry="${esc(name)}"><b>${rank}</b>${portrait(name)} ${esc(name)} <strong>${n}</strong></li>`;
+            const avatar = portrait(name) || `<span class="portrait initial">${esc(name.charAt(0))}</span>`;
+            return `<li data-entry="${esc(name)}"><b>${String(rank).padStart(2,"0")}</b>${avatar}
+              <span class="comparison-name">${esc(name)}<span class="score-track" aria-hidden="true"><span style="width:${100*n/sorted[0][1]}%"></span></span></span>
+              <strong>${n}</strong></li>`;
           })
           .join("") +
         "</ol>"

@@ -71,6 +71,25 @@ function homeStats(rows) {
     (a, b) => b.g - a.g || a.name.localeCompare(b.name),
   );
 }
+function resultSummary(m) {
+  const name = m.opponent === "N/A" ? "Opponent unlisted" : m.opponent;
+  const initials = name.split(/\s+/).map(word => word[0]).join("").slice(0,3).toUpperCase();
+  const credits = [["Goals", m.scorers], ["Assists", m.assists]]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<div><b>${label}</b><span>${esc(value.replace(/\bx(\d+)/gi,"×$1"))}</span></div>`).join("");
+  const info = [date(m.date), m.season, m.time].filter(Boolean).join(" · ");
+  return `<div data-entry="${esc(m.opponent + "|" + m.date)}">
+    <div class="result-board">
+      <div class="result-meta"><span>${esc(info)}</span><b>FT · ${esc(outcomeOf(m))}</b></div>
+      <div class="result-team"><img src="crest.svg" alt=""><span>Benchwarmers FC</span><b>${esc(m.for)}</b></div>
+      <div class="result-team"><i aria-hidden="true">${esc(initials)}</i><span>${esc(name)}</span><b>${esc(m.against)}</b></div>
+      ${m.penalties ? `<div class="result-pens">${esc(m.penalties)}</div>` : ""}
+    </div>
+    ${credits ? `<div class="result-credits">${credits}</div>` : ""}
+    <div class="result-foot"><span>${esc(m.venue)}</span><a href="${matchURL(m)}">Match page →</a></div>
+  </div>`;
+}
+
 function homePage(results, upcoming) {
   const today = singaporeDay(),
     m = results[0],
@@ -120,10 +139,9 @@ function homePage(results, upcoming) {
   return `<div class="formats">${buttons(["11-A-Side", "5-A-Side"], format, "format")}</div>
  <div class="hub">
  <div class="pair">
- <section class="panel"><a href="#results">All results ↗</a><h2>Latest result</h2>
- ${m ? match(m) : "No results yet"}
- ${m?.scorers ? `<div><b>Goals</b> · ${esc(m.scorers)}</div>` : ""}
- ${m?.assists ? `<div><b>Assists</b> · ${esc(m.assists)}</div>` : ""}
+ <section class="panel latest-result">
+   <div class="result-heading"><h2>Latest result</h2><a href="#results">All results →</a></div>
+   ${m ? resultSummary(m) : "No results yet"}
  </section>
  <section class="panel"><a href="#upcoming">All fixtures ↗</a><h2>Next fixture</h2>
  ${next ? match(next) : "<p>Next fixture to be announced</p>"}
@@ -156,7 +174,7 @@ function homePage(results, upcoming) {
  <section><h2>Through the lens</h2><p>Photos of the week · From the club archive</p><div class="gallery">${[0, 1, 2].map((i) => photo((featured + i) % photos.length)).join("")}</div><a class="more" href="#media">All match photos ↗</a></section>
  <div class="pair"><section class="panel"><h2>26/27 kit colours</h2><div class="shirts"><div>Home</div><div>Away</div></div></section>
  ${facts.length ? `<section class="panel trivia"><h2>Did you know?</h2><p>${facts[dayIndex() % facts.length]}</p><a href="#records">Club records ↗</a></section>` : ""}</div>
- </div><section class="top-five">${leaderboard(5)}<a href="#players">Full leaderboard <span>→</span></a></section>`;
+ </div>${leaderboard(5)}`;
 }
 function activateHome() {
   const lead = page.querySelector(".lead");
