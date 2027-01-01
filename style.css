@@ -1,3 +1,4 @@
+/* Only italic faces are registered so font shorthands also use the real italics. */
 @font-face {
   font-family: "TeX Gyre Termes";
   src: url("termes-italic.otf") format("opentype");
@@ -16,18 +17,6 @@
   font-family: "Integral CF";
   src: url("integral-medium.woff") format("woff");
   font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TeX Gyre Termes";
-  src: url("termes-regular.otf") format("opentype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TeX Gyre Termes";
-  src: url("termes-bold.otf") format("opentype");
-  font-weight: 700;
   font-display: swap;
 }
 html { font-synthesis-weight: none; }
