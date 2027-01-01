@@ -174,7 +174,7 @@ function homePage(results, upcoming) {
  <section><h2>Through the lens</h2><p>Photos of the week · From the club archive</p><div class="gallery">${[0, 1, 2].map((i) => photo((featured + i) % photos.length)).join("")}</div><a class="more" href="#media">All match photos ↗</a></section>
  <div class="pair"><section class="panel"><h2>26/27 kit colours</h2><div class="shirts"><div>Home</div><div>Away</div></div></section>
  ${facts.length ? `<section class="panel trivia"><h2>Did you know?</h2><p>${facts[dayIndex() % facts.length]}</p><a href="#records">Club records ↗</a></section>` : ""}</div>
- </div><section class="top-five">${leaderboard(5)}<a href="#players">Full leaderboard <span>→</span></a></section>`;
+ </div>${leaderboard(5)}`;
 }
 function activateHome() {
   const lead = page.querySelector(".lead");
