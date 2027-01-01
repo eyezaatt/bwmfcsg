@@ -1,6 +1,48 @@
 // Add new stories at the top. Keep published slugs stable for shared links.
 const clubNews = [
   {
+    slug: "happy-new-year-2027",
+    published: "2027-01-01",
+    title: "Happy 2027 from the Bench!",
+    category: "New Year",
+    cover: "news/55705965589.jpg",
+    photo: "55705965589",
+    alt: "Benchwarmers players gathered around the tactics board before kick-off",
+    paragraphs: [
+      "Who’s in for the first game of 2027?",
+      "It’s a small question, but it’s how we get a team together. Someone sorts out a pitch. Someone brings the ball. Someone knows a keeper who might be free. And before long, we’re all standing on the touchline asking who’s got the bibs.",
+      "To everyone who made time for Benchwarmers last year, thank you. That goes for the players who filled in at short notice, the teams who gave us a game, the people behind the camera and everyone who came down to watch.",
+      "This June, BWM turns four. If you’ve been with us since 2023, we’re glad you’re still here. If you’re pulling on the shirt for the first time this year, save us a spot next to you on the bench.",
+      "Happy New Year to you and your families. See you on the pitch!",
+      "With love, Benchwarmers FC Singapore"
+    ],
+    related: { href: "#news/2026-recap", label: "Look back at 2026" }
+  },
+  {
+    slug: "2026-recap",
+    published: "2026-12-31",
+    title: "2026 in review: A century of goals",
+    category: "Year in review",
+    cover: "news/55435387348.jpg",
+    photo: "55333839352",
+    alt: "Three teammates in white shirts laughing together on the touchline",
+    caption: "14 June · A laugh on the sidelines against Osveta United",
+    paragraphs: [
+      "We started 2026 with five goals at Bedok Green. By the time we returned there in December to face Cobra Kai FC, we had 97. Three more would take us to a hundred. As it turned out, we needed four to win.",
+      "That January opener was a 5–0 win over Imperium FC. Defeats to Just Vibes FC and Brunch FC followed before a frantic five-a-side game at Pasir Ris Sports Centre on 26 April. Imran scored five of our nine in a 9–7 win over Sengkang District FC.",
+      "Azimi scored four against Solace FC on 31 May, the day before BWM turned three. Two weeks later we beat Osveta United 4–2 at Bendemeer.",
+      { photo: "55419960448", alt: "Players contesting the ball in front of the goal", caption: "25 July · Benchwarmers 3–3 Dominatrix at Dunman" },
+      "July gave us two very different games. Aryan scored six in a 15–2 win over Pasir Ris Utd at North Vista. Eighteen days later, he scored twice more, but we had to share the spoils with Dominatrix.",
+      { photo: "55435387348", alt: "A player in white reaching for the ball as an opponent challenges", caption: "1 August · Back at Dunman for a 6–3 win over Turtles FC" },
+      "The clean sheets deserve a mention too. We followed a 14–0 win over Osveta United in September with an 8–0 win over OneTonMee FC in October. Two games, 22 goals and nothing conceded.",
+      { photo: "55704786187", alt: "Two Benchwarmers players walking together in purple", caption: "13 December · Back at Bedok Green to face Cobra Kai FC" },
+      "And those four goals we needed? Afsal and Hafiz scored two apiece. Aqil set up two, with Aart and Hamdhany providing the other assists. That 4–3 win took us to 101 goals across both formats.",
+      "One last look back takes us to 27 December. Izzat Razali was there with his camera for our game against Blue Jay Team 89. We’ll leave the last word on 2026 to the photos.",
+      { photo: "55730370633", alt: "A smiling player in purple standing with teammates on the pitch", caption: "27 December · Matchday smiles against Blue Jay Team 89" }
+    ],
+    related: { href: flickr + "albums/72177720337758104/", label: "View the Blue Jay Team 89 album" }
+  },
+  {
     slug: "aart-signs",
     published: "2026-12-31",
     title: "Goalkeeper Aart joins Benchwarmers FC",
@@ -28,11 +70,19 @@ function newsIndex(home) {
     </a>`).join("")}</section>`;
 }
 
+function storyPhoto({photo, alt, caption}) {
+  return `<figure class="story-photo">
+    <img src="news/${photo}.jpg" width="1024" height="683" alt="${esc(alt)}">
+    <figcaption>${caption ? esc(caption) + " · " : ""}<a href="${flickr}${photo}/">© Izzat Razali</a></figcaption>
+  </figure>`;
+}
+
 function newsArticle(item) {
   return `<article class="news-story"><a href="#news">← Club news</a>
-    <small>${esc(item.category)}</small><h1>${esc(item.title)}</h1>
-    <img src="${item.action}" alt="${esc(item.alt)}">
-    ${item.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
+    <small>${esc(item.category)} · ${date(item.published)}</small><h1>${esc(item.title)}</h1>
+    ${item.photo ? storyPhoto(item) : `<img src="${item.action}" alt="${esc(item.alt)}">`}
+    ${item.paragraphs.map(p => typeof p === "string" ? `<p>${esc(p)}</p>` : storyPhoto(p)).join("")}
+    ${item.related ? `<a class="more" href="${esc(item.related.href)}">${esc(item.related.label)} →</a>` : ""}
     ${item.player ? `<a class="more" href="#squad/${encodeURIComponent(item.player)}">Meet ${esc(item.player)} →</a>` : ""}
   </article>`;
 }
