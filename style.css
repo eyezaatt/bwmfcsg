@@ -19,9 +19,15 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "DM Sans";
-  src: url("dm-sans.woff") format("woff");
-  font-weight: 100 1000;
+  font-family: "TeX Gyre Termes";
+  src: url("termes-regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TeX Gyre Termes";
+  src: url("termes-bold.otf") format("opentype");
+  font-weight: 700;
   font-display: swap;
 }
 html { font-synthesis-weight: none; }
@@ -29,10 +35,10 @@ html { font-synthesis-weight: none; }
   box-sizing: border-box;
 }
 :root {
-  --font: "DM Sans", system-ui, sans-serif;
-  --display: "Integral CF", var(--font);
+  --font: "TeX Gyre Termes", serif;
+  --display: "Integral CF", sans-serif;
   --medium: var(--font);
-  --reading: "Helvetica Neue", Helvetica, sans-serif;
+  --reading: var(--font);
   --purple: #4f2b84;
   --gold: #e2b444;
   --away: #5c29a0;
@@ -1579,7 +1585,7 @@ nav, .season-band b, li strong, dd {
   font-weight: 500;
   letter-spacing: 0;
 }
-nav { font-size: clamp(14px, 1.1vw, 18px); }
+#links { font-size: clamp(17px, 1.35vw, 21px); }
 #links.open { font-size: 19px; }
 #links > a, #links > details > summary { font: inherit; font-weight: 700; line-height: 1.25; letter-spacing: inherit; }
 nav a, nav summary { font-weight: 700; }
@@ -2152,7 +2158,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .bench-cover span,.bench-cover small {position:absolute;background:#210f39eb;color:white;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;font:500 11px var(--font)}
 .bench-cover small {left:auto;right:4px;bottom:4px;font-size:10px;padding:3px}
 .bench-meta {color:#633998;margin:15px 0 7px;font:500 12px var(--font)}
-.bench-grid strong {text-wrap:balance;font:750 clamp(16px,1.5vw,22px)/1.3 var(--medium)}
+.bench-grid strong {display:block;text-wrap:balance;font:italic 700 clamp(21px,1.85vw,27px)/1.1 var(--font)}
 .bench-grid a:hover strong {text-decoration:underline}
 [data-more-bench] {display:block;margin:26px auto}
 @media(max-width:960px){.bench-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2208,12 +2214,25 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   font-family:var(--display);
   font-weight:500;
 }
-.content h3, .film strong, .player-tile strong, .top-five li .comparison-name,
+.content h3, .film strong, .player-tile strong,
 .match strong, .game summary strong, .game-credits b, .fixture-link {
   font-weight:750;
   letter-spacing:-.015em;
 }
 .tabs button, .formats button, .filters select, .bench-meta, .game-tools button,
 .game-tools a, .game-hero strong, .match-info a, .more {font-weight:700}
-.bench-meta {font-size:13px}
-.bench-hub button {font-size:14px}
+.bench-meta, .lead-copy small, small {font-weight:400}
+.bench-meta {font-size:15px}
+.tabs button:not(.top-five *), .filters select:not(.top-five *), .formats button, .bench-hub button {font-size:16px}
+
+/* Termes tracking, with the original Integral leaderboard kept intact. */
+body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.top-five,.top-five *) {
+  letter-spacing:-.025em;
+}
+.top-five {
+  --font:var(--display);
+  --medium:var(--display);
+  font-family:var(--display);
+  letter-spacing:normal;
+}
+.top-five .tabs button, .top-five .filters select {font-weight:500}
