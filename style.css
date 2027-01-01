@@ -13,17 +13,24 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Integral CF Medium";
+  font-family: "Integral CF";
   src: url("integral-medium.woff") format("woff");
   font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Integral CF";
+  src: url("integral-bold.woff") format("woff");
+  font-weight: 700;
   font-display: swap;
 }
 * {
   box-sizing: border-box;
 }
 :root {
-  --medium: "Integral CF Medium", var(--font);
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Integral CF", sans-serif;
+  --medium: var(--font);
+  --reading: "Helvetica Neue", Helvetica, sans-serif;
   --purple: #4f2b84;
   --gold: #e2b444;
   --away: #5c29a0;
@@ -31,7 +38,7 @@
 }
 body {
   margin: 0;
-  font: 16px var(--font);
+  font: 500 15px/1.45 var(--font);
   color: #171421;
   background: #f6f5fa;
 }
@@ -50,6 +57,7 @@ li {
   align-items: center;
   gap: 14px;
 }
+.filters {flex-wrap:wrap;max-width:100%}
 .row {
   justify-content: space-between;
 }
@@ -147,6 +155,9 @@ h3 {
   margin: 0;
 }
 h1 {
+  font-family:"Integral News",var(--font);
+  font-weight:800;
+  font-style:oblique;
   margin-top: 18px;
 }
 h1 img {
@@ -280,7 +291,7 @@ dd {
 button,
 select {
   cursor: pointer;
-  font: bold 14px var(--font);
+  font: 500 13px var(--font);
   border-radius: 6px;
   background: white;
   color: var(--purple);
@@ -851,7 +862,7 @@ nav details:has([aria-current]) summary {
   margin-top: 1.2cqw;
   letter-spacing: -0.03em;
   line-height: 1.02;
-  font: 500 2.5cqw/1.19 var(--medium);
+  font: oblique 800 2.5cqw/1.19 "Integral News",var(--font);
   text-transform: none;
   color: white;
   text-decoration: underline;
@@ -1069,7 +1080,7 @@ nav details:has([aria-current]) summary {
   margin-top: 38px;
 }
 .month h2 {
-  font: 500 24px/1.2 var(--medium);
+  font: 700 24px/1.2 var(--medium);
   letter-spacing: 0;
   gap: 12px;
   padding: 0 0 13px;
@@ -1564,7 +1575,7 @@ nav details:has([aria-current]) summary {
 }
 
 /* Medium for short labels, mixed case for longer reading. */
-nav, .hub h2, .season-band b, li strong, dd {
+nav, .season-band b, li strong, dd {
   font-family: var(--medium);
   font-weight: 500;
   letter-spacing: 0;
@@ -1573,7 +1584,7 @@ nav { font-size: clamp(12px, .93vw, 16px); }
 #links.open { font-size: 16px; }
 #links > a, #links > details > summary { font: inherit; font-weight: 500; line-height: 1.25; letter-spacing: inherit; }
 nav a, nav summary, .score b { font-weight: 500; }
-.players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 700; }
+.players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 500; }
 .players article strong { font-size: 20px; }
 .hub h2 { font-size: clamp(16px, 1.5vw, 24px); line-height: 1.25; }
 .season-band b { font-size: clamp(30px, 4vw, 56px); }
@@ -1653,7 +1664,7 @@ nav a, nav summary, .score b { font-weight: 500; }
 .team-heading{justify-content:space-between;padding:36px 0 24px;border-bottom:2px solid #eee8f7}
 .team-heading h1{margin:0}
 .team-heading + .content{padding-top:24px}
-.team-tools h2{margin-right:auto;font:500 21px var(--medium)}
+.team-tools h2{margin-right:auto;font:700 21px var(--medium)}
 .team-tools small{font:600 15px var(--font);letter-spacing:0;text-transform:none;color:#655977}
 .team-tools input,.team-tools select{min-width:0;margin:0;padding:12px;border:1px solid #d8cfe5;border-radius:9px;background:white;font:16px var(--font);color:#30154e}
 .team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:26px 0 50px}
@@ -1666,7 +1677,7 @@ nav a, nav summary, .score b { font-weight: 500; }
 @media(max-width:760px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team-tools h2{width:100%}.team-tools{gap:8px}.team-tools input{flex:1;width:120px}.team-tools select{width:38%}.team-heading{padding:24px 0 18px}.team-tools input,.team-tools select{padding:10px 6px;font-size:14px}}
 .position-note{color:var(--purple);font-weight:600}
 .unit{margin-top:32px}
-.unit h2{font:500 clamp(19px,3vw,30px) var(--medium)}
+.unit h2{font:700 clamp(19px,3vw,30px) var(--medium)}
 .unit h2 small{font:italic bold 22px "TeX Gyre Termes";color:var(--purple)}
 .team-grid .player-tile{aspect-ratio:3/4;border-radius:15px;box-shadow:0 7px 18px #2b144e33}
 .player-tile .frame img{top:37%}
@@ -1687,7 +1698,7 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .profile-badge{width:44%}
 .identity{padding:5%;font-size:clamp(14px,1.6vw,20px)}
 .identity span{font:italic bold 1.55em "TeX Gyre Termes";color:var(--cream)}
-.identity h1{font:italic 500 80px/1.25 var(--medium);margin:10px 0 26px;letter-spacing:-.055em;padding-right:.15em;overflow:visible}
+.identity h1{font:oblique 800 80px/1.25 "Integral News",var(--font);margin:10px 0 26px;letter-spacing:-.055em;padding-right:.15em;overflow:visible}
 .identity h1:after{content:"";display:block;background:var(--gold);height:6px;width:75px;margin-top:15px}
 .career,.season-line{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:20px 0;border-block:1px solid #ded6ec}
 .career div+div{border-left:1px solid #ded6ec}
@@ -1737,12 +1748,12 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 .film{display:block;min-width:0;text-decoration:none;color:#24153b;flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
 .film div{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;background:#4f2b84 url(away-pattern.svg) center/cover;border-radius:14px;color:white}
 .film img{position:absolute;width:100%;height:100%;object-fit:cover}
-.film i{position:absolute;bottom:9%;left:5%;background:#220d42eb;color:white;font:20px Arial;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.film i{position:absolute;bottom:9%;left:5%;background:#220d42eb;color:white;font:20px var(--font);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
 .film small{display:block;margin:15px 0 6px;color:var(--purple);font:500 14px var(--medium)}
 .film strong{font:bold clamp(18px,1.6vw,25px)/1.15 var(--font)}
 .film:hover strong{text-decoration:underline}
 .film:hover i,.tv-controls button:hover{background:var(--gold);color:black}
-.tv-controls button,#cinema button{width:44px;height:44px;border-radius:50%;padding:0;font:24px Arial;background:var(--purple);color:white;border:0;cursor:pointer}
+.tv-controls button,#cinema button{width:44px;height:44px;border-radius:50%;padding:0;font:24px var(--font);background:var(--purple);color:white;border:0;cursor:pointer}
 #cinema{width:min(94%,960px);padding:16px}
 #cinema iframe{display:block;border:0;width:100%;aspect-ratio:16/9;margin-top:14px}
 .watch{display:block;width:fit-content;margin:12px auto 20px;color:var(--purple);font-weight:bold}
@@ -1807,10 +1818,10 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
   color:white;padding:48px 0;
 }
 .store-banner i{font:italic 700 25px "TeX Gyre Termes";color:var(--cream)}
-.store-banner h1{font:500 clamp(32px,6vw,94px)/1.1 var(--medium);margin:12px 0 24px}
+.store-banner h1{font:oblique 800 clamp(32px,6vw,94px)/1.1 "Integral News",var(--font);margin:12px 0 24px}
 .store-banner b{color:var(--gold);font-weight:inherit}
 .store-banner strong,.kit-art small{font:500 13px var(--medium)}
-.shop h2,.kit h3{font:500 clamp(20px,2vw,32px) var(--medium);margin:0 0 22px}
+.shop h2,.kit h3{font:700 clamp(20px,2vw,32px) var(--medium);margin:0 0 22px}
 .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 .kit{overflow-wrap:anywhere}
 .kit-art{position:relative;padding-top:38px;background:#faf8f6;border-radius:14px;overflow:hidden}
@@ -1912,7 +1923,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 
 .kit-options,.kit-showcase,.kit-showcase>div{display:flex;align-items:center;justify-content:center;gap:8px}
 .kit-options{margin-top:12px}
-.kit-options button{padding:12px 10px;font:600 14px Arial;border:1px solid var(--purple);border-radius:24px;background:white;color:var(--purple);font-weight:bold;cursor:pointer}
+.kit-options button{padding:12px 10px;font:500 14px var(--font);border:1px solid var(--purple);border-radius:24px;background:white;color:var(--purple);font-weight:bold;cursor:pointer}
 .kit-options [aria-pressed=true]{background:var(--purple);color:white}
 .kit-showcase{background:var(--purple);color:white;padding:24px;border-radius:14px;margin-top:36px;gap:24px;font:500 clamp(16px,2vw,28px) var(--medium)}
 .kit-showcase>div{min-width:0;max-width:60%}
@@ -1949,7 +1960,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .compare-stat{grid-template-columns:1fr 2fr 1fr;text-align:center;font-size:clamp(11px,2vw,16px)}
 .compare-stat b,.contribution-game b{color:var(--purple);font-size:clamp(18px,3vw,28px)}
 .contribution-game{grid-template-columns:1fr auto 1fr;overflow-wrap:anywhere}
-.contribution-game small,.compare-box p{font:14px/1.5 Arial,sans-serif}
+.contribution-game small,.compare-box p{font:14px/1.5 var(--font)}
 .contribution-game span{text-align:right}
 @media(max-width:760px){
  .contribution-game{grid-template-columns:1fr auto;font-size:14px}
@@ -2066,7 +2077,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .club-news { margin-bottom: 32px }
 .news-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px }
 .news-heading :is(h1,h2), .news-story h1, .news-feature :is(h2,h3) {
-  font:oblique 800 clamp(24px,3vw,46px)/1.13 "Integral News",sans-serif; margin:0; text-transform:uppercase;
+  font:700 clamp(22px,3vw,44px)/1.13 var(--font); margin:0; text-transform:uppercase;
 }
 .news-heading a { font-size:14px }
 .news-feature {
@@ -2083,7 +2094,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .news-story { max-width:850px; margin:auto; padding-bottom:40px }
 .news-story small { margin:32px 0 12px; color:#593490 }
 .news-story img { width:100%; border-radius:16px; margin:24px 0 8px }
-.news-story p { line-height:1.65; margin-bottom:20px }
+.news-story p { font:400 17px/1.65 var(--reading); margin-bottom:20px }
 @media(max-width:680px){
   .news-feature { grid-template-columns:1fr }
   .news-feature img { height:220px }
@@ -2098,17 +2109,17 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   margin:32px auto;
   max-width:900px;
 }
-.top-five h2, .top-five li b, .top-five li strong {
-  font:oblique 800 22px "Integral News",sans-serif;
+.top-five li b, .top-five li strong {
+  font:500 22px var(--font);
   color:inherit;
 }
-.top-five h2 {font-size:clamp(23px,6vw,34px);margin:0;padding:0}
+.top-five h2 {color:white;font-size:clamp(23px,6vw,34px);margin:0;padding:0}
 .top-five h2:before {display:none}
-.top-five .filters {gap:12px;flex-wrap:wrap}
-.top-five select {background:transparent;color:var(--leader);padding:0;border:none;font:bold 13px Arial;min-height:40px}
+.top-five .filters {gap:12px}
+.top-five select {background:transparent;color:var(--leader);padding:0;border:none;font:500 12px var(--font);min-height:40px}
 .top-five option {color:#281048;background:white}
 .top-five .tabs {background:#ffffff14;border-radius:10px;padding:4px;gap:0;margin:14px 0}
-.top-five button {flex:auto;color:white;background:none;border:none;font:bold clamp(12px,3vw,15px) Arial;padding:12px 4px;border-radius:7px}
+.top-five button {flex:auto;color:white;background:none;border:none;font:500 clamp(11px,3vw,14px) var(--font);padding:12px 4px;border-radius:7px}
 .top-five button:hover {background:#ffffff18}
 .top-five button[aria-pressed=true] {background:var(--leader);color:#281048}
 .top-five ol {background:none;border:none;box-shadow:none;margin:0;border-radius:0}
@@ -2123,14 +2134,14 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .top-five li:first-child .score-track span {background:var(--leader)}
 .top-five > a {display:flex;justify-content:space-between;align-items:center;color:var(--leader);font:500 14px var(--medium);padding-top:18px;text-decoration:none}
 .top-five > a:hover {text-decoration:underline}
-.top-five > a span {color:inherit;font:24px Arial}
+.top-five > a span {color:inherit;font:24px var(--font)}
 @media(prefers-reduced-motion:no-preference){
   .score-track span {animation:score-fill .6s ease-out}
 }
 @keyframes score-fill {from {transform:scaleX(0)}}
 
 .bench-hub {margin: 16px 0 42px}
-.bench-hub h2 {font:oblique 800 clamp(22px,4vw,42px)/1.12 "Integral News",sans-serif}
+.bench-hub h2 {font:700 clamp(22px,4vw,42px)/1.12 var(--font)}
 .bench-hub .tabs {gap:6px;margin:18px 0 24px;flex-wrap:wrap}
 .bench-hub button {border-radius:30px;padding:11px 16px}
 .bench-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
@@ -2138,10 +2149,10 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .bench-cover {position:relative;overflow:hidden;border-radius:15px;aspect-ratio:16/10;background:#36185e}
 .bench-cover img {width:100%;height:100%;object-fit:cover}
 .bench-cover b {position:absolute;inset:0;display:grid;place-items:center;background:#280b49a8;color:#ffe096;font:oblique 800 clamp(38px,5vw,78px) "Integral News",sans-serif}
-.bench-cover span,.bench-cover small {position:absolute;background:#210f39eb;color:white;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;font:bold 12px Arial}
+.bench-cover span,.bench-cover small {position:absolute;background:#210f39eb;color:white;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;font:500 11px var(--font)}
 .bench-cover small {left:auto;right:4px;bottom:4px;font-size:10px;padding:3px}
-.bench-meta {color:#633998;margin:15px 0 7px;font:bold 13px Arial}
-.bench-grid strong {font:500 clamp(16px,1.5vw,22px)/1.3 var(--medium)}
+.bench-meta {color:#633998;margin:15px 0 7px;font:500 12px var(--font)}
+.bench-grid strong {font:700 clamp(16px,1.5vw,22px)/1.3 var(--medium)}
 .bench-grid a:hover strong {text-decoration:underline}
 [data-more-bench] {display:block;margin:26px auto}
 @media(max-width:960px){.bench-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2158,8 +2169,8 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   margin:0;border:0;border-radius:0;max-height:75svh;object-fit:contain}
 .ig-gallery iframe {height:680px;background:white}
 .ig-arrows {display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px}
-.ig-arrows button {font:22px Arial;border-radius:50%;width:44px;height:44px;padding:0}
-.ig-story .ig-body {white-space:pre-wrap;font:17px/1.65 Arial,sans-serif;margin:22px 0}
+.ig-arrows button {font:22px var(--font);border-radius:50%;width:44px;height:44px;padding:0}
+.ig-story .ig-body {white-space:pre-wrap;font:17px/1.65 var(--reading);margin:22px 0}
 .ig-story h2 {margin-top:44px}
 .ig-related {display:block;padding:18px 0;border-top:1px solid #ded6ed}
-.ig-story > a[target] {font:bold 16px Arial,sans-serif}
+.ig-story > a[target] {font:bold 16px var(--font)}
