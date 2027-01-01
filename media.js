@@ -101,7 +101,8 @@ function mediaCard(item) {
   const thumb = benchImage(item);
   const title = esc(item.title);
   const host = esc(new URL(item.url).hostname.replace(/^www\./, ""));
-  return `<a class="film" href="${esc(item.url)}" data-film="${id}" target="_blank" rel="noopener">
+  const route = instagramRoute(post);
+  return `<a class="film" href="${esc(route || item.url)}" ${route ? "" : `data-film="${id}" target="_blank" rel="noopener"`}>
     <div>${id ? `<span class="cover-label">${esc(item.opponent || item.section || "BWM TV")}</span><img loading="lazy" data-fallback="crest.svg" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i aria-hidden="true"></i>` : post ? `<span class="cover-label">${post.label}</span>${thumb ? `<img loading="lazy" data-fallback="pitch.webp" src="${esc(thumb)}" alt="">` : ""}<i aria-hidden="true"></i>` : `<span>${host} ↗</span>`}</div>
     <small>${esc(item.section || "Inside BWM")}</small><strong>${title}</strong></a>`;
 }

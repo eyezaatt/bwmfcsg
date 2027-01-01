@@ -49,7 +49,7 @@ function benchItems() {
     const time = mediaTime(post,row);
     const day = Date.parse(row.published_at) ? new Date(time+28800000).toISOString().slice(0,10) : "";
     const source = post?.platform || (video ? "YouTube" : "Media");
-    items.push({ title:row.title, href:row.url, external:true, source, time, day,
+    items.push({ title:row.title, href:instagramRoute(post) || row.url, original:row.url, article:row.article, external:!instagramRoute(post), source, time, day,
       label:post?.label || source, topic:benchCategory(row.title,video),
       image:video ? "https://i.ytimg.com/vi/"+video+"/hqdefault.jpg" : benchImage(row) });
   }
@@ -77,7 +77,7 @@ function benchCards() {
   let results = 0;
   const items = all.filter(i=>{
     if (benchTopic==="All" && i.href==="#results" && ++results>3) return false;
-    if (!i.external || i.title === i.label) return true;
+    if (!i.original || i.title === i.label) return true;
     const key = i.title.toLowerCase();
     if (headlines.has(key)) return false;
     headlines.add(key);

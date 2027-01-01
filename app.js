@@ -61,7 +61,7 @@ function parse(key, csv) {
       "season,date,venue,format,opponent,score,result,scorers,assists"
   )
     throw Error("Invalid Website Feed");
-  if (key === "media" && !["title,url,section,featured,match_date,opponent","title,url,section,featured,match_date,opponent,published_at,thumbnail"].includes(result.meta.fields.join(",")))
+  if (key === "media" && !["title,url,section,featured,match_date,opponent","title,url,section,featured,match_date,opponent,published_at,thumbnail","title,url,section,featured,match_date,opponent,published_at,thumbnail,article"].includes(result.meta.fields.join(",")))
     throw Error("Invalid Media Feed");
   const required = fields[key].split(" ");
   if (
@@ -133,7 +133,7 @@ async function refresh() {
       }
     }),
   );
-  render();
+  if (!page.querySelector(".ig-story .ig-gallery")) render();
   setTimeout(refresh, 300000);
 }
 function match(m) {
@@ -245,10 +245,11 @@ function render(animateRanks = false) {
   const oldRanks = animateRanks === true ? rankPositions() : null;
   const profile = location.hash.startsWith("#squad/");
   const story = clubNews.find(item => location.hash === "#news/" + item.slug);
-  const key = story ? "news" : profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
+  const igRoute = /^#news\/ig-[\w-]+$/.test(location.hash);
+  const key = igRoute || story ? "news" : profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
-  document.title = (story?.title || routes[key]) + " | Benchwarmers FC Singapore";
+  document.title = (story?.title || (igRoute && instagramArchive().find(i=>i.href===location.hash)?.title) || routes[key]) + " | Benchwarmers FC Singapore";
   links.innerHTML = navigation(key);
   const matches = data.matches
       .filter(selected)
@@ -257,7 +258,7 @@ function render(animateRanks = false) {
     upcoming = matches.filter((m) => !played(m));
   let body = "";
   switch (key) {
-    case "news": body = story ? newsArticle(story) : newsIndex(false); break;
+    case "news": body = igRoute ? instagramArticle(location.hash) : story ? newsArticle(story) : newsIndex(false); break;
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
