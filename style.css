@@ -704,7 +704,9 @@ li .portrait {
   }
   nav details div {
     position: static;
-    background: var(--purple);
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 0 6px;
     width: 100%;
   }
   nav summary {
