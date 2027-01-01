@@ -1,52 +1,32 @@
 #page button.wrap26-open {
-  width: 100%;
   display: flex;
-  align-items: center;
+  width: 100%;
   justify-content: space-between;
+  align-items: center;
   text-align: left;
-  background: linear-gradient(105deg, #240b44, #6032ab);
-  color: #ffe490;
+  background:
+    linear-gradient(90deg, #110919 3%, #160a22b3 44%, #190a2433),
+    url(news/55705965589.jpg) center 47% / cover;
+  color: #fff9ea;
   border: 0;
-  padding: 1.4em;
+  padding: 1.15em 0.85em;
   margin: 1em 0;
-  border-radius: 16px;
-  position: relative;
-  overflow: hidden;
-  font: 500 clamp(16px, 3vw, 34px) "Integral CF";
   cursor: pointer;
+  font: 500 clamp(22px, 4vw, 56px)/1 "Integral CF";
+  letter-spacing: -0.04em;
 }
-#page button.wrap26-open:before {
-  content: "";
-  position: absolute;
-  right: 5%;
-  width: 35%;
-  aspect-ratio: 1;
-  border: 1.6em dashed #b18aff65;
-  border-radius: 50%;
-  animation: orbit26 40s linear infinite;
-}
-@keyframes orbit26 {
-  to {
-    transform: rotate(360deg);
-  }
-}
-#page button.wrap26-open span {
-  position: relative;
-}
-#page button.wrap26-open small {
+#page .wrap26-open small {
   display: block;
-  color: white;
-  font: italic 400 0.85em "TeX Gyre Termes";
+  color: #ffda65;
+  font: italic 400 1.1em/1 "TeX Gyre Termes";
   text-transform: none;
-  letter-spacing: 0;
 }
-#page button.wrap26-open b {
-  position: relative;
-  background: #ffe490;
-  color: #230e43;
-  padding: 0.65em 1em;
-  border-radius: 3em;
-  font-size: 0.78em;
+#page .wrap26-open b {
+  font: italic 700 0.73em "TeX Gyre Termes";
+  color: #fff9ea;
+}
+#page .wrap26-open:hover b {
+  color: #ffda65;
 }
 body:has(#wrap26[open]) {
   overflow: hidden;
@@ -88,10 +68,10 @@ body:has(#wrap26[open]) {
   min-width: 0;
   flex: auto;
   cursor: pointer;
-  background: #372552;
+  background: transparent;
   color: white;
   border: 0;
-  border-radius: 24px;
+  border-radius: 4px;
   min-height: 44px;
   padding: 0 10px;
   font: 600 14px Arial;
@@ -100,7 +80,7 @@ body:has(#wrap26[open]) {
   flex: none;
 }
 #wrap26 #save26 {
-  background: #ffe490;
+  background: #ffda65;
   color: #201035;
 }
 #wrap26 i {
@@ -112,12 +92,8 @@ body:has(#wrap26[open]) {
   content: "";
   display: block;
   height: 100%;
-  background: #ffe490;
+  background: #ffda65;
   transform-origin: left;
   transform: scaleX(var(--done));
 }
-@media (prefers-reduced-motion: reduce) {
-  #page button.wrap26-open:before {
-    animation: none;
-  }
-}
+#wrap26 option {background:#10091c;color:white}

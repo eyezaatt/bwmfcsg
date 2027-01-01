@@ -5,7 +5,7 @@ function wrappedGames() {
 }
 function wrappedBanner() {
   return wrappedGames().length
-    ? '<button class="wrap26-open"><span>BWM Wrapped 2026<small>Your year on the pitch</small></span><b>Play →</b></button>'
+    ? '<button class="wrap26-open"><span>BWM 2026<small>Wrapped</small></span><b>Play →</b></button>'
     : "";
 }
 function wrappedStats() {
@@ -193,101 +193,177 @@ function openWrapped() {
     const [label, value, title, sub, src] = slides[index],
       photo = image(src);
     const t = ms / 1000,
-      ease = (delay) =>
-        1 - Math.pow(1 - Math.min(1, Math.max(0, (t - delay) / 0.78)), 4);
-    const [bg, ink, accent] = [
-      ["#401381", "#fff7ee", "#ffe282"],
-      ["#ffe282", "#261047", "#6228b9"],
-      ["#17092e", "#ffe282", "#bc99ff"],
-    ][index % 3];
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1080, 1920);
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(1080, 0);
-    ctx.lineTo(1080, 955);
-    ctx.lineTo(0, 1140);
-    ctx.closePath();
-    ctx.clip();
-    if (photo.naturalWidth) {
+      ease = (d) => 1 - (1 - Math.min(1, Math.max(0, (t - d) / 0.95))) ** 4;
+    const ink = "#140d20",
+      cream = "#fff9ea",
+      gold = "#ffda65",
+      purple = "#49208f";
+    const personal = !!pick.value,
+      cover = index === 0,
+      final = index === slides.length - 1;
+    const portrait = personal ? final || cover : index >= 6 && !final;
+    const score = !personal && label === "Biggest win";
+    const light = !cover && !portrait && !final && !score && index % 2 === 1;
+    const fg = light ? ink : cream,
+      accent = light ? purple : gold;
+    function rect(x, y, w, h, c) {
+      ctx.fillStyle = c;
+      ctx.fillRect(x, y, w, h);
+    }
+    function shot(y, h, focus = 0.5) {
+      if (!photo.naturalWidth) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, y, 1080, h);
+      ctx.clip();
       const scale =
-        Math.max(1080 / photo.width, 1140 / photo.height) *
-        (1.12 - 0.12 * ease(0) + t * 0.008);
+        Math.max(1080 / photo.width, h / photo.height) *
+        (1.01 + 0.08 * (1 - ease(0)) + t * 0.009);
+      const w = scale * photo.width,
+        height = scale * photo.height;
       ctx.drawImage(
         photo,
-        (1080 - photo.width * scale) / 2,
-        (1140 - photo.height * scale) / 2,
-        photo.width * scale,
-        photo.height * scale,
+        (1080 - w) * focus,
+        y + (h - height) * 0.36,
+        w,
+        height,
       );
+      ctx.restore();
     }
-    const shade = ctx.createLinearGradient(0, 0, 0, 1100);
-    shade.addColorStop(0, "#140523cf");
-    shade.addColorStop(0.45, "#24095d08");
-    shade.addColorStop(1, "#210546e6");
-    ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, 1080, 1140);
-    ctx.restore();
-    ctx.save();
-    ctx.translate(index % 2 ? 30 : 1030, 1280);
-    ctx.rotate(t * 0.24);
-    ctx.strokeStyle = accent;
-    ctx.globalAlpha = 0.22;
-    ctx.lineWidth = 48;
-    for (let i = 0; i < 9; i++) {
-      ctx.beginPath();
-      ctx.arc(0, 0, 130 + i * 90, i * 0.5, i * 0.5 + 4.7);
-      ctx.stroke();
-    }
-    ctx.restore();
-    function text(
-      str,
+    // Baseline masks uncover each line independently.
+    function line(
+      s,
       y,
       size,
-      color,
-      delay = 0,
-      italic = false,
-      width = 950,
-      x = 540,
+      color = fg,
+      type = "display",
+      delay = 0.15,
+      x = 60,
+      width = 960,
+      align = "left",
     ) {
-      const progress = ease(delay);
       ctx.save();
-      ctx.globalAlpha = progress;
+      ctx.font =
+        type === "serif"
+          ? "italic 400 " + size + 'px "TeX Gyre Termes"'
+          : type === "small"
+            ? "600 " + size + "px Arial"
+            : type === "number"
+              ? "800 " + size + 'px "Integral Digits","Integral CF"'
+              : "500 " + size + 'px "Integral CF"';
       ctx.fillStyle = color;
-      ctx.textAlign = "center";
-      ctx.font = italic
-        ? "italic 700 " + size + 'px "TeX Gyre Termes"'
-        : "number" === typeof str
-          ? "800 " + size + 'px "Integral Digits"'
-          : "500 " + size + 'px "Integral CF",sans-serif';
+      ctx.textAlign = align;
+      ctx.beginPath();
+      ctx.rect(0, y - size * 1.15, 1080, size * 1.42);
+      ctx.clip();
+      const p = ease(delay);
+      ctx.globalAlpha = p;
       ctx.fillText(
-        italic ? str : String(str).toUpperCase(),
+        type === "display" ? String(s).toUpperCase() : s,
         x,
-        y + 95 * (1 - progress),
+        y + (1 - p) * size * 1.5,
         width,
       );
       ctx.restore();
     }
-    if (crest.naturalWidth) ctx.drawImage(crest, 58, 60, 124, 124);
-    text("BWM   /   WRAPPED   2026", 142, 47, "white", 0, false, 760, 605);
-    ctx.save();
-    ctx.translate(540, 1048);
-    ctx.rotate(-0.17);
-    ctx.fillStyle = accent;
-    ctx.fillRect(-600, -74, 1200, 148);
-    text(label, 22, 66, bg, 0.08, false, 945, 0);
-    ctx.restore();
-    text(
-      typeof value === "number" ? Math.round(value * ease(0.23)) : value,
-      1440,
-      365,
-      ink,
-      0.17,
+    function fade(y, end, a, b) {
+      const g = ctx.createLinearGradient(0, y, 0, end);
+      g.addColorStop(0, a);
+      g.addColorStop(1, b);
+      rect(0, y, 1080, end - y, g);
+    }
+    const n =
+      typeof value === "number" ? Math.round(value * ease(0.18)) : value;
+    rect(0, 0, 1080, 1920, light ? cream : ink);
+    if (cover || portrait || final) {
+      shot(0, 1920, cover && !personal ? 0.65 : 0.5);
+      fade(0, 530, "#10091bd9", "#10091b00");
+      fade(750, 1920, "#13071d00", "#10051cff");
+      fade(1140, 1920, "#200b4000", "#140923f2");
+      if (cover && !personal) {
+        line("2026", 1410, 420, cream, "number", 0.12);
+        line("Wrapped", 1630, 245, gold, "serif", 0.44, 540, 960, "center");
+      } else if (final && !personal) {
+        line("Thank", 1400, 242, cream);
+        line("you.", 1610, 320, gold, "serif", 0.37);
+        line(sub, 1710, 60, cream, "serif", 0.54);
+      } else {
+        line(cover ? "Player edition" : label, 1230, 63, gold, "serif");
+        line(title, 1400, 170, cream, "display", 0.26);
+        rect(60, 1450, 960 * ease(0.34), 3, cream);
+        line(n, 1680, 230, gold, "number", 0.4, 60, 420);
+        line(
+          cover ? "Wrapped" : sub,
+          1650,
+          70,
+          cream,
+          "serif",
+          0.51,
+          1020,
+          520,
+          "right",
+        );
+      }
+    } else if (score) {
+      rect(0, 0, 1080, 1920, purple);
+      // A goal frame draws on behind the final score.
+      ctx.strokeStyle = "#ffffff38";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(60, 360, 960, 1200 * ease(0));
+      for (let j = 0; j < 16; j++)
+        rect(60 + j * 64, 360, 2, 1200 * ease(0.015 * j), "#ffffff16");
+      for (let j = 0; j < 19; j++)
+        rect(60, 360 + j * 64, 960 * ease(0.015 * j), 2, "#ffffff16");
+      line(label, 630, 110, gold, "serif", 0.1, 540, 900, "center");
+      line(n, 1110, 470, cream, "number", 0.24, 540, 925, "center");
+      line(title, 1300, 87, cream, "display", 0.38, 540, 890, "center");
+      line(sub, 1440, 62, gold, "serif", 0.5, 540, 900, "center");
+    } else {
+      const top = light ? 350 : 0;
+      shot(top, light ? 700 : 980);
+      if (!light) fade(0, 480, "#12061cce", "#12061c00");
+      rect(
+        0,
+        top,
+        1080,
+        (light ? 700 : 980) * (1 - ease(0)),
+        light ? cream : ink,
+      );
+      if (light) line(label, 302, 86, accent, "serif");
+      else line(label, 1100, 80, accent, "serif");
+      line(n, 1490, 430, accent, "number", 0.15);
+      line(title, 1625, 115, fg, "display", 0.34);
+      line(sub, 1725, 65, fg, "serif", 0.48);
+    }
+    if (crest.naturalWidth) ctx.drawImage(crest, 58, 80, 113, 113);
+    line("BENCHWARMERS FC", 150, 34, fg, "small", 0, 198, 490);
+    line(
+      cover ? "SINGAPORE" : "WRAPPED   /   2026",
+      150,
+      32,
+      fg,
+      "small",
+      0,
+      1020,
+      340,
+      "right",
     );
-    text(title, 1610, 140, ink, 0.34);
-    text(sub, 1735, 74, ink, 0.48, true);
-    text("@benchwarmersfcsg", 1850, 36, accent, 0.56);
+    rect(60, 1790, 960, 2, light ? "#140d2044" : "#ffffff66");
+    rect(60, 1789, (960 * (index + t / 6.2)) / slides.length, 5, accent);
+    line("@benchwarmersfcsg", 1857, 36, fg, "small", 0.18);
+    line(
+      String(index + 1).padStart(2, "0") +
+        "   /   " +
+        String(slides.length).padStart(2, "0"),
+      1857,
+      36,
+      fg,
+      "small",
+      0.18,
+      1020,
+      290,
+      "right",
+    );
   }
   function tick(now) {
     if (!box.open) return;
@@ -421,7 +497,7 @@ function openWrapped() {
   Promise.all([
     document.fonts.load('500 48px "Integral CF"'),
     document.fonts.load('800 48px "Integral Digits"', "2026"),
-    document.fonts.load('italic 700 48px "TeX Gyre Termes"'),
+    document.fonts.load('italic 400 48px "TeX Gyre Termes"'),
     image(slides[0][4]).decode(),
   ])
     .catch(() => {})
