@@ -58,7 +58,7 @@ function benchItems() {
     const key = [m.date,m.format,title].join("|");
     if (seen.has(key)) continue;
     seen.add(key);
-    items.push({ title, href:"#results", format:m.format, topic:"Matchday",
+    items.push({ title, href:matchURL(m), format:m.format, topic:"Matchday",
       source:"Full time", day:m.date, time:Date.parse(m.date), art:m.for+"–"+m.against,
       label:"Latest result · "+date(m.date), caption:"Full time" });
   }
@@ -76,7 +76,7 @@ function benchCards() {
   const headlines = new Set(all.filter(i=>i.source==="BWM").map(i=>i.title.toLowerCase()));
   let results = 0;
   const items = all.filter(i=>{
-    if (benchTopic==="All" && i.href==="#results" && ++results>3) return false;
+    if (benchTopic==="All" && i.source==="Full time" && ++results>3) return false;
     if (!i.original || i.title === i.label) return true;
     const key = i.title.toLowerCase();
     if (headlines.has(key)) return false;

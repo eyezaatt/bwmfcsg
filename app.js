@@ -137,7 +137,7 @@ async function refresh() {
   setTimeout(refresh, 300000);
 }
 function match(m) {
-  return `<article class="match" data-entry="${esc(m.opponent + "|" + m.date)}"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)} ${esc(m.penalties)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}</article>`;
+  return `<article class="match" data-entry="${esc(m.opponent + "|" + m.date)}"><small>${date(m.date)} · ${esc(m.season)} ${esc(m.time)} ${esc(m.penalties)}</small><strong>Benchwarmers FC <b>${played(m) ? m.for + " – " + m.against : "vs"}</b> ${esc(m.opponent)}</strong>${esc(m.venue)}<a class="fixture-link" href="${matchURL(m)}">Match page →</a></article>`;
 }
 function card(title, symbol, m, msg) {
   return `<section class="card"><h3>${icon(symbol)}${title}</h3>${m ? match(m) : empty(msg)}</section>`;
@@ -246,10 +246,12 @@ function render(animateRanks = false) {
   const profile = location.hash.startsWith("#squad/");
   const story = clubNews.find(item => location.hash === "#news/" + item.slug);
   const igRoute = /^#news\/ig-[\w-]+$/.test(location.hash);
-  const key = igRoute || story ? "news" : profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
+  const detail = location.hash.startsWith("#match/");
+  const game = detail && data.matches.find(m => matchURL(m) === location.hash);
+  const key = detail ? "match" : igRoute || story ? "news" : profile ? "squad" : Object.hasOwn(routes, location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
-  document.title = (story?.title || (igRoute && instagramArchive().find(i=>i.href===location.hash)?.title) || routes[key]) + " | Benchwarmers FC Singapore";
+  document.title = (detail ? (game ? "BWM vs " + game.opponent + " · " + date(game.date) : "Match centre") : story?.title || (igRoute && instagramArchive().find(i=>i.href===location.hash)?.title) || routes[key]) + " | Benchwarmers FC Singapore";
   links.innerHTML = navigation(key);
   const matches = data.matches
       .filter(selected)
@@ -258,6 +260,7 @@ function render(animateRanks = false) {
     upcoming = matches.filter((m) => !played(m));
   let body = "";
   switch (key) {
+    case "match": body = matchPage(game); break;
     case "news": body = igRoute ? instagramArticle(location.hash) : story ? newsArticle(story) : newsIndex(false); break;
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
@@ -316,7 +319,7 @@ function render(animateRanks = false) {
   }
   const centre = ["fixtures", "results", "upcoming"].includes(key);
   document.body.classList.toggle("match-page", centre);
-  const banner = key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
+  const banner = detail ? "" : key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
       ? leadStory()
