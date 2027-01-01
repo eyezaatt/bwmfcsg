@@ -869,37 +869,6 @@ nav details:has([aria-current]) summary {
   color: #ffe096;
   filter: drop-shadow(0 0 .23em color-mix(in srgb, var(--gold) 65%, transparent));
 }
-.year-art {
-  position: absolute;
-  left: 47cqw;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-5deg);
-  display: grid;
-  justify-items: center;
-  color: white;
-  filter: drop-shadow(0 6px 10px #21043888);
-}
-.year-art img {
-  width: 5.2cqw;
-}
-.year-art b {
-  font: 500 6cqw/1 var(--medium);
-  letter-spacing: -0.08em;
-  padding-right: 0.08em;
-  background: linear-gradient(
-    #fff3a7 15%,
-    #e2b444 48%,
-    #a96e0e 55%,
-    #ffe888 77%
-  );
-  background-clip: text;
-  color: transparent;
-}
-.year-art em {
-  font:
-    italic 700 2.9cqw/1 "TeX Gyre Termes",
-    serif;
-}
 .lead + .content {
   padding-top: min(5vw, 72px);
 }
@@ -971,19 +940,6 @@ nav details:has([aria-current]) summary {
   .lead-copy h1 {
     font-size: clamp(17px, 5vw, 29px);
     margin-top: 10px;
-  }
-  .year-art {
-    left: 19cqw;
-    top: 43cqw;
-  }
-  .year-art img {
-    width: 9cqw;
-  }
-  .year-art b {
-    font-size: 10cqw;
-  }
-  .year-art em {
-    font-size: 6cqw;
   }
   .features {
     grid-template-columns: 1fr;
@@ -1769,7 +1725,6 @@ a.player-tile:focus-visible{outline:4px solid var(--gold)}
 #cinema form a{padding-left:6px;font-weight:500;color:var(--purple)}
 .lead-copy h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;padding-inline:.1em}
 .lead-copy:after{content:"";position:absolute;inset:0 auto 0 0;width:100cqw}
-.lead-copy .year-art{pointer-events:none}
 @media(max-width:760px){.lead-copy h1{-webkit-line-clamp:4}}
 .lead .slide-nav{z-index:3}
 
