@@ -20,7 +20,7 @@ function latestStories() {
     items.find(i=>i.source==="Instagram"),
     items.find(i=>i.source==="Full time"),
     next && {label:"Next fixture · "+date(next.date),title:"Benchwarmers FC vs "+next.opponent,
-      href:matchURL(next),format:next.format,art:"VS",caption:next.time || "Coming up"},
+      href:matchURL(next),format:next.format},
     items.find(i=>i.source==="BWM")
   ].filter(Boolean);
   const seen = new Set();
@@ -45,8 +45,7 @@ function stories() {
   const attrs = benchLinks(story);
   return `<div class="photo lead-photo"><img data-fallback="pitch.webp" src="${esc(story.image || image.src)}" alt="">
     ${story.image ? "" : `<small>Club archive · © Izzat Razali</small>`}</div>
-    <a class="lead-copy" href="${esc(story.href)}" ${attrs}><div>${esc(story.label)}</div><h1>${esc(story.title)}</h1>
-    ${story.art ? `<div class="year-art" aria-hidden="true"><img src="crest.svg" alt=""><b>${esc(story.art)}</b><em>${esc(story.caption)}</em></div>` : ""}</a>
+    <a class="lead-copy" href="${esc(story.href)}" ${attrs}><div>${esc(story.label)}</div><h1>${esc(story.title)}</h1></a>
     ${list.length>1?`<div class="slide-nav"><button data-pause aria-label="Pause slideshow">Ⅱ</button><button aria-label="Previous story" data-turn="-1">←</button><small aria-live="off">${slide + 1} / ${list.length}</small><button aria-label="Next story" data-turn="1">→</button></div>`:""}`;
 }
 function leadStory() {
