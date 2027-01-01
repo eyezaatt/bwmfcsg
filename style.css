@@ -2211,3 +2211,7 @@ body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.l
 .result-credits div {display:grid;grid-template-columns:64px 1fr;align-items:baseline;overflow-wrap:anywhere}
 .result-credits b {color:var(--purple)}
 .result-foot {border-top:1px solid #e5dfef;padding-top:12px;margin-top:14px;color:#625972;font-size:16px}
+.news-story .story-photo {margin:24px 0}
+.news-story .story-photo img {display:block;height:auto;margin:0 0 10px}
+.story-photo figcaption {border-left:3px solid var(--gold);padding-left:10px;color:#564369;font:italic 15px/1.35 var(--reading)}
+.story-photo figcaption a {white-space:nowrap;color:var(--purple);font-weight:700}

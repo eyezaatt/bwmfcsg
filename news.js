@@ -5,10 +5,9 @@ const clubNews = [
     published: "2027-01-01",
     title: "Happy 2027 from the Bench!",
     category: "New Year",
-    cover: "news/55705965474.jpg",
-    action: "news/55705965474.jpg",
-    photo: "55705965474",
-    alt: "A Benchwarmers player lacing up his boots at the side of the pitch",
+    cover: "news/55705965589.jpg",
+    photo: "55705965589",
+    alt: "Benchwarmers players gathered around the tactics board before kick-off",
     paragraphs: [
       "Who’s in for the first game of 2027?",
       "It’s a small question, but it’s how we get a team together. Someone sorts out a pitch. Someone brings the ball. Someone knows a keeper who might be free. And before long, we’re all standing on the touchline asking who’s got the bibs.",
@@ -24,17 +23,22 @@ const clubNews = [
     published: "2026-12-31",
     title: "2026 in review: A century of goals",
     category: "Year in review",
-    cover: "news/55704786187.jpg",
-    action: "news/55704786187.jpg",
-    photo: "55704786187",
-    alt: "Two Benchwarmers players walking off the pitch together in purple",
+    cover: "news/55435387348.jpg",
+    photo: "55333839352",
+    alt: "Three teammates in white shirts laughing together on the touchline",
+    caption: "14 June · A laugh on the sidelines against Osveta United",
     paragraphs: [
-      "We went into our December game against Cobra Kai FC on 97 goals for the year. Three more would take us to 100. As it turned out, we needed four to win.",
-      "Afsal and Hafiz scored twice each at Bedok Green on 13 December. Aqil set up two, with Aart and Hamdhany providing the other assists. The 4–3 win took us to 101 goals across both formats, back at the same ground where we’d opened 2026 with a 5–0 win over Imperium FC.",
-      "Nine of those 101 came in a single five-a-side game. On 26 April at Pasir Ris Sports Centre, Imran scored five as we beat Sengkang District FC 9–7. After defeats to Just Vibes FC and Brunch FC, we were back to winning ways.",
-      "Then came a birthday and a few big hauls. Azimi scored four against Solace FC the day before BWM turned three. In July, Aryan went two better, scoring six in a 15–2 win over Pasir Ris Utd at North Vista.",
-      "The clean sheets deserve a mention too. We followed a 14–0 win over Osveta Utd in September with an 8–0 win over OneTonMee FC in October. Two games, 22 goals and nothing conceded.",
-      "One last look back takes us to 27 December and our game against Blue Jay Team 89. Izzat Razali was there with his camera. We’ll leave the last word on 2026 to the photos."
+      "We started 2026 with five goals at Bedok Green. By the time we returned there in December to face Cobra Kai FC, we had 97. Three more would take us to a hundred. As it turned out, we needed four to win.",
+      "That January opener was a 5–0 win over Imperium FC. Defeats to Just Vibes FC and Brunch FC followed before a frantic five-a-side game at Pasir Ris Sports Centre on 26 April. Imran scored five of our nine in a 9–7 win over Sengkang District FC.",
+      "Azimi scored four against Solace FC on 31 May, the day before BWM turned three. Two weeks later we beat Osveta United 4–2 at Bendemeer.",
+      { photo: "55419960448", alt: "Players contesting the ball in front of the goal", caption: "25 July · Benchwarmers 3–3 Dominatrix at Dunman" },
+      "July gave us two very different games. Aryan scored six in a 15–2 win over Pasir Ris Utd at North Vista. Eighteen days later, he scored twice more, but we had to share the spoils with Dominatrix.",
+      { photo: "55435387348", alt: "A player in white reaching for the ball as an opponent challenges", caption: "1 August · Back at Dunman for a 6–3 win over Turtles FC" },
+      "The clean sheets deserve a mention too. We followed a 14–0 win over Osveta United in September with an 8–0 win over OneTonMee FC in October. Two games, 22 goals and nothing conceded.",
+      { photo: "55704786187", alt: "Two Benchwarmers players walking together in purple", caption: "13 December · Back at Bedok Green to face Cobra Kai FC" },
+      "And those four goals we needed? Afsal and Hafiz scored two apiece. Aqil set up two, with Aart and Hamdhany providing the other assists. That 4–3 win took us to 101 goals across both formats.",
+      "One last look back takes us to 27 December. Izzat Razali was there with his camera for our game against Blue Jay Team 89. We’ll leave the last word on 2026 to the photos.",
+      { photo: "55730370633", alt: "A smiling player in purple standing with teammates on the pitch", caption: "27 December · Matchday smiles against Blue Jay Team 89" }
     ],
     related: { href: flickr + "albums/72177720337758104/", label: "View the Blue Jay Team 89 album" }
   },
@@ -66,12 +70,18 @@ function newsIndex(home) {
     </a>`).join("")}</section>`;
 }
 
+function storyPhoto({photo, alt, caption}) {
+  return `<figure class="story-photo">
+    <img src="news/${photo}.jpg" width="1024" height="683" alt="${esc(alt)}">
+    <figcaption>${caption ? esc(caption) + " · " : ""}<a href="${flickr}${photo}/">© Izzat Razali</a></figcaption>
+  </figure>`;
+}
+
 function newsArticle(item) {
   return `<article class="news-story"><a href="#news">← Club news</a>
     <small>${esc(item.category)} · ${date(item.published)}</small><h1>${esc(item.title)}</h1>
-    <img src="${item.action}" alt="${esc(item.alt)}">
-    ${item.photo ? `<a href="${flickr}${item.photo}/">Photo © Izzat Razali</a>` : ""}
-    ${item.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
+    ${item.photo ? storyPhoto(item) : `<img src="${item.action}" alt="${esc(item.alt)}">`}
+    ${item.paragraphs.map(p => typeof p === "string" ? `<p>${esc(p)}</p>` : storyPhoto(p)).join("")}
     ${item.related ? `<a class="more" href="${esc(item.related.href)}">${esc(item.related.label)} →</a>` : ""}
     ${item.player ? `<a class="more" href="#squad/${encodeURIComponent(item.player)}">Meet ${esc(item.player)} →</a>` : ""}
   </article>`;
