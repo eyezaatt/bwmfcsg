@@ -2050,6 +2050,12 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   .news-feature img { height:220px }
 }
 
+@font-face {
+  font-family: "Integral Digits";
+  src: url("integral-extrabold-digits.woff") format("woff");
+  font-weight: 800;
+  font-display: swap;
+}
 .leaderboard {
   --leader: #ffe093;
   background: linear-gradient(155deg,#492181,#190e31 48%) top / 100% min(100%, 640px) no-repeat #190e31;
@@ -2066,7 +2072,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .leaderboard h2 {color:white;font-size:clamp(23px,6vw,34px);margin:0;padding:0}
 .leaderboard h2:before {display:none}
 .leaderboard .filters {gap:12px}
-.leaderboard select {background:transparent;color:var(--leader);padding:0;border:none;font:500 12px var(--font);min-height:40px}
+.leaderboard .filters select {background:transparent;color:var(--leader);padding:0;border:none;font:italic 400 16px var(--reading);letter-spacing:-.025em;min-height:40px}
 .leaderboard option {color:#281048;background:white}
 .leaderboard .tabs {background:#ffffff14;border-radius:10px;padding:4px;gap:0;margin:14px 0}
 .leaderboard button {flex:auto;color:white;background:none;border:none;font:500 clamp(11px,3vw,14px) var(--font);padding:12px 4px;border-radius:7px}
@@ -2077,12 +2083,12 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .leaderboard li b {color:var(--leader);font-size:15px;min-width:25px}
 .leaderboard .portrait {border-radius:9px;width:48px;height:48px}
 .leaderboard .initial {display:grid;place-items:center;background:#e9defb;color:#542c85}
-.leaderboard li .comparison-name {color:white;flex:1;font:500 15px var(--medium);overflow-wrap:anywhere}
-.leaderboard li strong {min-width:2em;text-align:right}
+.leaderboard li .comparison-name {color:white;flex:1;font:italic 700 clamp(21px,2vw,24px)/1.15 var(--reading);letter-spacing:-.025em;overflow-wrap:anywhere}
+.leaderboard li strong {font:800 22px "Integral Digits",var(--display);min-width:2em;text-align:right}
 .score-track {display:block;margin-top:9px;border-radius:5px;background:#ffffff21}
 .score-track span {display:block;height:5px;border-radius:5px;background:#ac83fd;transform-origin:left}
 .leaderboard li:first-child .score-track span {background:var(--leader)}
-.leaderboard > a {display:flex;justify-content:space-between;align-items:center;color:var(--leader);font:500 14px var(--medium);padding-top:18px;text-decoration:none}
+.leaderboard > a {display:flex;justify-content:space-between;align-items:center;color:var(--leader);font:italic 700 18px var(--reading);letter-spacing:-.025em;padding-top:18px;text-decoration:none}
 .leaderboard > a:hover {text-decoration:underline}
 .leaderboard > a span {color:inherit;font:24px var(--font)}
 @media(prefers-reduced-motion:no-preference){
@@ -2153,7 +2159,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .game-day .game-hero h1 span {color:white}
 
 /* Reserve Integral for section titles and standout numbers. */
-.content h2, .score b, .season-band b, .leaderboard li strong, .match strong b,
+.content h2, .score b, .season-band b, .match strong b,
 .leaderboard li b, .game-record b, .career b, dd {
   font-family:var(--display);
   font-weight:500;
@@ -2169,7 +2175,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .bench-meta {font-size:15px}
 .tabs button:not(.leaderboard *), .filters select:not(.leaderboard *), .formats button, .bench-hub button {font-size:16px}
 
-/* Termes tracking, with the original Integral leaderboard kept intact. */
+/* Termes tracking, with leaderboard tracking set separately. */
 body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.leaderboard *,.player-tile,.player-tile *) {
   letter-spacing:-.025em;
 }
@@ -2179,7 +2185,7 @@ body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.l
   font-family:var(--display);
   letter-spacing:normal;
 }
-.leaderboard .tabs button, .leaderboard .filters select {font-weight:500}
+.leaderboard .tabs button {font-weight:500}
 
 /* Homepage result */
 .latest-result {container-type:inline-size;background:white;min-width:0}
