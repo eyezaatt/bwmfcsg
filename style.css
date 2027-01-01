@@ -746,10 +746,6 @@ li .portrait {
   outline: 3px solid var(--gold);
   background: #fff8e5;
 }
-nav details:has([aria-current]) summary {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
 .mast {
   display: flex;
   align-items: center;
@@ -1529,10 +1525,15 @@ nav, .season-band b, li strong, dd {
   font-weight: 500;
   letter-spacing: 0;
 }
-#links { font-size: clamp(17px, 1.35vw, 21px); }
-#links.open { font-size: 19px; }
-#links > a, #links > details > summary { font: inherit; font-weight: 700; line-height: 1.25; letter-spacing: inherit; }
-nav a, nav summary { font-weight: 700; }
+#links { font: 500 clamp(13px, 1vw, 17px)/1.25 var(--display); }
+#links.open { font-size: 17px; }
+#links :is(a,summary) { font: inherit; letter-spacing: normal; }
+#links details div { font-size: 13px; }
+#links [aria-current], #links details:has([aria-current]) summary { color: var(--gold); }
+#links :is(a,summary):is(:hover,:focus-visible) {
+  color: #ffe096;
+  text-shadow: 0 0 .5em color-mix(in srgb, var(--gold) 65%, transparent);
+}
 .players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 500; }
 .players article strong { font-size: 20px; }
 .hub h2 { font-size: clamp(16px, 1.5vw, 24px); line-height: 1.25; }
@@ -1560,14 +1561,7 @@ nav a, nav summary { font-weight: 700; }
   .lead:is(.paused,:hover,:focus-within)::before { animation-play-state: paused; }
   nav details[open] div, nav.open { animation: menu-in .21s ease-out; }
   nav summary img { transition: transform .2s ease; }
-  nav a, nav summary {
-    background-image: linear-gradient(var(--gold),var(--gold));
-    background-repeat: no-repeat;
-    background-size: 0 2px;
-    background-position: left bottom;
-    transition: background-size .24s ease,color .2s;
-  }
-  nav :is(a,summary):is(:hover,:focus-visible) { background-size: 100% 2px; }
+  #links :is(a,summary) { transition: color .2s, text-shadow .2s; }
   .frame img {transition: scale .4s ease;transform-origin: 0 0;}
   .frame:hover img {scale:1.055;}
 }
