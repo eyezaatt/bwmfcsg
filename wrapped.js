@@ -11,16 +11,45 @@ function wrappedBanner() {
 function wrappedStats() {
   const games = wrappedGames(),
     people = new Map();
+  const coverage = new Set();
+  function player(name) {
+    if (!people.has(name))
+      people.set(name, {
+        name,
+        goals: 0,
+        assists: 0,
+        total: 0,
+        log: new Map(),
+        played: new Set(),
+      });
+    return people.get(name);
+  }
+  for (const g of games) {
+    const squad = wrappedLineups[g.date];
+    if (
+      !squad ||
+      g.opponent.trim() !== squad.opponent ||
+      g.format !== "11-A-Side"
+    )
+      continue;
+    coverage.add(g);
+    for (const name of squad.names) player(name).played.add(g);
+  }
   for (const row of data.players) {
     const game = data.matches[row.matchIndex];
     if (!games.includes(game) || !(+row.goals || +row.assists)) continue;
-    const p = people.get(row.player) || {
-      name: row.player,
-      goals: 0,
-      assists: 0,
-      total: 0,
-      log: new Map(),
-    };
+    // Fixture-specific corrections also cover older cached feeds.
+    const name =
+      game.date === "2026-07-07" &&
+      game.opponent === "Pasir Ris Utd" &&
+      row.player === "Dylan"
+        ? "Dylan Christopher Liang"
+        : game.date === "2026-12-13" &&
+            game.opponent === "Cobra Kai FC" &&
+            row.player === "Hafiz"
+          ? "Hariz"
+          : row.player;
+    const p = player(name);
     p.goals += +row.goals;
     p.assists += +row.assists;
     p.total = p.goals + p.assists;
@@ -28,7 +57,6 @@ function wrappedStats() {
     stats.goals += +row.goals;
     stats.assists += +row.assists;
     p.log.set(game, stats);
-    if (p.total) people.set(p.name, p);
   }
   const leaders = (field) => {
     const max = Math.max(...Array.from(people.values(), (p) => p[field]));
@@ -126,13 +154,38 @@ function wrappedStats() {
   // Use the original feed index, so two fixtures on one date stay separate.
   const roster = [...people.values()];
   for (const p of roster) {
+    const apps = [...p.played];
+    p.apps = apps.length;
+    p.wins = apps.filter(won).length;
+    p.shutouts = apps.filter((g) => +g.against === 0).length;
+    p.winRate = p.apps ? pct(p.wins, p.apps) : "—";
+    const ratesKnown =
+      p.apps &&
+      ![...p.log.keys()].some((g) => coverage.has(g) && !p.played.has(g));
+    p.goalsPerGame = ratesKnown
+      ? (sum(apps, (g) => p.log.get(g)?.goals || 0) / p.apps).toFixed(2)
+      : "—";
+    p.assistsPerGame = ratesKnown
+      ? (sum(apps, (g) => p.log.get(g)?.assists || 0) / p.apps).toFixed(2)
+      : "—";
+    p.appearanceRun = 0;
+    p.unbeaten = 0;
+    let consecutive = 0,
+      undefeated = 0;
+    for (const g of coverage) {
+      consecutive = p.played.has(g) ? consecutive + 1 : 0;
+      p.appearanceRun = Math.max(p.appearanceRun, consecutive);
+      if (!p.played.has(g)) continue;
+      undefeated = outcomeOf(g) === "Loss" ? 0 : undefeated + 1;
+      p.unbeaten = Math.max(p.unbeaten, undefeated);
+    }
     p.active = games.filter((g) => p.log.has(g));
     p.scored = p.active.filter((g) => p.log.get(g).goals);
     p.braces = p.scored.filter((g) => p.log.get(g).goals === 2).length;
     p.hats = p.scored.filter((g) => p.log.get(g).goals >= 3).length;
     p.both = p.scored.filter((g) => p.log.get(g).assists).length;
     p.matches = p.active.length;
-    p.creation = Math.max(...p.active.map((g) => p.log.get(g).assists));
+    p.creation = Math.max(0, ...p.active.map((g) => p.log.get(g).assists));
     let streak = 0;
     p.streak = 0;
     for (const g of games) {
@@ -230,22 +283,47 @@ function wrappedStats() {
         shots[1],
       ]);
   }
+  if (coverage.size) {
+    const regulars = leaders("apps");
+    const most = regulars[0].apps;
+    club.push(
+      [
+        "On the team sheet",
+        roster.filter((p) => p.apps).length,
+        "Players featured",
+        sum(roster, (p) => p.apps) +
+          " appearances · " +
+          coverage.size +
+          " lineups",
+        shots[4],
+      ],
+      [
+        "Always there",
+        most,
+        regulars.length > 2
+          ? regulars.length + " players tied"
+          : regulars.map((p) => p.name).join(" & "),
+        "Most appearances in recorded lineups",
+        shots[0],
+      ],
+    );
+  }
   const pairs = [];
   roster.forEach((p, i) =>
     roster.slice(i + 1).forEach((q) => {
       pairs.push({
         names: p.name + " & " + q.name,
-        n: p.active.filter((g) => q.log.has(g)).length,
+        n: [...p.played].filter((g) => q.played.has(g)).length,
       });
     }),
   );
   const pair = peak(pairs, (x) => x.n);
-  if (pair?.n)
+  for (const duo of pairs.filter((x) => x.n && x.n === pair?.n))
     club.push([
       "Better together",
       pair.n,
-      pair.names,
-      "Matches where both contributed",
+      duo.names,
+      "Matches played together",
       shots[0],
     ]);
   for (const [field, label] of [
@@ -312,6 +390,96 @@ function wrappedStats() {
     const photo = portrait(p),
       log = (g) => p.log.get(g);
     const total = (g) => log(g).goals + log(g).assists;
+    const attendance = [];
+    if (p.apps) {
+      const gamesPlayed = [...p.played];
+      const teammates = roster
+        .filter((q) => q !== p)
+        .map((q) => ({
+          name: q.name,
+          count: gamesPlayed.filter((g) => q.played.has(g)).length,
+        }))
+        .sort((a, b) => b.count - a.count);
+      attendance.push(
+        [
+          "On the team sheet",
+          p.apps,
+          p.apps === 1 ? "Appearance" : "Appearances",
+          "Across " + coverage.size + " recorded lineups",
+          photo,
+        ],
+        [
+          "When you played",
+          p.winRate,
+          "Win rate",
+          qty(p.wins, "win") + " in " + qty(p.apps, "match"),
+          shots[1],
+        ],
+        [
+          "Your longest run",
+          p.appearanceRun,
+          "In a row",
+          "Consecutive recorded lineups",
+          shots[2],
+        ],
+        [
+          "Holding the line",
+          p.shutouts,
+          "Clean sheets",
+          "Team shutouts when you played",
+          shots[4],
+        ],
+        [
+          "Your unbeaten run",
+          p.unbeaten,
+          "Unbeaten",
+          "Consecutive appearances without defeat",
+          shots[3],
+        ],
+      );
+      const max = teammates[0]?.count;
+      if (max) {
+        const tied = teammates.filter((q) => q.count === max);
+        attendance.splice(2, 0, [
+          "Side by side",
+          max,
+          tied.length > 2
+            ? tied.length + " teammates tied"
+            : tied.map((q) => q.name).join(" & "),
+          "Matches played together",
+          shots[5],
+        ]);
+      }
+      attendance.push([
+        "Your first outing",
+        score(gamesPlayed[0]),
+        gamesPlayed[0].opponent,
+        date(gamesPlayed[0].date),
+        shots[1],
+      ]);
+      if (p.total && p.goalsPerGame !== "—")
+        attendance.splice(3, 0, [
+          "Per appearance",
+          p.goalsPerGame,
+          "Goals per game",
+          p.assistsPerGame + " assists per game · Recorded lineups only",
+          shots[4],
+        ]);
+    }
+    if (!p.total) {
+      const stories = [
+        ["Player edition", "2026", p.name, "Your year on the pitch", photo],
+        ...attendance,
+        [
+          p.apps === 1 ? "Appearance" : "Appearances",
+          p.apps,
+          p.name,
+          qty(p.wins, "win") + " with BWM",
+          photo,
+        ],
+      ];
+      return stories;
+    }
     const best = peak(p.active, total);
     const first = p.scored[0] || p.active[0];
     const cards = [
@@ -467,22 +635,31 @@ function wrappedStats() {
       photo,
     ];
     const [pro, style, reason] = twin(p);
+    const mix = [
+      cards[0],
+      ...attendance.slice(0, 3),
+      ...cards.slice(1, 4),
+      ...attendance.slice(3, 5),
+      ...extras.slice(0, 1),
+      ...cards.slice(4),
+      ...attendance.slice(5),
+      ...extras.slice(1),
+    ];
     const stories = [
-      ...cards,
-      ...extras.slice(0, 12 - cards.length - 2),
+      ...mix.slice(0, 10),
       [p.name, style, pro, reason, photo, "twin"],
       closing,
     ];
-    stories.bonus = extras.slice(12 - cards.length - 2);
+    stories.bonus = mix.slice(10);
     return stories;
   }
-  return { club, people, personal };
+  return { club, people, personal, coverage };
 }
 document.addEventListener("click", (e) => {
   if (e.target.closest(".wrap26-open")) openWrapped();
 });
 function openWrapped() {
-  const { club, people, personal } = wrappedStats();
+  const { club, people, personal, coverage } = wrappedStats();
   const box = document.createElement("dialog");
   box.id = "wrap26";
   box.setAttribute("aria-label", "BWM Wrapped 2026");
@@ -937,10 +1114,12 @@ function openWrapped() {
         return;
       }
       switch (label) {
+        case "Your first outing":
         case "In the books":
         case "Your first goal came here":
         case "Your first assist came here":
           return ticket();
+        case "On the team sheet":
         case "On the scoresheet": {
           bg(personal ? "#173e30" : "#280d45");
           line(label, 365, 78, gold, "serif", 0.04, 85);
@@ -957,6 +1136,7 @@ function openWrapped() {
           return;
         }
         case "Biggest win":
+        case "Always there":
         case "Your biggest day":
           bg(ink);
           shot(225, 713);
@@ -982,7 +1162,9 @@ function openWrapped() {
           number(1040, 229);
           caption(1270);
           return;
+        case "Your longest run":
         case "Longest run":
+        case "Your unbeaten run":
         case "Your longest streak":
           bg("#210e34");
           for (let j = 0; j < value; j++) {
@@ -1000,6 +1182,7 @@ function openWrapped() {
           line(title, 805, 95);
           center(sub, 1680, 61, cream, "serif");
           return;
+        case "Per appearance":
         case "Absolute cinema":
         case "The architect":
           bg("#35131c");
@@ -1063,6 +1246,7 @@ function openWrapped() {
           number(985, 213, gold);
           caption(1510);
           return;
+        case "When you played":
         case "The fortress":
         case "When you scored":
         case "The provider":
@@ -1078,6 +1262,7 @@ function openWrapped() {
           center(title, 1270, 90, ink);
           center(sub, 1610, 68, cream, "serif");
           return;
+        case "Side by side":
         case "Better together":
           bg("#171027");
           for (let j = 0; j < 2; j++)
@@ -1325,7 +1510,8 @@ function openWrapped() {
     action("Play the story  →", () => watch());
     action("How well do you know BWM?", () => quiz());
     if (names.length) {
-      action("Who’s your pro twin?", () => twins());
+      if (names.some((n) => people.get(n).total))
+        action("Who’s your pro twin?", () => twins());
       if (names.length > 1) action("Go head to head", compare);
       action("Explore the awards", awards);
     }
@@ -1342,7 +1528,13 @@ function openWrapped() {
       action(
         String(i + 1).padStart(2, "0") +
           "   /   " +
-          (s[5] === "leader" ? s[3] : s[0] === pick.value ? "Pro twin" : s[0]),
+          (s[0] === "Better together" && !pick.value
+            ? s[2]
+            : s[5] === "leader"
+              ? s[3]
+              : s[0] === pick.value
+                ? "Pro twin"
+                : s[0]),
         () => watch(i),
       ),
     );
@@ -1355,10 +1547,10 @@ function openWrapped() {
         });
     }
   }
-  function chooser(initial, change, label) {
+  function chooser(initial, change, label, options = names) {
     const select = control("select", "");
     select.setAttribute("aria-label", label);
-    for (const name of names) select.add(new Option(name, name));
+    for (const name of options) select.add(new Option(name, name));
     select.value = initial;
     select.onchange = () => change(select.value);
     return select;
@@ -1367,9 +1559,15 @@ function openWrapped() {
     view("Who’s your pro twin?");
     control(
       "p",
-      "A just-for-fun comparison based on your BWM goals and assists. No pro stats or ratings involved.",
+      "For players with a goal or assist. A playful match based on BWM stats only.",
     );
-    const player = chooser(pick.value || names[0], () => {}, "Choose a player");
+    const options = names.filter((n) => people.get(n).total);
+    const player = chooser(
+      options.includes(pick.value) ? pick.value : options[0],
+      () => {},
+      "Choose a player",
+      options,
+    );
     action("Reveal my match  →", () => {
       pick.value = player.value;
       slides = personal(people.get(player.value));
@@ -1377,6 +1575,11 @@ function openWrapped() {
     });
   }
   const metrics = [
+    ["apps", "Appearances"],
+    ["wins", "Wins when playing"],
+    ["shutouts", "Team clean sheets"],
+    ["appearanceRun", "Consecutive lineups"],
+    ["unbeaten", "Unbeaten appearances"],
     ["goals", "Goals"],
     ["assists", "Assists"],
     ["total", "Contributions"],
@@ -1395,6 +1598,12 @@ function openWrapped() {
       update,
       "Second player",
     );
+    control(
+      "p",
+      "Rates use only the " +
+        coverage.size +
+        " recorded lineups. Goals and assists include all formats.",
+    );
     const table = control("table", "");
     const note = control("p", "");
     function update() {
@@ -1405,14 +1614,23 @@ function openWrapped() {
         note.textContent = "Choose two different players.";
         return;
       }
-      for (const [key, label] of metrics) {
+      for (const [key, label] of [
+        ...metrics,
+        ["winRate", "Win rate"],
+        ["goalsPerGame", "Goals per appearance"],
+        ["assistsPerGame", "Assists per appearance"],
+      ]) {
         const row = table.insertRow();
         for (const val of [left[key], label, right[key]])
           row.insertCell().textContent = val;
       }
       const shared = left.active.filter((g) => right.log.has(g));
       note.textContent =
-        "Both contributed in " + shared.length + " of the same matches.";
+        "Played together " +
+        [...left.played].filter((g) => right.played.has(g)).length +
+        " times. Both contributed in " +
+        shared.length +
+        " matches.";
     }
     update();
   }
@@ -1432,6 +1650,9 @@ function openWrapped() {
     }
   }
   const questions = [
+    ...(coverage.size
+      ? [["Players featured", "How many players were in our recorded lineups?"]]
+      : []),
     ["Matches", "How many matches did we play?"],
     ["Goals", "How many goals did we score?"],
     ["Clean sheets", "How often did we keep a clean sheet?"],
