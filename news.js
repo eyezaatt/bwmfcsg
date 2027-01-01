@@ -2,6 +2,7 @@
 const clubNews = [
   {
     slug: "aart-signs",
+    published: "2026-12-31",
     title: "Goalkeeper Aart joins Benchwarmers FC",
     category: "New signing",
     cover: "players/aart/portrait.jpg",
