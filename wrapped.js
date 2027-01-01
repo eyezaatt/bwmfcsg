@@ -11,18 +11,23 @@ function wrappedBanner() {
 function wrappedStats() {
   const games = wrappedGames(),
     people = new Map();
-  for (const row of data.players.filter((r) => r.date.startsWith("2026-"))) {
+  for (const row of data.players) {
+    const game = data.matches[row.matchIndex];
+    if (!games.includes(game) || !(+row.goals || +row.assists)) continue;
     const p = people.get(row.player) || {
       name: row.player,
       goals: 0,
       assists: 0,
       total: 0,
-      days: new Set(),
+      log: new Map(),
     };
     p.goals += +row.goals;
     p.assists += +row.assists;
     p.total = p.goals + p.assists;
-    if (+row.goals || +row.assists) p.days.add(row.date);
+    const stats = p.log.get(game) || { goals: 0, assists: 0 };
+    stats.goals += +row.goals;
+    stats.assists += +row.assists;
+    p.log.set(game, stats);
     if (p.total) people.set(p.name, p);
   }
   const leaders = (field) => {
@@ -94,6 +99,155 @@ function wrappedStats() {
       shots[1],
     ],
   ];
+  const sum = (list, f) => list.reduce((s, x) => s + f(x), 0);
+  const pct = (a, b) => Math.round((100 * a) / b) + "%";
+  const month = (g) =>
+    new Date(g.date + "T00:00Z").toLocaleString("en-GB", {
+      month: "long",
+      timeZone: "UTC",
+    });
+  const venue = (g) =>
+    g.venue
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/ Sec(?: Sch(?:ool)?)?$/i, " Sec");
+  const won = (g) => outcomeOf(g) === "Win";
+  const score = (g) => g.for + "–" + g.against;
+  function group(list, key) {
+    const by = new Map();
+    for (const g of list) {
+      const k = key(g);
+      if (!k) continue;
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(g);
+    }
+    return [...by];
+  }
+  // Use the original feed index, so two fixtures on one date stay separate.
+  const roster = [...people.values()];
+  for (const p of roster) {
+    p.active = games.filter((g) => p.log.has(g));
+    p.scored = p.active.filter((g) => p.log.get(g).goals);
+    p.braces = p.scored.filter((g) => p.log.get(g).goals === 2).length;
+    p.hats = p.scored.filter((g) => p.log.get(g).goals >= 3).length;
+    p.both = p.scored.filter((g) => p.log.get(g).assists).length;
+    p.matches = p.active.length;
+    p.creation = Math.max(...p.active.map((g) => p.log.get(g).assists));
+    let streak = 0;
+    p.streak = 0;
+    for (const g of games) {
+      streak = p.log.has(g) ? streak + 1 : 0;
+      p.streak = Math.max(streak, p.streak);
+    }
+  }
+  const peak = (list, fn) => [...list].sort((a, b) => fn(b) - fn(a))[0];
+  const qty = (n, unit) =>
+    n + " " + unit + (n === 1 ? "" : unit.endsWith("match") ? "es" : "s");
+  function shared(list, fn) {
+    const high = peak(list, fn);
+    return list.filter((x) => fn(x) === fn(high)).map((x) => x[0]);
+  }
+  const most = peak(games, (g) => +g.for + +g.against);
+  const hundred = games.find(
+    (() => {
+      let total = 0;
+      return (g) => (total += +g.for) >= 100;
+    })(),
+  );
+  const venues = group(games, venue).filter(([, gs]) => gs.length >= 2);
+  const fortress = peak(venues, ([, gs]) => gs.filter(won).length / gs.length);
+  const months = group(games, month),
+    wins = ([, gs]) => gs.filter(won).length,
+    purple = peak(months, wins);
+  club[2][3] = (club[2][1] / games.length).toFixed(2) + " per match";
+  club.push(
+    [
+      "Absolute cinema",
+      +most.for + +most.against,
+      "Goals in one match",
+      score(most) + " vs " + most.opponent,
+      shots[1],
+    ],
+    [
+      "No room for error",
+      games.filter((g) => Math.abs(margin(g)) === 1).length,
+      "One-goal games",
+      "Decided by the smallest margin",
+      shots[4],
+    ],
+    [
+      "Sharing the love",
+      roster.filter((p) => p.goals).length,
+      "Distinct scorers",
+      "Across the year",
+      shots[5],
+    ],
+  );
+  if (hundred)
+    club.push([
+      "The century",
+      100,
+      "Goal milestone",
+      "Reached vs " + hundred.opponent + " · " + date(hundred.date),
+      shots[0],
+    ]);
+  if (fortress) {
+    const gs = fortress[1],
+      w = gs.filter(won).length;
+    club.push([
+      "The fortress",
+      pct(w, gs.length),
+      shared(venues, ([, v]) => v.filter(won).length / v.length).join(" & "),
+      "Best win rate · At least two matches",
+      shots[2],
+    ]);
+  }
+  if (purple[1].some(won))
+    club.push([
+      "Purple patch",
+      purple[1].filter(won).length,
+      shared(months, wins)
+        .map((m) => m.slice(0, 3))
+        .join(" · "),
+      "Most wins in a month",
+      shots[3],
+    ]);
+  const opponents = group(games, (g) => g.opponent);
+  for (const [result, kicker] of [
+    ["Win", "Favourite opponent"],
+    ["Loss", "A tough matchup"],
+  ]) {
+    const count = ([, gs]) => gs.filter((g) => outcomeOf(g) === result).length;
+    const top = peak(opponents, count);
+    if (count(top) > 1)
+      club.push([
+        kicker,
+        count(top),
+        shared(opponents, count).join(" & "),
+        result === "Win"
+          ? "Wins against the same side"
+          : "Defeats against the same side",
+        shots[1],
+      ]);
+  }
+  const pairs = [];
+  roster.forEach((p, i) =>
+    roster.slice(i + 1).forEach((q) => {
+      pairs.push({
+        names: p.name + " & " + q.name,
+        n: p.active.filter((g) => q.log.has(g)).length,
+      });
+    }),
+  );
+  const pair = peak(pairs, (x) => x.n);
+  if (pair?.n)
+    club.push([
+      "Better together",
+      pair.n,
+      pair.names,
+      "Matches where both contributed",
+      shots[0],
+    ]);
   for (const [field, label] of [
     ["goals", "Goals"],
     ["assists", "Assists"],
@@ -107,6 +261,7 @@ function wrappedStats() {
         p.name,
         label,
         portrait(p),
+        "leader",
       ]);
   }
   club.push([
@@ -116,21 +271,210 @@ function wrappedStats() {
     "See you on the pitch in 2027.",
     shots[5],
   ]);
-  function personal(p) {
-    const photo = portrait(p);
+  function twin(p) {
+    if (p.assists / p.total >= 0.6)
+      return [
+        "Kevin De Bruyne",
+        "Creator",
+        pct(p.assists, p.total) + " of your contributions came from assists",
+      ];
+    if (p.both && p.assists / p.total >= 0.25)
+      return [
+        "Harry Kane",
+        "Forward",
+        qty(p.both, "game") + " scoring and assisting",
+      ];
+    if (p.hats)
+      return [
+        "Erling Haaland",
+        "Finisher",
+        qty(p.hats, "game") + " with at least three goals",
+      ];
+    if (p.streak >= 3)
+      return [
+        "Mohamed Salah",
+        "Consistent",
+        p.streak + " team games in a row contributing",
+      ];
+    if (p.assists)
+      return [
+        "Antoine Griezmann",
+        "All-rounder",
+        qty(p.goals, "goal") + " and " + qty(p.assists, "assist"),
+      ];
     return [
+      "Filippo Inzaghi",
+      "Poacher",
+      qty(p.goals, "goal") + " · All finishing, no assists",
+    ];
+  }
+  function personal(p) {
+    const photo = portrait(p),
+      log = (g) => p.log.get(g);
+    const total = (g) => log(g).goals + log(g).assists;
+    const best = peak(p.active, total);
+    const first = p.scored[0] || p.active[0];
+    const cards = [
       ["Player edition", "2026", p.name, "Your year on the pitch", photo],
-      [p.name, p.goals, "Goals", "Your finishing touch", shots[1]],
-      [p.name, p.assists, "Assists", "Setting up the next goal", shots[2]],
-      [p.name, p.days.size, "Matchdays", "With a goal or an assist", shots[4]],
       [
-        "Goal contributions",
-        p.total,
-        p.name,
-        p.goals + " goals   /   " + p.assists + " assists",
-        photo,
+        p.scored.length
+          ? "Your first goal came here"
+          : "Your first assist came here",
+        score(first),
+        first.opponent,
+        date(first.date),
+        shots[1],
+      ],
+      [
+        "Your biggest day",
+        total(best),
+        "vs " + best.opponent,
+        qty(log(best).goals, "goal") +
+          " · " +
+          qty(log(best).assists, "assist") +
+          " · " +
+          date(best.date),
+        shots[2],
+      ],
+      [
+        "On the scoresheet",
+        p.matches,
+        "Matches",
+        "With a goal or an assist",
+        shots[3],
       ],
     ];
+    const partners = roster
+      .filter((q) => q !== p)
+      .map((q) => ({
+        name: q.name,
+        n: p.active.filter((g) => q.log.has(g)).length,
+      }))
+      .sort((a, b) => b.n - a.n);
+    const buddy = partners[0];
+    if (buddy?.n) {
+      const tied = partners.filter((q) => q.n === buddy.n);
+      cards.push([
+        "Better together",
+        buddy.n,
+        tied.length > 2
+          ? tied.length + " teammates tied"
+          : tied.map((q) => q.name).join(" & "),
+        "Shared matches with goals or assists",
+        shots[0],
+      ]);
+    }
+    for (const [key, label] of [
+      [month, "Peak form"],
+      [venue, "Your favourite ground"],
+    ]) {
+      const top = peak(group(p.active, key), ([, gs]) => sum(gs, total));
+      if (top) {
+        const tied = shared(group(p.active, key), ([, gs]) => sum(gs, total));
+        cards.push([
+          label,
+          sum(top[1], total),
+          tied.length > 2
+            ? tied.length + (key === month ? " months tied" : " venues tied")
+            : tied.join(" & "),
+          "Goals and assists combined",
+          shots[4],
+        ]);
+      }
+    }
+    const extras = [];
+    function add(k, v, h, s) {
+      extras.push([k, v, h, s, shots[extras.length % shots.length]]);
+    }
+    if (p.scored.length) {
+      const [opp, gs] = peak(
+        group(p.scored, (g) => g.opponent),
+        ([, list]) => sum(list, (g) => log(g).goals),
+      );
+      const goals = sum(gs, (g) => log(g).goals);
+      add(
+        "They might remember you",
+        pct(goals, p.goals),
+        "vs " + opp,
+        goals + " of " + qty(p.goals, "goal"),
+      );
+      const w = p.scored.filter(won).length;
+      add(
+        "When you scored",
+        pct(w, p.scored.length),
+        "Team win rate",
+        qty(w, "win") + " in " + qty(p.scored.length, "scoring match"),
+      );
+      const mates = roster.filter(
+        (q) => q !== p && p.scored.some((g) => q.log.get(g)?.goals),
+      );
+      add(
+        "Company on the scoresheet",
+        mates.length,
+        "Other scorers",
+        "Different teammates scoring in those games",
+      );
+      const big = peak(p.scored, (g) => log(g).goals / +g.for);
+      if (+big.for)
+        add(
+          "You took charge",
+          pct(log(big).goals, +big.for),
+          "Of our goals",
+          score(big) + " vs " + big.opponent,
+        );
+      if (p.hats || p.braces)
+        add(
+          "When it rains, it pours",
+          pct(
+            sum(
+              p.scored.filter((g) => log(g).goals >= 2),
+              (g) => log(g).goals,
+            ),
+            p.goals,
+          ),
+          "Multi-goal share",
+          p.braces + " braces · " + p.hats + " hat-trick games",
+        );
+    }
+    if (p.assists)
+      add(
+        "The provider",
+        pct(p.assists, p.total),
+        "Assist share",
+        p.assists + " of your " + p.total + " contributions",
+      );
+    if (p.creation > 1)
+      add(
+        "The architect",
+        p.creation,
+        "Assists in one game",
+        "vs " + peak(p.active, (g) => log(g).assists).opponent,
+      );
+    if (p.both)
+      add("The all-rounder", p.both, "Matches", "You scored and assisted");
+    if (p.streak > 1)
+      add(
+        "Your longest streak",
+        p.streak,
+        "Team games in a row",
+        "With a goal or assist",
+      );
+    const closing = [
+      "Goal contributions",
+      p.total,
+      p.name,
+      qty(p.goals, "goal") + "   /   " + qty(p.assists, "assist"),
+      photo,
+    ];
+    const [pro, style, reason] = twin(p);
+    const stories = [
+      ...cards,
+      ...extras.slice(0, 12 - cards.length - 2),
+      [p.name, style, pro, reason, photo, "twin"],
+      closing,
+    ];
+    stories.bonus = extras.slice(12 - cards.length - 2);
+    return stories;
   }
   return { club, people, personal };
 }
@@ -288,7 +632,7 @@ function openWrapped() {
     const personal = !!pick.value,
       cover = index === 0,
       final = index === slides.length - 1;
-    const portrait = personal ? final || cover : index >= 6 && !final;
+    const portrait = personal ? final || cover : slides[index][5] === "leader";
     const score = !personal && label === "Biggest win";
     const light = !cover && !portrait && !final && !score && index % 2 === 1,
       fg = cream,
@@ -392,7 +736,34 @@ function openWrapped() {
     }
     fade(0, 630, "#090515ed", "#09051500");
     fade(1280, 1800, "#09051500", "#090515f7");
-    if (cover && !personal) {
+    if (slides[index][5] === "twin") {
+      rect(0, 0, 1080, 1920, "#10031b88");
+      line(
+        label + "’s pro twin",
+        655,
+        78,
+        gold,
+        "serif",
+        0,
+        540,
+        850,
+        "center",
+      );
+      line(title, 945, 125, cream, "display", 0.42, 540, 920, "center");
+      line(n, 1080, 84, gold, "serif", 0.65, 540, 850, "center");
+      line(sub, 1290, 55, cream, "serif", 0.81, 540, 900, "center");
+      line(
+        "Just for fun · BWM stats only",
+        1540,
+        36,
+        cream,
+        "small",
+        0.92,
+        540,
+        840,
+        "center",
+      );
+    } else if (cover && !personal) {
       ctx.shadowBlur = 24;
       ctx.shadowColor = ink;
       line("2026", 985, 300, cream, "number", 0.08, 540, 800, "center");
@@ -480,6 +851,11 @@ function openWrapped() {
   }
   function tick(now) {
     if (!box.open) return;
+    if (!panel.hidden) {
+      previous = now;
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     const delta = Math.min(100, now - previous);
     previous = now;
     if (!paused && !document.hidden) time += delta;
@@ -518,6 +894,7 @@ function openWrapped() {
   pick.onchange = () => {
     slides = pick.value ? personal(people.get(pick.value)) : club;
     show(0);
+    hub();
   };
   let start;
   canvas.onpointerdown = (e) => {
@@ -535,6 +912,7 @@ function openWrapped() {
           : 1,
     );
   box.onkeydown = (e) => {
+    if (!panel.hidden) return;
     if (e.target === pick && e.key.startsWith("Arrow")) return;
     if (e.key === "ArrowRight") move(1);
     if (e.key === "ArrowLeft") move(-1);
@@ -573,7 +951,7 @@ function openWrapped() {
       stream.getTracks().forEach((t) => t.stop());
       recording = null;
       video.textContent = "Video";
-      for (const c of [pick, prev, next, pause, video, save])
+      for (const c of [menu, pick, prev, next, pause, video, save])
         c.disabled = false;
       pause.textContent = "Play";
       time = 0;
@@ -598,7 +976,8 @@ function openWrapped() {
       paused = false;
       paint(0);
       recording.start();
-      for (const c of [pick, prev, next, pause, video, save]) c.disabled = true;
+      for (const c of [menu, pick, prev, next, pause, video, save])
+        c.disabled = true;
       video.textContent = "Saving…";
     } catch {
       finish();
@@ -606,7 +985,219 @@ function openWrapped() {
       video.disabled = true;
     }
   };
+  // Explore, quiz and comparison views share the same match snapshot as the stories.
+  let inHub = false;
+  const menu = document.createElement("button");
+  menu.textContent = "Explore";
+  close.before(menu);
+  const panel = document.createElement("article");
+  panel.id = "explore26";
+  box.append(panel);
+  const names = [...people.keys()].sort();
+  function control(tag, text, parent = panel) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function action(text, fn, parent) {
+    const b = control("button", text, parent);
+    b.onclick = fn;
+    return b;
+  }
+  function view(heading) {
+    inHub = false;
+    panel.hidden = false;
+    panel.replaceChildren();
+    control("small", "BWM   /   WRAPPED 2026");
+    control("h2", heading);
+    panel.scrollTop = 0;
+    box.querySelector("section").inert = true;
+    menu.textContent = "Back";
+    menu.focus();
+  }
+  function watch(i = 0) {
+    panel.hidden = true;
+    menu.textContent = "Explore";
+    box.querySelector("section").inert = false;
+    paused = reduce;
+    show(i);
+  }
+  function hub() {
+    view(pick.value || "Your year on the pitch");
+    inHub = true;
+    menu.textContent = "Story";
+    action("Play the story  →", () => watch());
+    action("How well do you know BWM?", () => quiz());
+    if (names.length) {
+      action("Who’s your pro twin?", () => twins());
+      if (names.length > 1) action("Go head to head", compare);
+      action("Explore the awards", awards);
+    }
+    control("h3", "Pick a moment");
+    if (pick.value) {
+      const previous = slides[index]?.[0];
+      slides = personal(people.get(pick.value));
+      index = Math.max(
+        0,
+        slides.findIndex((s) => s[0] === previous),
+      );
+    }
+    slides.forEach((s, i) =>
+      action(
+        String(i + 1).padStart(2, "0") +
+          "   /   " +
+          (s[5] === "leader" ? s[3] : s[0] === pick.value ? "Pro twin" : s[0]),
+        () => watch(i),
+      ),
+    );
+    if (slides.bonus?.length) {
+      control("h3", "Extra stats");
+      for (const extra of slides.bonus)
+        action(extra[0], () => {
+          slides.splice(slides.length - 2, 0, extra);
+          watch(slides.length - 3);
+        });
+    }
+  }
+  function chooser(initial, change, label) {
+    const select = control("select", "");
+    select.setAttribute("aria-label", label);
+    for (const name of names) select.add(new Option(name, name));
+    select.value = initial;
+    select.onchange = () => change(select.value);
+    return select;
+  }
+  function twins() {
+    view("Who’s your pro twin?");
+    control(
+      "p",
+      "A just-for-fun comparison based on your BWM goals and assists. No pro stats or ratings involved.",
+    );
+    const player = chooser(pick.value || names[0], () => {}, "Choose a player");
+    action("Reveal my match  →", () => {
+      pick.value = player.value;
+      slides = personal(people.get(player.value));
+      watch(slides.length - 2);
+    });
+  }
+  const metrics = [
+    ["goals", "Goals"],
+    ["assists", "Assists"],
+    ["total", "Contributions"],
+    ["matches", "Games with a goal or assist"],
+    ["hats", "Hat-trick games"],
+    ["braces", "Braces"],
+    ["both", "Scored and assisted"],
+    ["creation", "Most assists in one game"],
+    ["streak", "Longest contribution streak"],
+  ];
+  function compare() {
+    view("Head to head");
+    const a = chooser(pick.value || names[0], update, "First player");
+    const b = chooser(
+      names.find((n) => n !== a.value),
+      update,
+      "Second player",
+    );
+    const table = control("table", "");
+    const note = control("p", "");
+    function update() {
+      table.replaceChildren();
+      const left = people.get(a.value),
+        right = people.get(b.value);
+      if (left === right) {
+        note.textContent = "Choose two different players.";
+        return;
+      }
+      for (const [key, label] of metrics) {
+        const row = table.insertRow();
+        for (const val of [left[key], label, right[key]])
+          row.insertCell().textContent = val;
+      }
+      const shared = left.active.filter((g) => right.log.has(g));
+      note.textContent =
+        "Both contributed in " + shared.length + " of the same matches.";
+    }
+    update();
+  }
+  function awards() {
+    view("The awards");
+    for (const [field, label] of metrics) {
+      const top = Math.max(...[...people.values()].map((p) => p[field]));
+      if (!top) continue;
+      control("h3", label + " · " + top);
+      for (const p of people.values())
+        if (p[field] === top)
+          action(p.name + " →", () => {
+            pick.value = p.name;
+            slides = personal(p);
+            watch();
+          });
+    }
+  }
+  const questions = [
+    ["Matches", "How many matches did we play?"],
+    ["Goals", "How many goals did we score?"],
+    ["Clean sheets", "How often did we keep a clean sheet?"],
+    ["Unbeaten", "How long was our best unbeaten run?"],
+    ["Distinct scorers", "How many different players scored?"],
+  ];
+  function quiz(i = 0, points = 0) {
+    if (i === questions.length) {
+      view(points + " / " + i);
+      control(
+        "p",
+        points === i
+          ? "Perfect score. You know the Bench."
+          : "Fancy another go?",
+      );
+      action("Try again", () => quiz());
+      action("Explore more", hub);
+      return;
+    }
+    const [key, title] = questions[i];
+    const answer = club.find((s) => s[2] === key);
+    const n = answer[1],
+      step = Math.max(1, Math.round(n / 8));
+    view(title);
+    control(
+      "p",
+      "Question " +
+        (i + 1) +
+        " of " +
+        questions.length +
+        " · " +
+        points +
+        " correct",
+    );
+    const start =
+      n -
+      step * Math.floor(Math.random() * Math.min(3, 1 + Math.floor(n / step)));
+    const choices = [start, start + step, start + 2 * step];
+
+    for (const v of choices)
+      action(v, () => {
+        for (const b of panel.querySelectorAll("button")) b.disabled = true;
+        const result = control(
+          "p",
+          (v === n ? "Spot on! " : "The answer was " + n + ". ") + answer[3],
+        );
+        result.setAttribute("role", "status");
+        action(
+          i === questions.length - 1 ? "See my score" : "Next question →",
+          () => quiz(i + 1, points + Number(v === n)),
+        ).focus();
+      });
+  }
+  menu.onclick = () => {
+    if (!recording) {
+      if (panel.hidden || !inHub) hub();
+      else watch(index);
+    }
+  };
   show(0);
+  hub();
   Promise.all([
     document.fonts.load('500 48px "Integral CF"'),
     document.fonts.load('800 48px "Integral Digits"', "2026"),
