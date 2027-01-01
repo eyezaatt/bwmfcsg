@@ -87,3 +87,7 @@ Open #shop. The site reads Store Feed (gid 823601274) from the same published wo
 Keep the headers and Home / Away / GK labels unchanged. Use plain positive SGD amounts with up to two decimals. Enter sizes, personalisation (or None), public payment methods and delivery details. Photo URL optionally replaces the front view with a direct HTTPS image. Order URL should point to a trusted external HTTPS order form. Choose Pre-order or In stock to show its link once all required details are present. Coming soon and Sold out hide it. Close the form itself to stop orders immediately. Google publication may lag. Refresh the page to reload.
 
 There is no cart, payment processing, stock tracking or order storage on GitHub Pages.
+
+## Refresh appearances
+
+The same lineup snapshot powers Wrapped, rankings, profiles, match squads and season totals. Keep the private Match Attendance CSV outside this repository. From the repository root run `python3 tools/lineups.py < /path/to/attendance.csv > /tmp/lineups.js`. Review the changes with `diff -u lineups.js /tmp/lineups.js` before replacing lineups.js and bumping its query version in index.html. Only rows marked Played are included. The public output contains fixture dates, opponents, formats and exact player display names. The importer stops on duplicate players or conflicting fixtures for a date.

@@ -6,6 +6,13 @@ function readDatabase(csv) {
     const { season, date, venue, format, opponent, score, result } = r;
     if (!["11-A-Side", "5-A-Side"].includes(format))
       throw Error("Unknown match format");
+    // Keep confirmed identities consistent even when Sheets serves an older CSV.
+    if (date==="2026-07-07" && opponent==="Pasir Ris Utd") {
+      for (const key of ["scorers","assists"])
+        r[key]=r[key].replace(/\bDylan\b(?! Christopher Liang)/g,"Dylan Christopher Liang");
+    }
+    if (date==="2026-12-13" && opponent==="Cobra Kai FC")
+      r.scorers=r.scorers.replace(/\bHafiz\b/g,"Hariz");
     const parts = score.match(
       /^(\d+)\s*[-–]\s*(\d+)(?:\s*\((\d+)-(\d+)\s*P\))?$/i,
     );
