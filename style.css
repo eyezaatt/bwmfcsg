@@ -2237,3 +2237,11 @@ body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.l
 dl.season-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px}
 .season-stats dd{font-size:clamp(18px,4.5vw,38px)}
 @media(max-width:520px){.season-stats div{padding:12px 6px;font-size:15px}.season-stats dt{min-height:2.4em}}
+
+.leaderboard li, .season-stats > div { position:relative }
+.leaderboard li a.comparison-name {text-decoration:none;position:static}
+.season-stats button {background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+.leaderboard li .comparison-name::after,.season-stats button::after {content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.leaderboard li:is(:hover,:focus-within) .comparison-name {color:var(--leader);text-shadow:0 0 12px #ffe19666}
+.season-stats button:is(:hover,[aria-expanded=true]) {text-decoration:underline}
+.stat-detail {scroll-margin-top:140px;margin-bottom:32px}

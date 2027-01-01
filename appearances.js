@@ -27,7 +27,7 @@ function appearanceRecord(results) {
   const best = Math.max(...counts.values());
   const names = [...counts]
     .filter(([, n]) => n === best)
-    .map(([name]) => esc(name));
+    .map(([name]) => `<a href="#squad/${encodeURIComponent(name)}">${esc(name)}</a>`);
   return (
     '<h2>Most appearances</h2><p class="appearance-record"><strong>' +
     best +
