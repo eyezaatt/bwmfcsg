@@ -98,10 +98,11 @@ function socialPost(url) {
 function mediaCard(item) {
   const post = socialPost(item.url);
   const id = videoId(item.url);
+  const thumb = benchImage(item);
   const title = esc(item.title);
   const host = esc(new URL(item.url).hostname.replace(/^www\./, ""));
   return `<a class="film" href="${esc(item.url)}" data-film="${id}" target="_blank" rel="noopener">
-    <div>${id ? `<span class="cover-label">${esc(item.opponent || item.section || "BWM TV")}</span><img loading="lazy" data-fallback="crest.svg" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i aria-hidden="true"></i>` : post ? `<span class="cover-label">${post.label}</span><i aria-hidden="true"></i>` : `<span>${host} ↗</span>`}</div>
+    <div>${id ? `<span class="cover-label">${esc(item.opponent || item.section || "BWM TV")}</span><img loading="lazy" data-fallback="crest.svg" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i aria-hidden="true"></i>` : post ? `<span class="cover-label">${post.label}</span>${thumb ? `<img loading="lazy" data-fallback="pitch.webp" src="${esc(thumb)}" alt="">` : ""}<i aria-hidden="true"></i>` : `<span>${host} ↗</span>`}</div>
     <small>${esc(item.section || "Inside BWM")}</small><strong>${title}</strong></a>`;
 }
 
@@ -118,16 +119,6 @@ function tvLibrary() {
     .join("");
 }
 
-function latestMedia() {
-  const items = data.media.filter((r) => /^yes$/i.test(r.featured)).reverse();
-  if (!items.length) return "";
-  return `<section class="tv"><div class="row"><h2>Latest from BWM</h2>
-    <div class="tv-controls"><button aria-label="Previous feature" data-step="-1">←</button>
-    <button aria-label="Next feature" data-step="1">→</button></div></div>
-    <div class="films reel">${items.map(mediaCard).join("")}</div>
-    <a class="more" href="#media">All media &amp; highlights ↗</a></section>`;
-}
-
 function matchVideo(m) {
   const item = data.media.find(
     (r) =>
@@ -142,25 +133,6 @@ const cinema = document.querySelector("#cinema");
 cinema.onclose = () => cinema.replaceChildren();
 window.addEventListener("hashchange", () => cinema.close());
 document.addEventListener("click", (e) => {
-  const step = e.target.closest("[data-step]");
-  if (step) {
-    const reel = step.closest(".tv").querySelector(".reel");
-    const delta = Number(step.dataset.step);
-    const width = reel.children[0].offsetWidth + 20;
-    const max = reel.scrollWidth - reel.clientWidth;
-    const left =
-      delta > 0 && reel.scrollLeft >= max - 2
-        ? 0
-        : delta < 0 && reel.scrollLeft < 2
-          ? max
-          : reel.scrollLeft + delta * width;
-    reel.scrollTo({
-      left,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
   const link = e.target.closest("a[data-film]");
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const id = videoId(link.href);

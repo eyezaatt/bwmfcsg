@@ -61,7 +61,7 @@ function parse(key, csv) {
       "season,date,venue,format,opponent,score,result,scorers,assists"
   )
     throw Error("Invalid Website Feed");
-  if (key === "media" && result.meta.fields.join(",") !== "title,url,section,featured,match_date,opponent")
+  if (key === "media" && !["title,url,section,featured,match_date,opponent","title,url,section,featured,match_date,opponent,published_at,thumbnail"].includes(result.meta.fields.join(",")))
     throw Error("Invalid Media Feed");
   const required = fields[key].split(" ");
   if (
@@ -261,7 +261,7 @@ function render(animateRanks = false) {
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
-      body = newsIndex(true) + homePage(results, upcoming) + kitShowcase();
+      body = benchHub() + homePage(results, upcoming) + kitShowcase();
       break;
     case "fixtures":
     case "results":

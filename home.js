@@ -13,42 +13,23 @@ let slide = 0,
   countdownTimer;
 
 function latestStories() {
-  const list = [];
+  const items = benchItems();
+  const next = data.matches.filter(m=>!played(m) && m.date>=singaporeDay())
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  const picks = [
+    items.find(i=>i.source==="Instagram"),
+    items.find(i=>i.href==="#results"),
+    next && {label:"Next fixture · "+date(next.date),title:"Benchwarmers FC vs "+next.opponent,
+      href:"#upcoming",format:next.format,art:"VS",caption:next.time || "Coming up"},
+    items.find(i=>i.source==="BWM")
+  ].filter(Boolean);
   const seen = new Set();
-  // New posts are appended to Media Feed. Match dates aren't publication dates.
-  for (const item of [...data.media].reverse()) {
-    if (data.media === archive) break;
-    const social = socialPost(item.url);
-    const video = videoId(item.url);
-    const key = social?.src || video || item.url;
-    if (seen.has(key)) continue;
+  return picks.reverse().filter(i=>{
+    const key = i.title.toLowerCase();
+    if (seen.has(key)) return false;
     seen.add(key);
-    list.push({
-      label: social?.label || (video ? "YouTube" : item.section || "Club news"),
-      title: item.title,
-      href: item.url,
-      external: true,
-      art: social ? null : "BWM",
-      caption: video ? "Watch now" : "Read more",
-      image: video ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : "",
-    });
-    if (list.length === 5) break;
-  }
-  const today = singaporeDay();
-  const games = [...data.matches].sort((a,b)=>a.date.localeCompare(b.date));
-  const last = games.filter(played).pop();
-  const next = games.find(m=>!played(m) && m.date>=today);
-  if (last) list.splice(1,0,{
-    label: "Latest result · " + date(last.date),
-    title: `Benchwarmers FC ${last.for}–${last.against} ${last.opponent}`,
-    href: "#results", format:last.format, art:last.for+"–"+last.against, caption:"Full time",
-  });
-  if (next) list.splice(2,0,{
-    label: "Next fixture · " + date(next.date),
-    title: "Benchwarmers FC vs " + next.opponent,
-    href: "#upcoming", format:next.format, art:"VS", caption:next.time || "Coming up",
-  });
-  return list.slice(0,5);
+    return true;
+  }).reverse();
 }
 
 let previousLead;
@@ -61,7 +42,7 @@ function stories() {
   slide = (slide + list.length) % list.length;
   const story = list[slide];
   const image = photos[slide % photos.length];
-  const attrs = story.external ? 'data-film="" target="_blank" rel="noopener"' : `data-match-format="${esc(story.format)}"`;
+  const attrs = benchLinks(story);
   return `<div class="photo lead-photo"><img data-fallback="pitch.webp" src="${esc(story.image || image.src)}" alt="">
     ${story.image ? "" : `<small>Club archive · © Izzat Razali</small>`}</div>
     <a class="lead-copy" href="${esc(story.href)}" ${attrs}><div>${esc(story.label)}</div><h1>${esc(story.title)}</h1>
@@ -172,7 +153,7 @@ function homePage(results, upcoming) {
  }
  ${milestones.length ? `<section><h2>Upcoming milestones</h2><p>All seasons · ${format}</p><div class="targets">${milestones.map((p) => `<div><b>${esc(p.name)}</b> · ${p.need} away from ${p.g + p.need} goals<progress aria-label="${esc(p.name)} goals" value="${p.g}" max="${p.g + p.need}"></progress></div>`).join("")}</div></section>` : ""}
  ${anniversary ? `<section class="panel"><h2>On this day</h2>${match(anniversary)}</section>` : ""}
- ${latestMedia()}
+
  <section><h2>Through the lens</h2><p>Photos of the week · From the club archive</p><div class="gallery">${[0, 1, 2].map((i) => photo((featured + i) % photos.length)).join("")}</div><a class="more" href="#media">All match photos ↗</a></section>
  <div class="pair"><section class="panel"><h2>26/27 kit colours</h2><div class="shirts"><div>Home</div><div>Away</div></div></section>
  ${facts.length ? `<section class="panel trivia"><h2>Did you know?</h2><p>${facts[dayIndex() % facts.length]}</p><a href="#records">Club records ↗</a></section>` : ""}</div>
