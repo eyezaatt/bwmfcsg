@@ -18,14 +18,27 @@
   font-weight: 500;
   font-display: swap;
 }
+@font-face {
+  font-family: "TeX Gyre Termes";
+  src: url("termes-regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TeX Gyre Termes";
+  src: url("termes-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
 html { font-synthesis-weight: none; }
 * {
   box-sizing: border-box;
 }
 :root {
-  --font: "Integral CF", sans-serif;
+  --font: "TeX Gyre Termes", serif;
+  --display: "Integral CF", sans-serif;
   --medium: var(--font);
-  --reading: "Helvetica Neue", Helvetica, sans-serif;
+  --reading: var(--font);
   --purple: #4f2b84;
   --gold: #e2b444;
   --away: #5c29a0;
@@ -75,7 +88,6 @@ header {
   column-gap: 11px;
   align-items: center;
   font: 500 15px/1 var(--medium);
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .brand img {
@@ -146,7 +158,6 @@ h2,
 h3 {
   font: 500 40px/1.05 var(--font);
   letter-spacing: -0.04em;
-  text-transform: uppercase;
   margin: 0;
 }
 h1 {
@@ -860,13 +871,14 @@ nav details:has([aria-current]) summary {
   font: oblique 800 2.5cqw/1.19 "Integral News",var(--font);
   text-transform: none;
   color: white;
-  text-decoration: underline;
-  text-decoration-thickness: 0.16cqw;
-  text-underline-offset: 0.2cqw;
   text-wrap: balance;
 }
-.lead-copy:hover h1 {
-  color: var(--cream);
+@media (prefers-reduced-motion: no-preference) {
+  .lead-copy h1 { transition: color .2s ease, filter .2s ease; }
+}
+.lead-copy:is(:hover, :focus-visible) h1 {
+  color: #ffe096;
+  filter: drop-shadow(0 0 .23em color-mix(in srgb, var(--gold) 65%, transparent));
 }
 .year-art {
   position: absolute;
@@ -970,8 +982,6 @@ nav details:has([aria-current]) summary {
   .lead-copy h1 {
     font-size: clamp(17px, 5vw, 29px);
     margin-top: 10px;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 2px;
   }
   .year-art {
     left: 19cqw;
@@ -1114,7 +1124,6 @@ nav details:has([aria-current]) summary {
   background: #f1ecf8;
   padding: 5px 0;
   border-radius: 6px;
-  text-transform: uppercase;
 }
 .Win {
   background: #d4f6e8;
@@ -1569,16 +1578,16 @@ nav details:has([aria-current]) summary {
   }
 }
 
-/* Medium for short labels, mixed case for longer reading. */
+/* Mixed-case navigation and statistics */
 nav, .season-band b, li strong, dd {
   font-family: var(--medium);
   font-weight: 500;
   letter-spacing: 0;
 }
-nav { font-size: clamp(12px, .93vw, 16px); }
-#links.open { font-size: 16px; }
-#links > a, #links > details > summary { font: inherit; font-weight: 500; line-height: 1.25; letter-spacing: inherit; }
-nav a, nav summary, .score b { font-weight: 500; }
+#links { font-size: clamp(17px, 1.35vw, 21px); }
+#links.open { font-size: 19px; }
+#links > a, #links > details > summary { font: inherit; font-weight: 700; line-height: 1.25; letter-spacing: inherit; }
+nav a, nav summary { font-weight: 700; }
 .players article strong, .spot h3, ol li { font-family: var(--font); font-weight: 500; }
 .players article strong { font-size: 20px; }
 .hub h2 { font-size: clamp(16px, 1.5vw, 24px); line-height: 1.25; }
@@ -2072,7 +2081,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .club-news { margin-bottom: 32px }
 .news-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px }
 .news-heading :is(h1,h2), .news-story h1, .news-feature :is(h2,h3) {
-  font:500 clamp(22px,3vw,44px)/1.13 var(--font); margin:0; text-transform:uppercase;
+  font:500 clamp(22px,3vw,44px)/1.13 var(--font); margin:0;
 }
 .news-heading h1, .news-story h1 {font-family:"Integral News",var(--font);font-weight:800;font-style:oblique}
 .news-heading a { font-size:14px }
@@ -2083,7 +2092,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 }
 .news-feature img { width:100%; height:100%; max-height:340px; object-fit:cover; object-position:49% 25% }
 .news-feature div { padding:clamp(22px,4vw,60px) }
-.news-feature small,.news-story small { display:block; text-transform:uppercase; letter-spacing:.12em; font-size:13px }
+.news-feature small,.news-story small { display:block; letter-spacing:.02em; font-size:13px }
 .news-feature small,.news-feature span { color:#f5d68d }
 .news-feature :is(h2,h3) { color:white; margin:16px 0 24px }
 .news-feature:hover span { text-decoration:underline }
@@ -2148,7 +2157,7 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
 .bench-cover span,.bench-cover small {position:absolute;background:#210f39eb;color:white;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;font:500 11px var(--font)}
 .bench-cover small {left:auto;right:4px;bottom:4px;font-size:10px;padding:3px}
 .bench-meta {color:#633998;margin:15px 0 7px;font:500 12px var(--font)}
-.bench-grid strong {font:500 clamp(16px,1.5vw,22px)/1.3 var(--medium)}
+.bench-grid strong {display:block;text-wrap:balance;font:italic 700 clamp(21px,1.85vw,27px)/1.1 var(--font)}
 .bench-grid a:hover strong {text-decoration:underline}
 [data-more-bench] {display:block;margin:26px auto}
 @media(max-width:960px){.bench-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2197,3 +2206,32 @@ footer .footer-brand span,footer .footer-meta span{color:inherit}
   .game-tools button {padding:13px}
 }
 .game-day .game-hero h1 span {color:white}
+
+/* Reserve Integral for section titles and standout numbers. */
+.content h2, .score b, .season-band b, .top-five li strong, .match strong b,
+.top-five li b, .game-record b, .career b, dd {
+  font-family:var(--display);
+  font-weight:500;
+}
+.content h3, .film strong, .player-tile strong,
+.match strong, .game summary strong, .game-credits b, .fixture-link {
+  font-weight:750;
+  letter-spacing:-.015em;
+}
+.tabs button, .formats button, .filters select, .bench-meta, .game-tools button,
+.game-tools a, .game-hero strong, .match-info a, .more {font-weight:700}
+.bench-meta, .lead-copy small, small {font-weight:400}
+.bench-meta {font-size:15px}
+.tabs button:not(.top-five *), .filters select:not(.top-five *), .formats button, .bench-hub button {font-size:16px}
+
+/* Termes tracking, with the original Integral leaderboard kept intact. */
+body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.top-five,.top-five *) {
+  letter-spacing:-.025em;
+}
+.top-five {
+  --font:var(--display);
+  --medium:var(--display);
+  font-family:var(--display);
+  letter-spacing:normal;
+}
+.top-five .tabs button, .top-five .filters select {font-weight:500}
