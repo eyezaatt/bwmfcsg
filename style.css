@@ -2237,3 +2237,22 @@ body, body :where(*):not(h1,h2,h1 *,h2 *,.score b,.bench-cover b,.leaderboard,.l
 dl.season-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px}
 .season-stats dd{font-size:clamp(18px,4.5vw,38px)}
 @media(max-width:520px){.season-stats div{padding:12px 6px;font-size:15px}.season-stats dt{min-height:2.4em}}
+
+/* Keep the Statistics destination and menu toggle independently tappable. */
+.stats-nav { position: relative; padding-right: 30px; }
+.stats-nav details { position: static; }
+.stats-nav summary {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 44px;
+  justify-content: center;
+}
+.stats-nav details div { left: 0; }
+@media (max-width: 1260px) {
+  .stats-nav { padding-right: 0; }
+  .stats-nav > a { width: fit-content; min-height: 48px; }
+  .stats-nav summary { top: 0; right: 0; transform: none; width: 48px; height: 48px; }
+}

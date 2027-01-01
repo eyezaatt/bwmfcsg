@@ -264,7 +264,12 @@ function render(animateRanks = false) {
     ? location.hash.slice(1)
     : "home";
   document.title = (detail ? (game ? "BWM vs " + game.opponent + " · " + date(game.date) : "Match centre") : story?.title || (igRoute && instagramArchive().find(i=>i.href===location.hash)?.title) || routes[key]) + " | Benchwarmers FC Singapore";
-  links.innerHTML = navigation(key);
+  const navMarkup = navigation(key);
+  if (links.dataset.route !== key || links.dataset.live !== String(Boolean(liveURL))) {
+    links.innerHTML = navMarkup;
+    links.dataset.route = key;
+    links.dataset.live = String(Boolean(liveURL));
+  }
   const matches = data.matches
       .filter(selected)
       .sort((a, b) => a.date.localeCompare(b.date)),

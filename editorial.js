@@ -190,7 +190,7 @@ function navigation(key) {
     link("home") + link("news") +
     `<details><summary>Fixtures ${icon("chevron-down")}</summary><div>${link("fixtures", "All matches")}${liveURL ? link("live") : ""}${link("upcoming")}${link("results")}</div></details>` +
     link("squad") +
-    `<details><summary>Statistics ${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details>` +
+    `<div class="stats-nav">${link("players", "Statistics")}<details><summary aria-label="Statistics menu">${icon("chevron-down")}</summary><div>${link("players")}${link("seasons")}${link("records")}</div></details></div>` +
     `<details><summary>Media ${icon("chevron-down")}</summary><div>${link("media")}<a href="${flickr}albums/">Flickr albums ↗</a></div></details>` +
     link("about") + link("shop")
   );
