@@ -37,7 +37,7 @@ const clubNews = [
       "The clean sheets deserve a mention too. We followed a 14–0 win over Osveta United in September with an 8–0 win over OneTonMee FC in October. Two games, 22 goals and nothing conceded.",
       { photo: "55704786187", alt: "Two Benchwarmers players walking together in purple", caption: "13 December · Back at Bedok Green to face Cobra Kai FC" },
       "And those four goals we needed? Afsal and Hafiz scored two apiece. Aqil set up two, with Aart and Hamdhany providing the other assists. That 4–3 win took us to 101 goals across both formats.",
-      "One last look back takes us to 27 December. Izzat Razali was there with his camera for our game against Blue Jay Team 89. We’ll leave the last word on 2026 to the photos.",
+      "One last look back takes us to our game on 27 December against Blue Jay Team 89. We’ll leave the last word on 2026 to the photos.",
       { photo: "55730370633", alt: "A smiling player in purple standing with teammates on the pitch", caption: "27 December · Matchday smiles against Blue Jay Team 89" }
     ],
     related: { href: flickr + "albums/72177720337758104/", label: "View the Blue Jay Team 89 album" }
@@ -73,7 +73,7 @@ function newsIndex(home) {
 function storyPhoto({photo, alt, caption}) {
   return `<figure class="story-photo">
     <img src="news/${photo}.jpg" width="1024" height="683" alt="${esc(alt)}">
-    <figcaption>${caption ? esc(caption) + " · " : ""}<a href="${flickr}${photo}/">© Izzat Razali</a></figcaption>
+    <figcaption>${caption ? esc(caption) + " · " : ""}<a href="${flickr}${photo}/">View on Flickr</a></figcaption>
   </figure>`;
 }
 
