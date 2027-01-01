@@ -5,8 +5,20 @@
   align-items: center;
   text-align: left;
   background:
-    linear-gradient(90deg, #110919 3%, #160a22b3 44%, #190a2433),
-    url(news/55705965589.jpg) center 47% / cover;
+    radial-gradient(
+      ellipse 27% 190% at 75% 145%,
+      #ffde80,
+      #ff6332 24%,
+      #a44aff 42%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 25% 140% at 53% -25%,
+      #ff8640,
+      #7128ce 42%,
+      transparent 80%
+    ),
+    #0e071b;
   color: #fff9ea;
   border: 0;
   padding: 1.15em 0.85em;
@@ -96,4 +108,7 @@ body:has(#wrap26[open]) {
   transform-origin: left;
   transform: scaleX(var(--done));
 }
-#wrap26 option {background:#10091c;color:white}
+#wrap26 option {
+  background: #10091c;
+  color: white;
+}
