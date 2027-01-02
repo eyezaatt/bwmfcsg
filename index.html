@@ -80,7 +80,7 @@
       (() => {
         const intro = document.getElementById("club-intro");
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
-        if (nyActive || motion.matches || (location.hash && location.hash !== "#home")) return intro.remove();
+        if (motion.matches || (location.hash && location.hash !== "#home")) return intro.remove();
         try {
           if (sessionStorage.getItem("bwm-intro")) return intro.remove();
           sessionStorage.setItem("bwm-intro", "1");
