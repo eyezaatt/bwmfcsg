@@ -210,7 +210,7 @@ function rankings(limit) {
         "</div>",
     ) +
     buttons([...metrics,"Appearances","Clean Sheets"], metric, "metric") +
-    (clean ? '<p class="coverage">Goalkeepers &amp; defenders · Registered roles used where needed through 13 Dec 2026. Later matches require recorded positions.</p>' : "") +
+    (clean ? '<p class="coverage">Goalkeepers &amp; Defenders</p>' : "") +
     (attendance && covered.length ? '<p class="coverage">Lineups recorded for '+covered.length+' of '+scope.length+' matches</p>' : "") +
     (sorted.length
       ? "<ol>" +
