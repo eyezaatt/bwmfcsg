@@ -323,7 +323,37 @@ function render(animateRanks = false) {
         albumView();
       break;
     case "about":
-      body = `<img class="badge" src="crest.svg?v=2023" alt=""><h2>Benchwarmers FC Singapore</h2><p>Established in 2023, Benchwarmers FC is a football club based in Singapore. Follow the team through our <a href="#fixtures">fixtures and results</a>, meet the <a href="#squad">squad</a> and explore the <a href="#records">club records</a>.</p><p>All scores list Benchwarmers FC first. Player contributions combine goals and assists.</p>`;
+      body = `<div class="club-story">
+        <div class="club-origin">
+          <div>
+            <small>About us &nbsp; / &nbsp; Singapore &nbsp; · &nbsp; Est. 2023</small>
+            <h1>It all started <br>from a <em>Discord call</em></h1>
+            <p>In the wee hours of 1 June 2023, Radhi Hussaini and four friends founded Benchwarmers FC (a.k.a. BWM), an amateur football club in Singapore.</p>
+            <p>Radhi was 17. He just wanted to play football as often as he had in secondary school. Fast-forward to today and the club has 38 players and 11 staff.</p>
+          </div>
+          <img src="news/celebration-2027.webp" alt="Rayhan lifts a teammate as the Bench celebrates together">
+        </div>
+        <div class="club-chapter">
+          <h2>Longevity<br><em>Our greatest achievement</em></h2>
+          <div><p>The Bench has won a match 15–2, scored nearly 200 goals across all seasons and even made a promotional video with local candy retailer The SGFR Store. You name it.</p>
+          <p>But the Bench has something many clubs at this level don’t. Longevity.</p>
+          <p>Some would call it a miracle that BWM has lasted this long. Plenty of us would agree. What’s easy to miss is the work behind the scenes that keeps the club going, season after season.</p></div>
+        </div>
+        <img class="club-wide" loading="lazy" src="news/55705965589.jpg" alt="The team gathers around the tactics board before kick-off">
+        <div class="club-chapter">
+          <h2>Club staff<br><em>A pillar of the Bench</em></h2>
+          <div><p>Ever heard of an amateur football team with 11 staff? Now you have.</p>
+          <p>Most of our staff work behind the camera. They photograph matches, shoot and edit videos, and run our social media accounts. The rest step in front of the camera for our marketing and promotional work.</p>
+          <p>From the person filming a goal to the one posting it, everyone knows which part is theirs. That’s how the Bench keeps putting out so much content.</p></div>
+        </div>
+        <div class="club-future">
+          <h2>So, where does Benchwarmers stand today?</h2>
+          <p>We’re only a few years in and already finding our feet. We want to go far in Singapore football. But realistically, how far can we <em>really</em> go?</p>
+          <p>The club is full of dreamers, and these same dreamers say…</p>
+          <strong>Our journey’s just begun.</strong>
+        </div>
+        <div class="club-more"><a href="#squad">Meet the squad →</a><a href="#fixtures">Fixtures and results →</a><a href="#records">Club records →</a></div>
+      </div>`;
   }
   const home = key === "home";
   if (feeds.database && ["players", "records", "seasons"].includes(key)) {
@@ -335,7 +365,7 @@ function render(animateRanks = false) {
   }
   const centre = ["fixtures", "results", "upcoming"].includes(key);
   document.body.classList.toggle("match-page", centre);
-  const banner = detail ? "" : key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
+  const banner = detail || key === "about" ? "" : key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
       ? (nyActive ? newYear() : leadStory())
