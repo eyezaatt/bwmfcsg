@@ -277,7 +277,7 @@ function render(animateRanks = false) {
     case "shop": body = storeCards(); break;
     case "live": body = "<h1>Live match centre</h1><div id=matchday></div>"; break;
     case "home":
-      body = wrappedBanner() + benchHub() + homePage(results, upcoming) + kitShowcase();
+      body = (nyActive ? "" : wrappedBanner()) + benchHub() + homePage(results, upcoming) + kitShowcase();
       break;
     case "fixtures":
     case "results":
@@ -334,7 +334,7 @@ function render(animateRanks = false) {
   const banner = detail ? "" : key === "news" ? "" : key === "shop" ? storeBanner : profile ? "" : key === "squad" ? '<div class="wrap team-heading"><h1><img src="titles/roster.svg" alt="Squad"></h1><a class="more" href="#players">Player stats</a></div>' : key === "live" ? "" : centre
     ? matchHeader(key, matches)
     : home
-      ? leadStory()
+      ? (nyActive ? newYear() : leadStory())
       : `<div class="hero"><div class="wrap"><div class="label">Benchwarmers FC Singapore</div><h1><img src="titles/${key}.svg?v=edges1" alt="${routes[key]}"></h1></div></div>`;
   page.innerHTML = `${home ? '<div class="wrap" id="matchday"></div>' : ""}${banner}<div class="wrap content">${key !== "shop" && failed.size ? `<p role="alert">Could not refresh ${[...failed].join(", ")}. Data may be missing or outdated.</p>` : ""}${body}</div>`;
   displayLive();
