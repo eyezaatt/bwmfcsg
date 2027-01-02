@@ -310,6 +310,25 @@ function wrappedStats() {
       "Matches played together",
       shots[0],
     ]);
+  const defence = defensiveRecords(games);
+  for (const [role, award] of [["GK","Safest Hands"],["DEF","The Wall"]]) {
+    const best = Math.max(0,...Array.from(defence.values(),r=>r[role]));
+    for (const r of defence.values()) if (best && r[role] === best)
+      club.push([award, best, r.name, "Clean sheets · Registered role where needed", portrait(r), "leader"]);
+  }
+  const partners = new Map();
+  for (const game of games.filter(shutout)) {
+    const names = (matchLineup(game)||[]).filter(n=>defensiveRole(game,n)).sort();
+    names.forEach((a,i)=>names.slice(i+1).forEach(b=>{
+      const label = a+" & "+b;
+      partners.set(label,(partners.get(label)||0)+1);
+    }));
+  }
+  const peakPair = Math.max(0,...partners.values());
+  const strongest = [...partners].filter(([,n])=>n===peakPair);
+  if (peakPair >= 2) club.push(["Fortress Duo", peakPair,
+    strongest.length===1 ? strongest[0][0] : strongest.length+" pairs tied",
+    "Shared clean sheets · Registered roles where needed", shots[0]]);
   for (const [field, label] of [
     ["goals", "Goals"],
     ["assists", "Assists"],
@@ -409,7 +428,7 @@ function wrappedStats() {
         [
           "Holding the line",
           p.shutouts,
-          "Clean sheets",
+          "Team clean sheets",
           "Team shutouts when you played",
           shots[4],
         ],
@@ -449,6 +468,12 @@ function wrappedStats() {
           p.assistsPerGame + " assists per game · Recorded lineups only",
           shots[4],
         ]);
+    }
+    const record = defence.get(p.name);
+    if (record) {
+      attendance.splice(attendance.findIndex(card => card[0] === "Holding the line"), 1);
+      attendance.unshift(["Clean sheets", record.clean, p.name,
+      record.apps+" defensive appearances"+(record.estimated ? " · Registered role" : ""), photo]);
     }
     if (!p.total) {
       const stories = [

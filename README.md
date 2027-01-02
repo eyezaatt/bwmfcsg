@@ -90,4 +90,9 @@ There is no cart, payment processing, stock tracking or order storage on GitHub 
 
 ## Refresh appearances
 
-The same lineup snapshot powers Wrapped, rankings, profiles, match squads and season totals. Keep the private Match Attendance CSV outside this repository. From the repository root run `python3 tools/lineups.py < /path/to/attendance.csv > /tmp/lineups.js`. Review the changes with `diff -u lineups.js /tmp/lineups.js` before replacing lineups.js and bumping its query version in index.html. Only rows marked Played are included. The public output contains fixture dates, opponents, formats and exact player display names. The importer stops on duplicate players or conflicting fixtures for a date.
+The same lineup snapshot powers Wrapped, rankings, profiles, match squads and season totals. Keep the private Match Attendance CSV outside this repository. From the repository root run `python3 tools/lineups.py < /path/to/attendance.csv > /tmp/lineups.js`. Review the changes with `diff -u lineups.js /tmp/lineups.js` before replacing lineups.js and bumping its query version in index.html. Only rows marked Played are included. The public output contains fixture dates, opponents, formats, exact player display names and role categories when provided. The importer stops on duplicate players or conflicting fixtures for a date.
+
+### Clean sheets
+Enter GK or DEF (also CB, RB, LB, LWB, RWB) in Position or Other positions and refresh the snapshot as above. Multiple positions may be comma-separated. A recorded GK role takes priority over DEF for awards. Only one credit per player per match. A recorded non-defensive position overrides squad registration. For matches through 13 December 2026 only, blank roles fall back to the current registered squad position, so historical totals can change if registration changes. Later blank roles stay unclassified.
+
+Use the full team score excluding shootouts, without a minutes threshold. Rates, team goals conceded per game and streaks use only eligible defensive appearances, ordered by date. Team clean sheets on the season page count completed games even without a lineup.
