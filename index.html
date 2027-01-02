@@ -22,7 +22,15 @@
     <script defer src="lineups.js?v=1"></script>
     <script defer src="appearances.js?v=stats3"></script>
     <script defer src="wrapped.js?v=8"></script>
-    <script defer src="app.js?v=stats3"></script>
+    <link id="ny-style" rel="stylesheet" href="new-year.css?v=celebration" media="not all">
+    <script>
+      const nyStart = Date.parse("2027-01-01T00:00:00+08:00");
+      const nyEnd = Date.parse("2027-01-08T00:00:00+08:00");
+      let nyActive = Date.now() >= nyStart && Date.now() < nyEnd;
+      if (nyActive) document.getElementById("ny-style").media = "all";
+    </script>
+    <script defer src="new-year.js"></script>
+    <script defer src="app.js?v=ny27"></script>
   </head>
   <body>
     <div id="club-intro" hidden aria-hidden="true">
@@ -72,7 +80,7 @@
       (() => {
         const intro = document.getElementById("club-intro");
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
-        if (motion.matches || (location.hash && location.hash !== "#home")) return intro.remove();
+        if (nyActive || motion.matches || (location.hash && location.hash !== "#home")) return intro.remove();
         try {
           if (sessionStorage.getItem("bwm-intro")) return intro.remove();
           sessionStorage.setItem("bwm-intro", "1");
@@ -157,7 +165,7 @@
       </div>
       <div class="club-connect">
         <div class="wrap">
-          <a href="#home" class="footer-brand"><img src="crest.svg" alt="Benchwarmers FC Singapore"><span>Welcome to<br>the bench.</span></a>
+          <a href="#home" class="footer-brand"><img src="crest.svg" alt="Benchwarmers FC Singapore"><span>Welcome to<br>the bench.</span><span hidden class="ny-footer">Another year. Same crest.<br>Bigger ambitions.</span></a>
           <div class="socials">
             <a href="https://www.instagram.com/benchwarmersfcsg/"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg>Instagram</a>
             <a href="https://www.tiktok.com/@benchwarmersfc23"><svg viewBox="0 0 24 24"><path d="M10 11a5 5 0 1 0 4 5V3q1 6 7 6" stroke-width="4"/></svg>TikTok</a>

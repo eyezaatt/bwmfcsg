@@ -1,0 +1,46 @@
+header:before,#matchday:empty{display:none}
+header{background:#100a20;box-shadow:inset 0 -1px #efca8155;--gold:#ffdf99}
+.ny{height:clamp(500px,45vw,810px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 36% 57%,#461e78,transparent 63%),#100820;color:#ffdf9f;isolation:isolate}
+.mates,.light,.orbit{position:absolute;inset:0;width:100%;height:100%}
+.mates{left:34%;width:78%;background:url(news/celebration-2027.webp) center 10%/cover;mask-image:linear-gradient(90deg,transparent 3%,black 38%,black 76%,transparent 98%);filter:saturate(.76) contrast(1.15);animation:zoom27 10s ease-out both}
+.light{background:linear-gradient(0deg,#10051f 0%,#2e0b5944 35%,#32135522 70%,#13092aaa),radial-gradient(ellipse at 88% 0,#f8bd6588,transparent 40%)}
+.nytext{position:absolute;left:6%;top:45%;transform:translateY(-50%);text-align:center}
+.kicker{font:600 clamp(10px,.85vw,15px) Arial;letter-spacing:.22em}
+.greeting{font:italic 5.5vw/1 var(--reading);letter-spacing:-.045em!important;color:#fff7e6;margin:2.6vw 0 .4vw}
+.year{font:800 15vw/.96 "Integral Digits",var(--display);letter-spacing:-.012em!important;padding:0 .02em .06em 0;background:linear-gradient(110deg,#bb7827,#ffe9a8 27%,#fff9e8 45%,#db9d44 58%,#ffedb4 72%,#edb259);background-size:180%;background-clip:text;color:transparent;animation:shine27 5s ease-in-out infinite alternate}
+.nytext a{display:inline-flex;align-items:center;gap:25px;color:#160a27;background:#ffe29b;border-radius:40px;padding:13px 24px;font:italic bold 20px var(--reading);text-decoration:none;margin-top:2vw}
+.nytext a:hover{box-shadow:0 0 28px #ffcf7877}
+.ny i{pointer-events:none;background:#ffdc83;position:absolute;aspect-ratio:1;border-radius:50%;box-shadow:0 0 7px gold;animation:dust27 7s infinite linear}
+.glint{pointer-events:none;position:absolute;left:68%;top:72%;font:52px serif;text-shadow:0 0 20px #ffbd48;animation:shine27 2s infinite alternate}
+button.replay{display:flex;align-items:center;justify-content:center;gap:26px;width:100%;border:0;border-radius:0;background:linear-gradient(105deg,#211038,#512482,#201038);color:white;padding:28px 5%;margin:0;cursor:pointer}
+.replay strong{font:500 clamp(18px,2vw,32px) var(--display)}
+.replay em{color:#ffe19d;font:32px serif}
+button.replay small,button.replay b{font:italic 22px var(--reading);color:#fff}
+button.replay b{color:#ffdf99;margin-left:8vw}
+@keyframes shine27{to{background-position:100%;filter:brightness(1.23)}}
+@keyframes dust27{0%,100%{opacity:0}50%{opacity:.85}100%{transform:translateY(-100px)}}
+@keyframes zoom27{from{transform:scale(1.09)}}
+@media(max-width:720px){
+.ny{height:clamp(540px,72svh,790px)}
+.mates{inset:0;width:100%;height:68%;background-position:48% 10%;mask-image:linear-gradient(black 44%,transparent)}
+.nytext{top:auto;bottom:8%;left:0;width:100%;transform:none}
+.greeting{font-size:10vw;margin:16px 0 0}
+.year{font-size:29vw}
+.nytext a{font-size:17px;margin-top:18px}
+.glint{top:48%;left:87%;font-size:32px}
+button.replay{gap:10px;padding:24px 2%}
+button.replay small{display:none}
+button.replay b{font-size:17px;margin-left:3vw}
+}
+@media(prefers-reduced-motion:reduce){.ny *{animation:none!important}}
+body .mast{display:none!important}
+.ny{margin-bottom:0!important}
+.nytext>*{animation:rise27 1s both}
+.nytext .year{animation:rise27 1s .15s both,shine27 4s infinite alternate}
+.nytext a{animation-delay:.32s}
+@keyframes rise27{from{opacity:0;transform:translateY(30px);filter:blur(7px)}}
+@media(prefers-reduced-motion:reduce){.nytext>*{animation:none!important}}
+
+.footer-brand span:first-of-type{display:none}
+.footer-brand .ny-footer[hidden]{display:block;font-size:clamp(16px,2vw,30px)}
+@media(max-width:370px){button.replay strong{font-size:15px}button.replay em{display:none}}
