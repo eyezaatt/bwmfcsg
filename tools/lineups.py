@@ -3,6 +3,7 @@ import csv
 import datetime
 import json
 import sys
+import re
 
 fixtures = {}
 for row in csv.DictReader(sys.stdin):
@@ -21,6 +22,16 @@ for row in csv.DictReader(sys.stdin):
     if name in fixture["names"]:
         raise ValueError(f"Duplicate player on {key}: {name}")
     fixture["names"].append(name)
+    # Publish only a role category. Any explicit non-defensive role stops fallback.
+    roles = [row.get(k, "").strip().upper() for k in ("Position", "Other positions")]
+    if any(roles):
+        tokens = set(re.split(r"[,;/|+\s]+", " ".join(roles)))
+        role = "OTHER"
+        if tokens & {"GK", "GOALKEEPER", "KEEPER"}:
+            role = "GK"
+        elif tokens & {"DEF", "DF", "DEFENDER", "CB", "RB", "LB", "RWB", "LWB", "LCB", "RCB", "WB"}:
+            role = "DEF"
+        fixture.setdefault("positions", {})[name] = role
 if not fixtures:
     raise ValueError("No confirmed appearances")
 print("// Confirmed Match Attendance entries. Keep exact player names and fixture identities.")

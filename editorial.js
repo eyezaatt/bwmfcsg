@@ -271,14 +271,16 @@ function playerProfile(slug) {
   const stats = rows.length || appearances.length ? `<div class="career with-apps"><div><b>${appearances.length || "—"}</b>Appearances</div>${contributionTotals(rows).map((v,i)=>`<div><b>${v}</b>${metrics[i]}</div>`).join("")}</div>
     <h2>By season</h2>${[...new Set([...appearances,...rows].map(p=>p.season))].sort().reverse().map(s=>{
       const [g,a]=contributionTotals(rows.filter(p=>p.season===s));
-      return `<div class="season-line with-apps"><b>${esc(s)}</b><span>${appearances.filter(m=>m.season===s).length||"—"} apps</span><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
+      const games=appearances.filter(m=>m.season===s);
+      const defence=defensiveRecords(games).get(r.player);
+      return `<div class="season-line with-apps"><b>${esc(s)}</b><span>${games.length||"—"} app${games.length===1?"":"s"}${defence ? " · "+defence.clean+" CS" : ""}</span><span>${g} goal${g===1?"":"s"}</span><span>${a} assist${a===1?"":"s"}</span></div>`;
     }).join("")}` : empty("No goal or assist records available.");
   return `<div class="profile">${back}
     <div class="player-art">${["Asim","Declan","Jasper","Rusyaidi","Umar"].includes(r.player)?`<img class="portrait match-hero" src="${portraits[r.player][0]}" alt="${esc(r.player)} on the pitch">`:photos?`<img class="portrait match-hero" src="${photos}/${r.player==="Ammar"?"alternate":r.player==="Afsal"?"action":"hero"}.jpg" alt="" data-fallback="crest.svg">`:portrait(r.player)||'<img class="profile-badge" src="crest.svg" alt="">'}</div>
     <div class="identity"><span>${number} &nbsp; ${esc(r.position||"Benchwarmers FC")}</span>
     <h1 style="font-size:min(${Math.min(10,64/r.player.length)}vw,160px)">${esc(r.player)}</h1>
     <div>${info}</div></div></div>
-    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats · Appearances from recorded lineups</p>${comparisonBox(r.player)}${stats}${matchHistory(rows,appearances)}
+    <div class="profile-record"><h2>Club record</h2><p>All seasons · All formats · Appearances from recorded lineups</p>${comparisonBox(r.player)}${stats}${defensiveProfile(r.player, appearances)}${matchHistory(rows,appearances,r.player)}
     ${Object.hasOwn(playerGalleries,r.player)?playerGallery(r.player):r.player==="Ammar"?`<h2>In action</h2><img class="match-action" loading="lazy" src="players/ammar/portrait.jpg" alt="Ammar on the pitch">`:photos&&!["Aart","Izz","Jonathan","Matthew"].includes(r.player)?`<h2>In action</h2><img class="match-action" loading="lazy" src="${photos}/action.jpg" alt="${esc(r.player)} on the pitch">`:""}
     ${r.player!=="Jasper"&&Object.hasOwn(portraits,r.player)?'<p>Flickr photography by Izzat Razali</p>':""}</div>`;
 }
@@ -300,7 +302,7 @@ function contributionGames(rows) {
   return [...games].sort(([a],[b]) => b.date.localeCompare(a.date));
 }
 
-function matchHistory(rows,appearances) {
+function matchHistory(rows,appearances,rName) {
   const all = new Map(contributionGames(rows));
   for(const m of appearances) if(!all.has(m)) all.set(m,[]);
   const games = [...all].sort(([a],[b])=>b.date.localeCompare(a.date));
@@ -313,7 +315,7 @@ function matchHistory(rows,appearances) {
         <div><small>${date(m.date)} · ${esc(m.format)}</small>
         <a href="${matchURL(m)}">vs ${esc(m.opponent || "Unknown opponent")} →</a></div>
         <b>${m.for}–${m.against}${m.penalties ? " (" + esc(m.penalties) + ")" : ""}</b>
-        <span>${appearances.includes(m)?"Played":"Appearance unverified"}${entries.length?` · ${g} G · ${a} A`:""}</span>
+        <span>${defensiveRole(m, rName) && shutout(m) ? "Played · Clean sheet" : appearances.includes(m)?"Played":"Appearance unverified"}${entries.length?` · ${g} G · ${a} A`:""}</span>
       </div>`;
     }).join("")}`;
 }
@@ -346,11 +348,11 @@ function updateComparison(input) {
   const stats = names.map(name=>{
     const rows = data.players.filter(p=>p.player===name);
     const apps=playerGames(name);
-    return [apps.length||"—", ...contributionTotals(rows), contributionGames(rows).length,apps.length?apps.filter(m=>outcomeOf(m)==="Win").length:"—"];
+    return [apps.length||"—", defensiveRecords(apps).get(name)?.clean ?? "—", ...contributionTotals(rows), contributionGames(rows).length,apps.length?apps.filter(m=>outcomeOf(m)==="Win").length:"—"];
   });
   output.innerHTML = `<div class="compare-pair">${names.map(n=>
     `<a href="#squad/${encodeURIComponent(n)}">${portrait(n)}${esc(n)}</a>`).join("")}</div>
-    ${["Appearances",...metrics,"Matches with contributions","Wins when playing"].map((label,i)=>
+    ${["Appearances","Clean sheets",...metrics,"Matches with contributions","Wins when playing"].map((label,i)=>
       `<div class="compare-stat"><b>${stats[0][i]}</b>${label}<b>${stats[1][i]}</b></div>`).join("")}
     <p>A match counts once even if a player scores and assists.</p>`;
 }

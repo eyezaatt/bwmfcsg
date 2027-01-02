@@ -175,8 +175,10 @@ function rankings(limit) {
   const covered = scope.filter(matchLineup);
   const apps = appearanceCounts(covered);
   const attendance = metric==="Appearances";
-  const totals = attendance ? apps : new Map();
-  if (!attendance) for (const r of data.players.filter(selected)) {
+  const clean = metric === "Clean Sheets";
+  const totals = clean ? new Map([...defensiveRecords(covered)].map(([name,r])=>[name,r.clean]))
+    : attendance ? apps : new Map();
+  if (!attendance && !clean) for (const r of data.players.filter(selected)) {
     if ((season && r.season !== season) || (year && !r.date.startsWith(year)))
       continue;
     const value =
@@ -207,7 +209,8 @@ function rankings(limit) {
         ) +
         "</div>",
     ) +
-    buttons([...metrics,"Appearances"], metric, "metric") +
+    buttons([...metrics,"Appearances","Clean Sheets"], metric, "metric") +
+    (clean ? '<p class="coverage">Goalkeepers &amp; defenders · Registered roles used where needed through 13 Dec 2026. Later matches require recorded positions.</p>' : "") +
     (attendance && covered.length ? '<p class="coverage">Lineups recorded for '+covered.length+' of '+scope.length+' matches</p>' : "") +
     (sorted.length
       ? "<ol>" +
@@ -222,7 +225,7 @@ function rankings(limit) {
           })
           .join("") +
         "</ol>"
-      : empty(attendance ? "No lineups recorded for this selection." : "No player statistics available for this period."))
+      : empty(clean ? (!covered.length ? "No lineups recorded for this selection." : totals.size ? "No clean sheets in this selection." : "No defensive positions recorded.") : attendance ? "No lineups recorded for this selection." : "No player statistics available for this period."))
   );
 }
 function summary(results) {
@@ -239,6 +242,7 @@ function summary(results) {
       const apps = appearanceCounts(games);
       return `<h2>${esc(s)}</h2><dl class="season-stats">${Object.entries({
         "Matches played": games.length,
+        "Clean sheets": games.filter(shutout).length,
         "Lineups recorded": games.filter(matchLineup).length+" / "+games.length,
         "Players used": apps.size || "—",
         "Appearances": apps.size ? [...apps.values()].reduce((a,b)=>a+b,0) : "—",
@@ -355,6 +359,7 @@ page.onclick = (e) => {
     const games = data.matches.filter(selected).filter(played).filter(m => m.season === b.dataset.season);
     const outcome = {Won:"Win", Drawn:"Draw", Lost:"Loss"}[stat];
     const filtered = games.filter(m => {
+      if (stat === "Clean sheets") return shutout(m);
       if (stat === "Lineups recorded") return matchLineup(m);
       if (!outcome) return true;
       const result = m.outcome || (+m.for > +m.against ? "Win" : +m.for === +m.against ? "Draw" : "Loss");
